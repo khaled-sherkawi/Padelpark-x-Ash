@@ -6,14 +6,14 @@ import { Nav, Footer } from '../Chrome.jsx'
 import Modal from '../Modal.jsx'
 import { useCart } from '../cart.jsx'
 import { addBooking, getSession } from '../account.js'
-import { COURTS, HOURS, PLAYERS, playersLabel, upcomingDays } from '../booking.js'
-import { Button, Dropdown, DownloadIcon, GREEN, LIME, abs, txt } from '../ui.jsx'
-import { downloadReceipt } from '../receipt.js'
+import { COURTS, HOURS, PLAYERS, upcomingDays, bookingSummary } from '../booking.js'
+import { Button, Dropdown, GREEN, LIME, abs, txt, scrollToId } from '../ui.jsx'
+import SummaryModal from '../Summary.jsx'
 
 const COURT_KEY = { 'Outdoors Standard Court': 'outdoor', 'indoors Standard Court': 'indoor' }
 const CARDS = { outdoor: [120, 804, 571.2, 468], indoor: [749, 804, 571.2, 468] }
 const DURATIONS = [['1', '1 hour'], ['1.5', '1.5 hours'], ['2', '2 hours'], ['day', 'Full day']]
-const CHECKOUT = ['321:530', '321:553', '330:1308', '330:1304', '330:1306', '330:1310'] // "Checkout" section from the design
+const CHECKOUT = ['321:530', '321:553', '330:1308', '330:1304', '330:1306', '471:567', '471:565'] // "Checkout" section from the design
 const BEANS = '330:1309'
 const PANEL_Y = 1302
 const PANEL_H = 300
@@ -99,7 +99,6 @@ export default function CourtBooking() {
   const total = c ? (dur === 'day' ? c.day : c.hour * Number(dur)) : 0
   const day = days.find((d) => d.iso === date)
   const durLabel = DURATIONS.find((d) => d[0] === dur)[1]
-  const scrollTo = (id) => setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 380)
   const draft = () => ({ court: c.name, date, dateLabel: day.long, time, duration: durLabel, players, total, pay: pay?.method || 'door', last4: pay?.last4 || '', at: Date.now() })
 
   const onAction = (lk) => {
@@ -128,7 +127,7 @@ export default function CourtBooking() {
       return (
         <div key={n.i}>
           <div style={{ ...abs(card[0], card[1], card[2], card[3]), borderRadius: 20, pointerEvents: 'none', boxShadow: on ? `0 0 0 3px ${GREEN}, 0 14px 34px rgba(1,77,60,0.22)` : 'none', transition: 'box-shadow .3s ease' }} />
-          <button type="button" onClick={() => { setCourt(key); scrollTo('details') }} className="pp-hit"
+          <button type="button" onClick={() => { setCourt(key); scrollToId('details', { delay: 380 }) }} className="pp-hit"
             style={{ ...abs(x, y, w, h), borderRadius: 18.5, border: 0, padding: 0, cursor: 'pointer', background: GREEN }}>
             <span style={txt('Poppins|Bold', 18.9, LIME)}>{on ? 'Selected ✓' : 'Select'}</span>
           </button>
@@ -137,7 +136,6 @@ export default function CourtBooking() {
     },
   }
 
-  const summaryRows = c && [['Court', c.name], ['Date', day.long], ['Time', time], ['Duration', durLabel], ['Players', playersLabel(players)], ['Payment', pay?.method === 'visa' ? `Visa •••• ${pay.last4}` : 'At the door']]
 
   return (
     <Frame data={data} custom={custom} onAction={onAction}
@@ -164,7 +162,7 @@ export default function CourtBooking() {
           <span style={{ ...abs(31, 228, 1138, 1), background: 'rgba(1,77,60,0.25)' }} />
           <p style={{ position: 'absolute', left: 31, top: 244, ...txt('Poppins|Bold', 26.9) }}>Total: ${total}</p>
           <div style={{ position: 'absolute', right: 31, top: 240 }}>
-            <Button onClick={() => { setAtCheckout(true); scrollTo('checkout') }}>{atCheckout ? 'Choose a payment method below' : 'Continue to checkout'}</Button>
+            <Button onClick={() => { setAtCheckout(true); scrollToId('checkout', { delay: 380 }) }}>{atCheckout ? 'Choose a payment method below' : 'Continue to checkout'}</Button>
           </div>
         </div>
       )}
@@ -173,30 +171,8 @@ export default function CourtBooking() {
         <VisaForm total={total} onCancel={() => setModal(null)} onDone={(last4) => { setPay({ method: 'visa', last4 }); setModal('summary') }} />
       </Modal>
 
-      <Modal open={modal === 'summary'} w={560} h={600} label="Booking summary" onClose={() => setModal(null)}>
-        {c && (
-          <div style={{ position: 'absolute', inset: 0, background: '#ffffff', borderRadius: 20, padding: '30px 40px', boxSizing: 'border-box' }}>
-            <p style={txt('Bebas Neue|Regular', 44)}>Booking summary</p>
-            <button type="button" onClick={() => downloadReceipt(draft())} aria-label="Download receipt" title="Download receipt" className="pp-hit pp-icon-btn"
-              style={{ position: 'absolute', right: 34, top: 30, width: 46, height: 46, borderRadius: '50%', border: 0, background: LIME, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <DownloadIcon />
-            </button>
-            <p style={{ ...txt('Poppins|Medium', 14, 'rgba(1,77,60,0.7)'), marginBottom: 14 }}>Check your booking before confirming.</p>
-            {summaryRows.map(([k, v]) => (
-              <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '11px 0', borderTop: '1px solid rgba(1,77,60,0.15)' }}>
-                <span style={txt('Poppins|Medium', 17)}>{k}</span><span style={txt('Poppins|Bold', 17)}>{v}</span>
-              </div>
-            ))}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', marginTop: 8, borderRadius: 14, background: GREEN }}>
-              <span style={txt('Poppins|Bold', 20, '#ffffff')}>Total</span><span style={txt('Poppins|Bold', 26.9, LIME)}>${total}</span>
-            </div>
-            <div style={{ display: 'flex', gap: 14, justifyContent: 'flex-end', marginTop: 22 }}>
-              <Button variant="green" onClick={() => setModal(pay?.method === 'visa' ? 'visa' : null)}>Back</Button>
-              <Button onClick={confirm}>Confirm booking</Button>
-            </div>
-          </div>
-        )}
-      </Modal>
+      <SummaryModal open={modal === 'summary'} summary={c && bookingSummary(draft())} intro="Check your booking before confirming." onClose={() => setModal(null)}
+        onBack={() => setModal(pay?.method === 'visa' ? 'visa' : null)} onConfirm={confirm} confirmLabel="Confirm booking" />
     </Frame>
   )
 }
