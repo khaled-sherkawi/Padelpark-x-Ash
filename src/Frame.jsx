@@ -127,7 +127,7 @@ export function Img({ n, ox, oy, ext }) {
   if (!r) return null
   const [x, y, w, h] = r
   const style = { position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.gh ? 0 : ext === 'png' ? undefined : n.op, pointerEvents: n.lk ? 'auto' : 'none', display: 'block' }
-  const img = <img src={asset(n.i, ext)} alt={n.tx || ''} draggable={false} style={n.lk ? { width: '100%', height: '100%', display: 'block' } : style} className="pp-img" data-node-id={n.i} />
+  const img = <img src={asset(n.i, ext)} alt={n.tx || ''} draggable={false} style={n.lk ? { width: '100%', height: '100%', display: 'block' } : { ...style, objectFit: n.cover ? 'cover' : undefined, transition: 'height .35s ease' }} className="pp-img" data-node-id={n.i} />
   if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{img}</Interactive>
   return img
 }
@@ -140,7 +140,7 @@ export function Node({ n, ox = 0, oy = 0, custom }) {
   if (n.m === 's') return n.rb ? <Img n={n} ox={ox} oy={oy} ext="svg" /> : null
   const [x, y, w, h] = n.b
   const style = {
-    position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.op,
+    position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.op, transition: n.cover ? 'height .35s ease' : undefined,
     overflow: n.cl ? 'hidden' : undefined,
     ...background(n.f), ...radius(n.r), ...stroke(n), ...shadows(n.fx),
   }
@@ -155,19 +155,29 @@ export function Node({ n, ox = 0, oy = 0, custom }) {
 }
 
 // A full Figma frame drawn at its design size (1440 wide); the page scales it to the viewport
-// shifts: [{ y, h }] opens space at frame height y (accordions, booking steps, profile header);
-// every top-level layer starting at or below y moves down by h, smoothly.
-export function Frame({ data, custom, children, onAction, shifts = [] }) {
+// shifts: [{ y, h, ids }] opens space at frame height y (accordions, booking steps, profile header);
+//   every top-level layer starting at or below y (or listed in ids) moves down by h, smoothly.
+// hidden: ids of top-level layers to fade out (e.g. checkout before the booking details are filled in).
+// stretch: { id: px } makes a background layer taller so a section grows with its content (images use cover).
+export function Frame({ data, custom, children, onAction, shifts = [], hidden = [], stretch = {} }) {
   const total = shifts.reduce((a, s) => a + s.h, 0)
   const offset = (n) => shifts.reduce((a, s) => ((n.b && n.b[1] >= s.y) || (s.ids && s.ids.includes(n.i)) ? a + s.h : a), 0)
+  const grow = (n) => {
+    const px = stretch[n.i]; if (!px) return n
+    const tall = (r) => r && [r[0], r[1], r[2], r[3] + px]
+    return { ...n, b: tall(n.b), rb: tall(n.rb), cover: 1 }
+  }
   return (
     <ActionCtx.Provider value={onAction || null}>
     <div className="pp-frame" style={{ width: data.w, height: data.h + total, transition: 'height .35s ease', ...background(data.f) }} data-node-id={data.id}>
-      {data.c.map((c) => (
-        <div key={c.i} className="pp-shift" style={{ position: 'absolute', left: 0, top: offset(c), width: 0, height: 0, transition: 'top .35s ease' }}>
-          <Node n={c} custom={custom} />
-        </div>
-      ))}
+      {data.c.map((c) => {
+        const off = hidden.includes(c.i)
+        return (
+          <div key={c.i} className="pp-shift" aria-hidden={off || undefined} style={{ position: 'absolute', left: 0, top: offset(c), width: 0, height: 0, transition: 'top .35s ease, opacity .35s ease', opacity: off ? 0 : 1, pointerEvents: off ? 'none' : undefined, visibility: off ? 'hidden' : 'visible' }}>
+            <Node n={grow(c)} custom={custom} />
+          </div>
+        )
+      })}
       {children}
     </div>
     </ActionCtx.Provider>

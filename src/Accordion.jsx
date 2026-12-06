@@ -3,14 +3,8 @@ import { fontStyle } from './Frame.jsx'
 
 const GREEN = '#014d3c'
 
-// Chevron from the Figma rows (16.5 x 8.4)
-export function Chevron({ color = GREEN, w = 16.5, h = 8.4, stroke = 1.2, className }) {
-  return (
-    <svg className={className} width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" style={{ display: 'block', overflow: 'visible' }}>
-      <path d={`M0.6 0.6 L${w / 2} ${h - 0.6} L${w - 0.6} 0.6`} stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
+export { Chevron } from './ui.jsx'
+import { Chevron } from './ui.jsx'
 
 // Figma FAQ / subscription rows: 705 x 55.5, radius 16.5, 0.9px inside stroke.
 // One row opens at a time. The open row grows and pushes the rows under it down;

@@ -76,3 +76,28 @@ a:hover > [data-node-id="I395:608;11:27"] span { color: #aed138 !important; }
 .pp-photo img { transition: transform .45s ease; }
 .pp-photo:hover { transform: translateY(-6px); }
 .pp-photo:hover img { transform: scale(1.06); }
+
+/* themed dropdown */
+@keyframes pp-dd { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.pp-dd-list::-webkit-scrollbar { width: 8px; }
+.pp-dd-list::-webkit-scrollbar-thumb { background: #aed138; border-radius: 8px; }
+.pp-dd-list { scrollbar-color: #aed138 transparent; scrollbar-width: thin; }
+.pp-hero-hit { transition: background-color .2s ease; }
+.pp-dd-trigger:hover .pp-hero-hit, .pp-dd-trigger[aria-expanded="true"] .pp-hero-hit { background: rgba(174,209,56,0.14); }
+/* map overlay */
+.pp-map-veil { opacity: 0; transition: opacity .3s ease; }
+.pp-map img { transition: transform .5s ease; }
+.pp-map:hover .pp-map-veil, .pp-map:focus-visible .pp-map-veil { opacity: 1; }
+.pp-map:hover img { transform: scale(1.04); }
+/* gallery strip photos */
+[data-node-id^="395:7"][role="button"] { transition: transform .25s ease, filter .25s ease; }
+[data-node-id^="395:7"][role="button"]:hover { transform: translateY(-8px); filter: none; }
+/* reward cards */
+.pp-reward { transition: transform .3s ease; }
+.pp-reward:hover { transform: translateY(-6px); }
+.pp-reward:hover .pp-reward-img { transform: rotate(-3deg) scale(1.03); }
+.pp-reward-img { transition: transform .3s ease; }
+/* social cards */
+.pp-social-card { transition: transform .3s ease, box-shadow .3s ease; }
+.pp-social-card:hover { box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.pp-icon-btn { transition: transform .18s ease, filter .18s ease; }
