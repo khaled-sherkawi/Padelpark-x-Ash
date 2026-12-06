@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from './cart.jsx'
 
@@ -68,12 +69,16 @@ function stroke(n) {
 }
 
 // Interactive wrapper: router links, external links, cart actions and toggles
-function Interactive({ lk, style, className, children }) {
+// Pages can handle their own '#action' links (join a plan, redeem a reward...)
+export const ActionCtx = createContext(null)
+
+function Interactive({ lk, style, className, children, nid }) {
+  const onAction = useContext(ActionCtx)
   const { add, toast } = useCart()
   const cls = 'pp-hit ' + (className || '')
-  if (!lk) return <div style={style} className={className}>{children}</div>
-  if (lk.startsWith('/')) return <Link to={lk} style={style} className={cls}>{children}</Link>
-  if (/^(https?:|mailto:|tel:)/.test(lk)) return <a href={lk} target={lk.startsWith('http') ? '_blank' : undefined} rel="noreferrer" style={style} className={cls}>{children}</a>
+  if (!lk) return <div style={style} className={className} data-node-id={nid}>{children}</div>
+  if (lk.startsWith('/')) return <Link to={lk} style={style} className={cls} data-node-id={nid}>{children}</Link>
+  if (/^(https?:|mailto:|tel:)/.test(lk)) return <a href={lk} target={lk.startsWith('http') ? '_blank' : undefined} rel="noreferrer" style={style} className={cls} data-node-id={nid}>{children}</a>
   const onClick = (e) => {
     if (lk.startsWith('#add')) {
       const [, name = 'Item', price = ''] = lk.split(':')
@@ -85,17 +90,17 @@ function Interactive({ lk, style, className, children }) {
       const parent = e.currentTarget.parentElement
       parent.querySelectorAll('.pp-tab').forEach((t) => t.classList.toggle('pp-tab-on', t === e.currentTarget))
     } else {
-      e.currentTarget.dispatchEvent(new CustomEvent('pp-action', { bubbles: true, detail: lk }))
+      if (onAction) onAction(lk, e)
     }
   }
-  return <div role="button" tabIndex={0} onClick={onClick} onKeyDown={(e) => e.key === 'Enter' && onClick(e)} style={style} className={cls + (lk === '#tab' ? ' pp-tab' : '')}>{children}</div>
+  return <div role="button" data-node-id={nid} tabIndex={0} onClick={onClick} onKeyDown={(e) => e.key === 'Enter' && onClick(e)} style={style} className={cls + (lk === '#tab' ? ' pp-tab' : '')}>{children}</div>
 }
 
 export function Text({ n, ox, oy }) {
   const [x, y, w, h] = n.b
   const fixed = !!n.w
   const style = {
-    position: 'absolute', left: x - ox, top: y - oy, margin: 0,
+    position: 'absolute', left: x - ox, top: y - oy + (n.oy || 0), margin: 0,
     width: fixed ? w : undefined, minHeight: fixed ? h : undefined,
     whiteSpace: fixed ? 'pre-wrap' : 'pre', textAlign: n.ah === 'C' ? 'center' : n.ah === 'R' ? 'right' : n.ah === 'J' ? 'justify' : 'left',
     lineHeight: 'normal', opacity: n.op, pointerEvents: n.np ? 'none' : undefined,
@@ -110,7 +115,7 @@ export function Text({ n, ox, oy }) {
       textTransform: s.tc === 'UPPER' ? 'uppercase' : s.tc === 'LOWER' ? 'lowercase' : s.tc === 'TITLE' ? 'capitalize' : undefined,
     }}>{s.s}</span>
   ))
-  if (n.lk) return <Interactive lk={n.lk} style={style}>{content}</Interactive>
+  if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{content}</Interactive>
   return <p style={style} data-node-id={n.i}>{content}</p>
 }
 
@@ -118,9 +123,9 @@ export function Img({ n, ox, oy, ext }) {
   const r = n.rb || n.b
   if (!r) return null
   const [x, y, w, h] = r
-  const style = { position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: ext === 'png' ? undefined : n.op, pointerEvents: n.np ? 'none' : undefined, display: 'block' }
+  const style = { position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.gh ? 0 : ext === 'png' ? undefined : n.op, pointerEvents: n.np ? 'none' : undefined, display: 'block' }
   const img = <img src={asset(n.i, ext)} alt={n.tx || ''} draggable={false} style={n.lk ? { width: '100%', height: '100%', display: 'block' } : style} className="pp-img" data-node-id={n.i} />
-  if (n.lk) return <Interactive lk={n.lk} style={style}>{img}</Interactive>
+  if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{img}</Interactive>
   return img
 }
 
@@ -140,16 +145,18 @@ export function Node({ n, ox = 0, oy = 0, custom }) {
   if (style._inset) { style.boxShadow = [style._inset, style.boxShadow].filter(Boolean).join(', '); delete style._inset }
   if (n.m === 'e') style.borderRadius = '50%'
   const kids = n.c ? n.c.map((c) => <Node key={c.i} n={c} ox={x} oy={y} custom={custom} />) : null
-  if (n.lk) return <Interactive lk={n.lk} style={style}>{kids}</Interactive>
+  if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{kids}</Interactive>
   return <div style={style} data-node-id={n.i}>{kids}</div>
 }
 
 // A full Figma frame drawn at its design size (1440 wide); the page scales it to the viewport
-export function Frame({ data, custom, children }) {
+export function Frame({ data, custom, children, onAction }) {
   return (
+    <ActionCtx.Provider value={onAction || null}>
     <div className="pp-frame" style={{ width: data.w, height: data.h, ...background(data.f) }} data-node-id={data.id}>
       {data.c.map((c) => <Node key={c.i} n={c} custom={custom} />)}
       {children}
     </div>
+    </ActionCtx.Provider>
   )
 }
