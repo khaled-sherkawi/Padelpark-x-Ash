@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { CartProvider } from './cart.jsx'
+import { scrollToId } from './ui.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
 import { SignUp, LogIn } from './pages/Auth.jsx'
@@ -28,8 +29,7 @@ function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) { setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); return }
+      if (document.getElementById(hash.slice(1))) { scrollToId(hash.slice(1), { delay: 50 }); return }
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])

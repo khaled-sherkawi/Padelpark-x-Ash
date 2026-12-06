@@ -161,6 +161,9 @@ export function Node({ n, ox = 0, oy = 0, custom }) {
 // stretch: { id: px } makes a background layer taller so a section grows with its content (images use cover).
 export function Frame({ data, custom, children, onAction, shifts = [], hidden = [], stretch = {} }) {
   const total = shifts.reduce((a, s) => a + s.h, 0)
+  // the page always ends exactly at the bottom of the shared footer
+  const foot = data.c.find((c) => c.m === 'footer')
+  const height = (foot ? foot.b[1] + foot.b[3] : data.h) + total
   const offset = (n) => shifts.reduce((a, s) => ((n.b && n.b[1] >= s.y) || (s.ids && s.ids.includes(n.i)) ? a + s.h : a), 0)
   const grow = (n) => {
     const px = stretch[n.i]; if (!px) return n
@@ -169,7 +172,7 @@ export function Frame({ data, custom, children, onAction, shifts = [], hidden = 
   }
   return (
     <ActionCtx.Provider value={onAction || null}>
-    <div className="pp-frame" style={{ width: data.w, height: data.h + total, transition: 'height .35s ease', ...background(data.f) }} data-node-id={data.id}>
+    <div className="pp-frame" style={{ width: data.w, height, transition: 'height .35s ease', ...background(data.f) }} data-node-id={data.id}>
       {data.c.map((c) => {
         const off = hidden.includes(c.i)
         return (

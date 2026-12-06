@@ -51,14 +51,21 @@ export function Dropdown({ value, options, onChange, label, trigger, style, list
     document.addEventListener('mousedown', off)
     return () => document.removeEventListener('mousedown', off)
   }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (open && list.current && idx >= 0) list.current.children[idx]?.scrollIntoView({ block: 'center' }) }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
+  // scroll inside the list only (scrollIntoView would also scroll the page)
+  const reveal = (i, center) => {
+    const ul = list.current; const li = ul?.children[i]; if (!li) return
+    if (center) ul.scrollTop = li.offsetTop - ul.clientHeight / 2 + li.offsetHeight / 2
+    else if (li.offsetTop < ul.scrollTop) ul.scrollTop = li.offsetTop
+    else if (li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight) ul.scrollTop = li.offsetTop + li.offsetHeight - ul.clientHeight
+  }
+  useEffect(() => { if (open && idx >= 0) reveal(idx, true) }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (v) => { onChange(v); setOpen(false) }
   const onKey = (e) => {
     if (e.key === 'Escape') return setOpen(false)
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); if (!open) return setOpen(true)
       const n = Math.max(0, Math.min(options.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); setHi(n)
-      list.current?.children[n]?.scrollIntoView({ block: 'nearest' }); return undefined
+      reveal(n); return undefined
     }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (open && hi >= 0) pick(options[hi][0]); else setOpen(true) }
     return undefined
@@ -92,6 +99,50 @@ export function Dropdown({ value, options, onChange, label, trigger, style, list
         </ul>
       )}
     </div>
+  )
+}
+
+// Round member photo, or their initials on lime when there is no photo
+export function Avatar({ size, photo, name, ring = 0, fontSize }) {
+  const parts = (name || '?').trim().split(/\s+/)
+  const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() // first + last name
+  return (
+    <span style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      background: LIME, boxShadow: ring ? `0 0 0 ${ring}px #ffffff` : 'none' }}>
+      {photo
+        ? <img src={photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        : <span style={{ ...fontStyle('Bebas Neue|Regular', fontSize || size * 0.5), color: GREEN, lineHeight: 1, marginTop: size * 0.04 }}>{initials}</span>}
+    </span>
+  )
+}
+
+// Smoothly scrolls the window to an element with this id (block: 'start' | 'center'), after an optional delay
+export function scrollToId(id, { block = 'start', delay = 0 } = {}) {
+  setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block }), delay)
+}
+
+// Small underlined text button, e.g. "Forgot password?"
+export function TextLink({ children, onClick, color = GREEN, size = 15, style }) {
+  return (
+    <button type="button" onClick={onClick} className="pp-textlink"
+      style={{ padding: 0, border: 0, background: 'none', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3, ...txt('Poppins|SemiBold', size, color), ...style }}>{children}</button>
+  )
+}
+
+// Round lime icon button (receipt download, cart, close)
+export function IconButton({ label, onClick, size = 46, bg = LIME, children, style }) {
+  return (
+    <button type="button" onClick={onClick} aria-label={label} title={label} className="pp-hit pp-icon-btn"
+      style={{ width: size, height: size, borderRadius: '50%', border: 0, background: bg, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', padding: 0, ...style }}>{children}</button>
+  )
+}
+
+// Cup icon used for the drinks checkout
+export function CupIcon({ color = LIME, size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+      <path d="M5 7h14l-1.6 13a1.5 1.5 0 0 1-1.5 1.3H8.1a1.5 1.5 0 0 1-1.5-1.3L5 7z" /><path d="M4 7h16" /><path d="M14 7l1.5-5" /><path d="M6 12h12" />
+    </svg>
   )
 }
 

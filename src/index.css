@@ -3,7 +3,7 @@ html, body { margin: 0; padding: 0; background: #f3efe6; }
 body { overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: geometricPrecision; }
 #root { width: 100%; }
 .pp-page { width: 1440px; display: block; }
-.pp-frame { position: relative; overflow: hidden; margin: 0; }
+.pp-frame { position: relative; overflow: clip; margin: 0; } /* clip, not hidden: hidden makes the frame scrollable by scrollIntoView, which shifted the page and left a gap under the footer */
 .pp-frame p, .pp-frame h1 { margin: 0; }
 .pp-frame img { user-select: none; }
 .pp-img { object-fit: fill; }
