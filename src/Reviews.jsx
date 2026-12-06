@@ -9,25 +9,30 @@ export const REVIEWS = [
   { name: 'Nour A.', text: 'Joined a match as a total beginner and everyone was patient. The coach’s tips after the game were gold.', bold: 'Already booked my next one.', stars: 5 },
 ]
 
-// Ash Lounge reviews are the ones visitors write in the "Review us" form (Community page)
-const KEY = 'pp-reviews'
-export function loadAshReviews() {
-  try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] }
+// Reviews visitors write in the "Review us" form (Community page): place is 'court' or 'ash'
+const KEYS = { court: 'pp-court-reviews', ash: 'pp-reviews' }
+const load = (place) => { try { return JSON.parse(localStorage.getItem(KEYS[place]) || '[]') } catch { return [] } }
+// "Yasmine El Hariri" -> "Yasmine E." like the design's "Karim H."
+export const shortName = (full) => {
+  const p = full.trim().split(/\s+/)
+  return p.length > 1 ? `${p[0]} ${p[p.length - 1][0].toUpperCase()}.` : p[0]
 }
-export function saveAshReview(r) {
-  const list = [r, ...loadAshReviews()]
-  try { localStorage.setItem(KEY, JSON.stringify(list)) } catch { /* storage unavailable */ }
+export function saveReview(place, r) {
+  const list = [r, ...load(place)]
+  try { localStorage.setItem(KEYS[place], JSON.stringify(list)) } catch { /* storage unavailable */ }
   window.dispatchEvent(new Event('pp-reviews'))
-  return list
 }
-export function useAshReviews() {
-  const [list, setList] = useState(loadAshReviews)
+// court tab: visitors' court reviews first, then the three from the design; ash tab: visitors' Ash Lounge reviews
+export function useReviewList(tab) {
+  const read = () => (tab === 'court' ? [...load('court'), ...REVIEWS] : load('ash'))
+  const [list, setList] = useState(read)
   useEffect(() => {
-    const on = () => setList(loadAshReviews())
-    window.addEventListener('pp-reviews', on)
-    window.addEventListener('storage', on)
+    setList(read())
+    const on = () => setList(read())
+    window.addEventListener('pp-reviews', on); window.addEventListener('storage', on)
     return () => { window.removeEventListener('pp-reviews', on); window.removeEventListener('storage', on) }
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab])
   return list
 }
 
@@ -43,7 +48,7 @@ export const HOME_LAYOUT = {
     center: { x: 514.9, y: 5735.8, w: 414.2, h: 203.6 },
     right: { x: 1022.6, y: 5755.8, w: 297.5, h: 163.6 },
   },
-  track: { x: 528.7, y: 5976.6 + 60.8, w: 386.6, h: 2.8, dy: 0.7 },
+  track: { x: 528.7, y: 6037.4, w: 386.6, h: 2.8, dy: 0 },
 }
 export const COMMUNITY_LAYOUT = {
   s: 498.6 / 414.2,
@@ -52,7 +57,7 @@ export const COMMUNITY_LAYOUT = {
     center: { x: 469.2, y: 1685, w: 498.6, h: 245.2 },
     right: { x: 1138.3, y: 1709.1, w: 358.2, h: 197 },
   },
-  track: { x: 486, y: 2045, w: 465.4, h: 3.3, dy: 0.8 },
+  track: { x: 486, y: 2045, w: 465.4, h: 3.3, dy: 0 },
 }
 
 // inner positions measured on the homepage cards (scale 1)
