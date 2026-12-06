@@ -49,3 +49,30 @@ a:hover > [data-node-id="I395:608;11:27"] span { color: #aed138 !important; }
 .pp-star { transition: transform .15s ease; }
 .pp-star:hover { transform: scale(1.15); }
 .pp-input:focus { outline: 2px solid #aed138; outline-offset: 1px; }
+
+/* interactive elements always receive clicks, even inside decorative layers */
+.pp-frame a, .pp-frame button, .pp-frame input, .pp-frame select, .pp-frame textarea, .pp-frame label, .pp-frame [role="button"], .pp-frame p, .pp-frame article, .pp-frame form { pointer-events: auto; }
+.pp-frame p[style*="pointer-events: none"] { pointer-events: none; }
+
+.pp-cup img { transition: transform .3s ease, filter .3s ease; }
+.pp-cup:hover img { transform: translateY(-6px) rotate(-3deg); filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+
+/* Membership benefit photos: title and veil appear on hover */
+.pp-benefit img { transition: transform .5s ease; }
+.pp-benefit-veil, .pp-benefit-text { opacity: 0; transition: opacity .3s ease; }
+.pp-benefit-text { transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+.pp-benefit:hover img, .pp-benefit:focus-visible img { transform: scale(1.05); }
+.pp-benefit:hover .pp-benefit-veil, .pp-benefit:focus-visible .pp-benefit-veil { opacity: 1; }
+.pp-benefit:hover .pp-benefit-text, .pp-benefit:focus-visible .pp-benefit-text { opacity: 1; transform: none; }
+
+@keyframes pp-stamp { from { transform: scale(.3) rotate(-40deg); opacity: 0; } to { transform: none; opacity: 1; } }
+/* reward cards on Profile: lift instead of brightening (no edges around the cups) */
+[data-node-id="373:546"].pp-hit:hover, [data-node-id="373:555"].pp-hit:hover, [data-node-id="373:563"].pp-hit:hover { filter: none; transform: translateY(-6px); }
+[data-node-id="373:546"].pp-hit, [data-node-id="373:555"].pp-hit, [data-node-id="373:563"].pp-hit { transition: transform .3s ease; }
+.pp-field2::placeholder { color: rgba(217,217,217,0.57); }
+.pp-avatar-edit { opacity: 0; transition: opacity .25s ease; }
+.pp-avatar-btn:hover .pp-avatar-edit, .pp-avatar-btn:focus-visible .pp-avatar-edit { opacity: 1; }
+
+.pp-photo img { transition: transform .45s ease; }
+.pp-photo:hover { transform: translateY(-6px); }
+.pp-photo:hover img { transform: scale(1.06); }
