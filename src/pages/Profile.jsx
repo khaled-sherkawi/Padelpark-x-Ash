@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import data from '../data/profile.json'
 import { Frame, Img, fontStyle, asset } from '../Frame.jsx'
-import { Button, RewardCard, DownloadIcon, GREEN, LIME, LEAF, abs, txt } from '../ui.jsx'
+import { Avatar, Button, IconButton, RewardCard, DownloadIcon, TextLink, GREEN, LIME, LEAF, abs, txt, scrollToId } from '../ui.jsx'
 import { downloadReceipt } from '../receipt.js'
-import { Nav, Footer, Avatar } from '../Chrome.jsx'
+import { bookingSummary } from '../booking.js'
+import { Nav, Footer } from '../Chrome.jsx'
 import Accordion from '../Accordion.jsx'
 import StampCard from '../StampCard.jsx'
 import { useCart } from '../cart.jsx'
-import { TIERS, getPlan, savePlan, fmtDate, getBookings, getStamps, getPoints, redeem, FREE_DAY_AT, useAccount, updateProfile, changePassword, signOut } from '../account.js'
+import { TIERS, getPlan, savePlan, fmtDate, getBookings, getStamps, getPoints, redeem, FREE_DAY_AT, forgotPassword, useAccount, updateProfile, changePassword, signOut } from '../account.js'
 
 const PERK_Y = [1184, 1213, 1246, 1276, 1309]
 const HEADER_Y = 140
@@ -79,7 +80,7 @@ function AccountHeader({ toast }) {
           <p style={{ ...abs(285, y0 + 98, 600, 26), ...txt('Poppins|Medium', 17, 'rgba(1,77,60,0.75)') }}>{session.email}{profile.phone ? ` · ${profile.phone}` : ''}</p>
           <div style={{ position: 'absolute', left: 1172, top: y0 + 30 }}><Button size="sm" style={{ ...outline, width: 118 }} onClick={logout}>Log out</Button></div>
 
-          <form onSubmit={saveDetails} noValidate style={{ ...abs(150, y0 + 165, 560, 170) }}>
+          <form onSubmit={saveDetails} noValidate style={{ ...abs(150, y0 + 160, 560, 190) }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10 }}>
               <p style={txt('Poppins|Bold', 20)}>Personal details</p>
               {!editing && <Button size="sm" variant="green" onClick={() => setEditing(true)} aria-label="Edit personal details">Edit</Button>}
@@ -96,15 +97,15 @@ function AccountHeader({ toast }) {
                 </div>
               </>
             ) : (
-              <div style={{ display: 'flex', gap: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 16px' }}>
                 {[['Full name', profile.name || session.name], ['Phone number', profile.phone || 'Not added yet'], ['Email', session.email]].map(([k, v]) => (
-                  <div key={k} style={{ flex: 1, minWidth: 0 }}><p style={label}>{k}</p><p style={{ ...txt('Poppins|Medium', 16, 'rgba(1,77,60,0.8)'), marginTop: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v}</p></div>
+                  <div key={k} style={{ minWidth: 0, gridColumn: k === 'Email' ? '1 / -1' : undefined }}><p style={label}>{k}</p><p style={{ ...txt('Poppins|Medium', 16, 'rgba(1,77,60,0.8)'), marginTop: 6, overflowWrap: 'anywhere' }}>{v}</p></div>
                 ))}
               </div>
             )}
           </form>
 
-          <form onSubmit={savePw} noValidate style={{ ...abs(150, y0 + 365, 560, 150) }}>
+          <form onSubmit={savePw} noValidate style={{ ...abs(150, y0 + 375, 580, 150), display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
             <p style={{ ...txt('Poppins|Bold', 20), marginBottom: 10 }}>Password</p>
             {pwOpen ? (
               <>
@@ -118,7 +119,13 @@ function AccountHeader({ toast }) {
                   <Button size="sm" style={outline} onClick={() => { setPwOpen(false); setPw({ cur: '', next: '', confirm: '' }) }}>Cancel</Button>
                 </div>
               </>
-            ) : <Button size="sm" variant="green" onClick={() => setPwOpen(true)}>Update password</Button>}
+            ) : (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <input aria-label="Password (hidden)" className="pp-input pp-field2" type="password" value="password" readOnly tabIndex={-1} style={{ ...field, width: 300, cursor: 'default', letterSpacing: 2 }} />
+                <Button size="sm" variant="green" onClick={() => setPwOpen(true)}>Update password</Button>
+              </div>
+            )}
+            <TextLink size={14} onClick={() => toast(forgotPassword(session.email))} style={{ marginTop: 10 }}>Forgot password?</TextLink>
           </form>
         </>
       ) : (
@@ -134,7 +141,7 @@ function AccountHeader({ toast }) {
       {/* stamps (Figma "Sip. Stamp. Repeat" design), 1 stamp per booked court, 8 = a free drink */}
       <StampCard x={762} y={y0 + 90} stamps={stamps} scale={0.78} />
       <p style={{ ...abs(762, y0 + 450, 540, 60), ...txt('Poppins|SemiBold', 18), lineHeight: '26px' }}>
-        {session ? `${stamps}/8 stamps · ` : 'Each court booking earns a stamp. '}Collect 8 stamps & enjoy your next sip for <span style={{ color: '#83be42' }}>FREE!</span>
+        {session ? `${stamps}/8 stamps · ` : 'Each court booking earns a stamp. '}Collect 8 stamps & enjoy your next sip for <span style={{ color: LEAF }}>FREE!</span>
       </p>
     </>
   )
@@ -259,8 +266,7 @@ export default function Profile() {
             <span style={{ flex: 2 }}><b>{b.court}</b><br />{b.dateLabel} · {b.time} · {b.duration}</span>
             <span style={{ flex: 1 }}>{b.players} player{b.players > 1 ? 's' : ''}<br />{b.pay === 'visa' ? `Visa •••• ${b.last4}` : 'At the door'}</span>
             <b>${b.total}</b>
-            <button type="button" onClick={() => downloadReceipt(b)} aria-label="Download receipt" title="Download receipt" className="pp-hit pp-icon-btn"
-              style={{ width: 36, height: 36, borderRadius: '50%', border: 0, background: LIME, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><DownloadIcon size={18} /></button>
+            <IconButton label="Download receipt" size={36} onClick={() => downloadReceipt(bookingSummary(b))}><DownloadIcon size={18} /></IconButton>
           </div>
         ))}
       </div>
@@ -313,7 +319,7 @@ export default function Profile() {
     '373:546': () => <Rewards key="rewards" session={session} points={points} onRedeem={onRedeem} />,
     subs: () => <Accordion key="subs" x={628} items={SUBS} fill="#ffffff" onGrow={setGrow} initial={hash === '#bookings' ? 0 : -1} />,
   }
-  useEffect(() => { if (hash === '#bookings') setTimeout(() => document.getElementById('bookings')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400) }, [hash])
+  useEffect(() => { if (hash === '#bookings') scrollToId('bookings', { block: 'center', delay: 400 }) }, [hash])
   return (
     <Frame data={data} custom={custom} stretch={{ '330:1494': grow, '330:1497': grow }} shifts={[{ y: HEADER_Y, h: HEADER_H }, { y: ROWS_END, h: grow }]}>
       <AccountHeader toast={toast} />
