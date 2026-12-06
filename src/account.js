@@ -54,16 +54,19 @@ export function useAccount() {
   return state
 }
 
+// ---- per-member data: everything below belongs to the logged-in member only ----
+const mine = (k) => { const s = getSession(); return s ? `${k}:${s.email}` : null }
+const getMine = (k, d) => { const key = mine(k); return key ? get(key, d) : d }
+const setMine = (k, v) => { const key = mine(k); if (key) { set(key, v); notify() } }
+
 // ---- membership ----
 export const TIERS = {
   'Social Member': { sub: 'For the social players.', month: 19, year: 199, save: 'save 17%', perks: ['For the social players.', 'Community Access', 'Member-only Invitations', 'Ash Lounge offers (10% off)', 'Birthday Surprise'] },
   'Player Member': { sub: 'For the regular players.', month: 39, year: 399, save: 'save 15%', perks: ['All social benefits', 'Priority court booking', 'Special courts rates (15% off)', 'Monthly Ash Lounge drink (free drink) ', 'Tournament access'] },
   'Elite Member': { sub: 'For the ultimate experience', month: 69, year: 699, save: 'save 15%', perks: ['All player benefits', 'Premium booking privileges', 'Guest passes (2 per month)', 'VIP event invitations', 'Exclusive club merchandise ( welcome kit)'] },
 }
-// The Profile design shows an Elite yearly plan due December 2 2027
-const DEFAULT_PLAN = { tier: 'Elite Member', billing: 'year', since: '2026-12-02', next: '2027-12-02', cancelled: false }
-export const getPlan = () => get('pp-membership', DEFAULT_PLAN)
-export const savePlan = (p) => { set('pp-membership', p); notify() }
+export const getPlan = () => getMine('pp-membership', null)
+export const savePlan = (p) => setMine('pp-membership', p)
 export function joinPlan(tier, billing = 'month') {
   const now = new Date(); const next = new Date(now)
   if (billing === 'year') next.setFullYear(next.getFullYear() + 1); else next.setMonth(next.getMonth() + 1)
@@ -76,10 +79,23 @@ export const fmtDate = (iso) => {
   return `${d.toLocaleString('en-US', { month: 'long' })} ${d.getDate()} ${d.getFullYear()}`
 }
 
-// ---- bookings & stamps (one stamp per confirmed booking, 8 stamps = a free drink) ----
-export const getBookings = () => get('pp-bookings', [])
+// ---- bookings, stamps and points ----
+// every confirmed booking: +1 stamp (8 stamps = a free drink) and +50 loyalty points
+export const POINTS_PER_BOOKING = 50
+export const FREE_DAY_AT = 300
+export const getBookings = () => getMine('pp-bookings', [])
+export const getStamps = () => getMine('pp-stamps', 0)
+export const getPoints = () => getMine('pp-points', 0)
 export function addBooking(b) {
-  const list = [b, ...getBookings()]; set('pp-bookings', list)
-  set('pp-stamps', Math.min(8, getStamps() + 1)); notify(); return list
+  if (!getSession()) return []
+  const list = [b, ...getBookings()]
+  setMine('pp-bookings', list)
+  setMine('pp-stamps', (getStamps() + 1) % 9)
+  setMine('pp-points', getPoints() + POINTS_PER_BOOKING)
+  return list
 }
-export const getStamps = () => get('pp-stamps', 3)
+export function redeem(points) {
+  if (getPoints() < points) return false
+  setMine('pp-points', getPoints() - points); return true
+}
+export const tierFor = (pts) => (pts >= 600 ? 'Gold' : pts >= 300 ? 'Silver' : 'Bronze')

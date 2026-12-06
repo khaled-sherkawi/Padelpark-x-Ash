@@ -69,7 +69,8 @@ const INNER = {
 function Avatar({ review, s, left, top }) {
   const box = { position: 'absolute', left, top, width: 107.7 * s, height: 107.7 * s, transition: T(['left', 'top']) }
   if (!review.mine) return <img src={asset('395:680')} alt="" style={box} />
-  const initials = review.name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase()
+  const parts = review.name.trim().split(/\s+/)
+  const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
   const d = 80.1 * s
   return (
     <div style={box}>
@@ -105,7 +106,7 @@ function Card({ review, slot, s, slots, onClick }) {
       </div>
       <div style={{ position: 'absolute', left: k.pill[0] * s, top: k.pill[1] * s, width: k.pill[2] * s, height: k.pill[3] * s, borderRadius: 689.6, background: '#d9d9d9',
         boxShadow: `0 ${6.9 * s}px ${13.8 * s}px 0 rgba(0,38,26,0.2)`, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: T(['left', 'top', 'width', 'height']) }}>
-        <span style={{ ...fontStyle('Comfortaa|Bold', k.pfz * s), color: GREEN, lineHeight: 'normal', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '88%', transition: T(['font-size']) }}>{review.name}</span>
+        <span style={{ ...fontStyle('Comfortaa|Bold', k.pfz * s), color: GREEN, lineHeight: 'normal', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '88%', transition: T(['font-size']) }}>{review.mine ? shortName(review.name) : review.name}</span>
       </div>
     </article>
   )
