@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { asset, fontStyle } from '../Frame.jsx'
 import { Nav, Footer, AUTH_NAV } from '../Chrome.jsx'
 import { useCart } from '../cart.jsx'
+import { signUp, signIn } from '../account.js'
 
 const GREEN = '#014d3c'
 const abs = (x, y, w, h) => ({ position: 'absolute', left: x, top: y, width: w, height: h })
@@ -67,13 +68,8 @@ export function SignUp() {
     if (!emailOk(f.email)) return setErr('Please enter a valid email address.')
     if (f.password.length < 6) return setErr('Password must be at least 6 characters.')
     if (f.password !== f.confirm) return setErr('Passwords do not match.')
-    try {
-      const users = JSON.parse(localStorage.getItem('pp-users') || '{}')
-      if (users[f.email.toLowerCase()]) return setErr('An account with this email already exists.')
-      users[f.email.toLowerCase()] = { name: f.name.trim(), password: f.password }
-      localStorage.setItem('pp-users', JSON.stringify(users))
-      localStorage.setItem('pp-session', JSON.stringify({ name: f.name.trim(), email: f.email }))
-    } catch { /* storage unavailable */ }
+    const e2 = signUp({ name: f.name.trim(), email: f.email, password: f.password })
+    if (e2) return setErr(e2)
     toast(`Welcome to Padel Park × Ash, ${f.name.trim().split(' ')[0]}!`)
     nav('/')
   }
@@ -108,10 +104,8 @@ export function LogIn() {
     e.preventDefault()
     if (!emailOk(f.email)) return setErr('Please enter a valid email address.')
     if (!f.password) return setErr('Please enter your password.')
-    let user
-    try { user = JSON.parse(localStorage.getItem('pp-users') || '{}')[f.email.toLowerCase()] } catch { /* storage unavailable */ }
-    if (!user || user.password !== f.password) return setErr('Email or password is incorrect.')
-    try { localStorage.setItem('pp-session', JSON.stringify({ name: user.name, email: f.email })) } catch { /* storage unavailable */ }
+    const user = signIn(f.email, f.password)
+    if (!user) return setErr('Email or password is incorrect.')
     toast(`Welcome back, ${user.name.split(' ')[0]}!`)
     nav('/')
   }
