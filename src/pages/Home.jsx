@@ -1,18 +1,57 @@
 import { useState } from 'react'
 import data from '../data/home.json'
-import { Frame, Text, Img } from '../Frame.jsx'
-import { Nav, Footer, MAIN_NAV } from '../Chrome.jsx'
-import Reviews, { REVIEWS, HOME_LAYOUT, ReviewTabs, useAshReviews, useCarousel } from '../Reviews.jsx'
+import { Frame, Node, Text, Img, asset } from '../Frame.jsx'
+import { Nav, Footer } from '../Chrome.jsx'
+import Reviews, { HOME_LAYOUT, ReviewTabs, useReviewList, useCarousel } from '../Reviews.jsx'
+import { useCart } from '../cart.jsx'
+import { HOURS, PLAYERS, playersLabel, upcomingDays } from '../booking.js'
+import PhotoCarousel, { CONNECT_PHOTOS } from '../PhotoCarousel.jsx'
 
-const ANCHORS = { about: 5034, gallery: 2182, contact: 6313, events: 934, menu: 1519, loyalty: 2983, reviews: 5543 }
+const ANCHORS = { about: 5034, events: 934, menu: 1519, loyalty: 2983, reviews: 5543, gallery: 6060, contact: 6313, connect: 6415 }
+
+// "The Perfect Cup": the three cups turn around the ring; the one on the right is the featured drink
+const CUPS = [
+  { img: '395:627', name: 'Iced Spanish', full: 'Iced Spanish Latte', price: 5 },
+  { img: '395:628', name: 'Strawberry', full: 'Strawberry Smoothie', price: 4 },
+  { img: '395:629', name: 'Matcha Frappe', full: 'Matcha Frappe', price: 5 },
+]
+const SLOTS = [ // right (featured), bottom, top: Figma positions of 395:627 / 628 / 629
+  { x: 871.1, y: 1738.9, w: 174.8, h: 236.9 },
+  { x: 760.6, y: 1983.4, w: 143, h: 194.1 },
+  { x: 760.6, y: 1559.2, w: 143, h: 192.5 },
+]
+
+// one of the three hero fields (DATE / TIME / PLAYERS): a real dropdown laid over the design's label, value and chevron
+function HeroPicker({ x, w, label, value, options, onChange }) {
+  return (
+    <label className="pp-hit" style={{ position: 'absolute', left: x, top: 699, width: w, height: 65.7, cursor: 'pointer', zIndex: 3 }}>
+      <span className="sr-only">{label}</span>
+      <select className="pp-select" value={value} onChange={(e) => onChange(e.target.value)}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}>
+        {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+      </select>
+    </label>
+  )
+}
 
 export default function Home() {
+  const { add } = useCart()
   const [tab, setTab] = useState('court')
-  const ash = useAshReviews()
-  const list = tab === 'court' ? REVIEWS : ash
+  const list = useReviewList(tab)
   const n = list.length
-  const { active, setActive, step, paused } = useCarousel(n, 1)
+  const { active, setActive, step, paused } = useCarousel(n, tab === 'court' ? 1 : 0)
   const changeTab = (t) => { setTab(t); setActive(t === 'court' ? 1 : 0) }
+
+  const days = upcomingDays()
+  const [date, setDate] = useState(days[0].iso)
+  const [time, setTime] = useState('6:00 PM')
+  const [players, setPlayers] = useState(4)
+  const day = days.find((d) => d.iso === date) || days[0]
+  const bookUrl = `/court-booking?date=${date}&time=${encodeURIComponent(time)}&players=${players}`
+
+  const [front, setFront] = useState(0) // which cup sits in the featured (right) slot
+  const slotOf = (i) => (i - front + 3) % 3
+  const cup = CUPS[front]
 
   const arrow = (dir, label) => (n2, ox, oy) => (
     <button key={n2.i} type="button" aria-label={label} className="pp-hit pp-plain" onClick={() => step(dir)} disabled={n < 2}
@@ -20,11 +59,40 @@ export default function Home() {
       <Img n={{ ...n2, rb: [0, 0, n2.rb[2], n2.rb[3]] }} ox={0} oy={0} ext="svg" />
     </button>
   )
+  const swapText = (s) => (n2, ox, oy) => <Text key={n2.i} n={{ ...n2, sg: [{ ...n2.sg[0], s }] }} ox={ox} oy={oy} />
 
   const custom = {
-    nav: () => <Nav key="nav" {...MAIN_NAV} active="HOME" />,
+    nav: () => <Nav key="nav" />,
     footer: (n2) => <Footer key="footer" top={n2.b[1]} />,
-    // animated reviews carousel replaces the three static cards, the centre avatar and the progress bar
+    // hero booking widget
+    '395:600': swapText(day.short),
+    '395:599': swapText(time),
+    '395:598': swapText(playersLabel(players)),
+    '395:608': (n2, ox, oy) => <Node key={n2.i} n={{ ...n2, lk: bookUrl }} ox={ox} oy={oy} />,
+    // cups carousel
+    '395:627': (n2, ox, oy) => CUPS.map((c, i) => {
+      const s = SLOTS[slotOf(i)]
+      const featured = slotOf(i) === 0
+      return (
+        <button key={c.img} type="button" aria-label={`Show ${c.full}`} onClick={() => setFront(i)} className="pp-cup"
+          style={{ position: 'absolute', left: s.x - ox, top: s.y - oy, width: s.w, height: s.h, padding: 0, border: 0, background: 'none', cursor: featured ? 'default' : 'pointer', zIndex: featured ? 3 : 2,
+            transition: 'left .7s cubic-bezier(.65,0,.35,1), top .7s cubic-bezier(.65,0,.35,1), width .7s cubic-bezier(.65,0,.35,1), height .7s cubic-bezier(.65,0,.35,1)' }}>
+          <img src={asset(c.img)} alt={c.full} draggable={false} style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain' }} />
+        </button>
+      )
+    }),
+    '395:628': () => null,
+    '395:629': () => null,
+    '395:622': (n2, ox, oy) => <div key={'cupname' + front} style={{ animation: 'pp-fade .5s ease' }}>{swapText(cup.name)({ ...n2, w: 0 }, ox, oy)}</div>,
+    '395:630': (n2, ox, oy) => <div key={'cupprice' + front} style={{ animation: 'pp-fade .5s ease' }}>{swapText(`${cup.price}$`)(n2, ox, oy)}</div>,
+    '395:631': (n2) => (
+      <button key={n2.i} type="button" aria-label={`Add ${cup.full} to cart`} onClick={() => add(cup.full, cup.price)} className="pp-hit"
+        style={{ position: 'absolute', left: n2.b[0], top: n2.b[1], width: n2.b[2], height: n2.b[3], borderRadius: '50%', border: 0, padding: 0, background: '#d9d9d9', cursor: 'pointer' }} />
+    ),
+    // "Let us Connect" photos: one reusable card size, arrows slide the row
+    '395:639': () => <PhotoCarousel key="connect" photos={CONNECT_PHOTOS} x={120} y={2470} width={1200} arrowY={2609.7} />,
+    ...Object.fromEntries(['395:641', '395:642', '395:643', '395:644', '395:645', '395:646', '395:647', '395:648', '395:649'].map((id) => [id, () => null])),
+    // reviews
     '395:668': () => (
       <div key="reviews" onMouseEnter={() => { paused.current = true }} onMouseLeave={() => { paused.current = false }}>
         <Reviews list={list} active={active} go={setActive} layout={HOME_LAYOUT} />
@@ -42,6 +110,9 @@ export default function Home() {
   }
   return (
     <Frame data={data} custom={custom}>
+      <HeroPicker x={456} w={134} label="Date" value={date} options={days.map((d) => [d.iso, d.long])} onChange={setDate} />
+      <HeroPicker x={605} w={140} label="Time" value={time} options={HOURS.map((h) => [h, h])} onChange={setTime} />
+      <HeroPicker x={760} w={140} label="Players" value={players} options={PLAYERS.map((p) => [p, playersLabel(p)])} onChange={(v) => setPlayers(Number(v))} />
       {Object.entries(ANCHORS).map(([k, y]) => <span key={k} id={k} style={{ position: 'absolute', top: y, left: 0, width: 1, height: 1 }} />)}
     </Frame>
   )
