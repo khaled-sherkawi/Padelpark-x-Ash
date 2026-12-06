@@ -100,12 +100,15 @@ export function Text({ n, ox, oy }) {
   const [x, y, w, h] = n.b
   const fixed = !!n.w
   const style = {
-    position: 'absolute', left: x - ox, top: y - oy + (n.oy || 0), margin: 0,
+    position: 'absolute', left: x - ox + (n.ox || 0), top: y - oy + (n.oy || 0), margin: 0,
     width: fixed ? w : undefined, minHeight: fixed ? h : undefined,
     whiteSpace: fixed ? 'pre-wrap' : 'pre', textAlign: n.ah === 'C' ? 'center' : n.ah === 'R' ? 'right' : n.ah === 'J' ? 'justify' : 'left',
     lineHeight: 'normal', opacity: n.op, pointerEvents: n.np ? 'none' : undefined,
     ...shadows(n.fx, true),
   }
+  // rotated (Figma rotation is counter-clockwise) or mirrored text, rotating around the layer's top-left like Figma
+  if (n.rt || n.fl || n.sc) { style.transformOrigin = '0 0'; style.transform = `${n.fl ? 'scaleX(-1) ' : ''}${n.rt ? `rotate(${-n.rt}deg) ` : ''}${n.sc ? `scale(${n.sc[0]}, ${n.sc[1]})` : ''}` }
+  if (n.st) { style.WebkitTextStroke = `${n.st[1]}px ${n.st[0]}`; style.paintOrder = 'stroke fill' }
   if (!fixed && n.ah === 'C') { style.width = w; style.whiteSpace = 'pre' }
   if (!fixed && n.ah === 'R') { style.width = w }
   const content = n.sg.map((s, i) => (
@@ -123,7 +126,7 @@ export function Img({ n, ox, oy, ext }) {
   const r = n.rb || n.b
   if (!r) return null
   const [x, y, w, h] = r
-  const style = { position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.gh ? 0 : ext === 'png' ? undefined : n.op, pointerEvents: n.np ? 'none' : undefined, display: 'block' }
+  const style = { position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, opacity: n.gh ? 0 : ext === 'png' ? undefined : n.op, pointerEvents: n.lk ? 'auto' : 'none', display: 'block' }
   const img = <img src={asset(n.i, ext)} alt={n.tx || ''} draggable={false} style={n.lk ? { width: '100%', height: '100%', display: 'block' } : style} className="pp-img" data-node-id={n.i} />
   if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{img}</Interactive>
   return img
@@ -144,17 +147,27 @@ export function Node({ n, ox = 0, oy = 0, custom }) {
   if (n.gh) { delete style.backgroundColor; delete style.backgroundImage; delete style.boxShadow; delete style.outline; delete style.border; delete style.borderColor; style._inset = undefined }
   if (style._inset) { style.boxShadow = [style._inset, style.boxShadow].filter(Boolean).join(', '); delete style._inset }
   if (n.m === 'e') style.borderRadius = '50%'
+  // plain shapes never catch clicks, so decorative layers can't block the buttons under them
+  style.pointerEvents = n.lk ? 'auto' : 'none'
   const kids = n.c ? n.c.map((c) => <Node key={c.i} n={c} ox={x} oy={y} custom={custom} />) : null
   if (n.lk) return <Interactive lk={n.lk} style={style} nid={n.i}>{kids}</Interactive>
   return <div style={style} data-node-id={n.i}>{kids}</div>
 }
 
 // A full Figma frame drawn at its design size (1440 wide); the page scales it to the viewport
-export function Frame({ data, custom, children, onAction }) {
+// shifts: [{ y, h }] opens space at frame height y (accordions, booking steps, profile header);
+// every top-level layer starting at or below y moves down by h, smoothly.
+export function Frame({ data, custom, children, onAction, shifts = [] }) {
+  const total = shifts.reduce((a, s) => a + s.h, 0)
+  const offset = (n) => shifts.reduce((a, s) => ((n.b && n.b[1] >= s.y) || (s.ids && s.ids.includes(n.i)) ? a + s.h : a), 0)
   return (
     <ActionCtx.Provider value={onAction || null}>
-    <div className="pp-frame" style={{ width: data.w, height: data.h, ...background(data.f) }} data-node-id={data.id}>
-      {data.c.map((c) => <Node key={c.i} n={c} custom={custom} />)}
+    <div className="pp-frame" style={{ width: data.w, height: data.h + total, transition: 'height .35s ease', ...background(data.f) }} data-node-id={data.id}>
+      {data.c.map((c) => (
+        <div key={c.i} className="pp-shift" style={{ position: 'absolute', left: 0, top: offset(c), width: 0, height: 0, transition: 'top .35s ease' }}>
+          <Node n={c} custom={custom} />
+        </div>
+      ))}
       {children}
     </div>
     </ActionCtx.Provider>
