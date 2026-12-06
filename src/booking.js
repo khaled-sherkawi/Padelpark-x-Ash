@@ -27,3 +27,15 @@ export const COURTS = {
   outdoor: { name: 'Outdoors Standard Court', hour: 10, day: 35 },
   indoor: { name: 'Indoors Standard Court', hour: 8, day: 30 },
 }
+
+// A court booking as a summary (used by the booking summary, the receipt and Booking History)
+export const bookingSummary = (b) => ({
+  title: 'Booking summary',
+  receiptTitle: 'BOOKING RECEIPT',
+  no: `PP-${String(b.at).slice(-6)}`,
+  at: b.at,
+  rows: [['Court', b.court], ['Date', b.dateLabel], ['Time', b.time], ['Duration', b.duration], ['Players', playersLabel(b.players)],
+    ['Payment', b.pay === 'visa' ? `Visa •••• ${b.last4}` : 'At the door']],
+  total: `$${b.total}`,
+  note: b.pay === 'door' ? 'Please pay at the front desk when you arrive.' : 'Demo payment: no money was charged.',
+})

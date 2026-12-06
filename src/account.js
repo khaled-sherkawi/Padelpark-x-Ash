@@ -99,3 +99,13 @@ export function redeem(points) {
   setMine('pp-points', getPoints() - points); return true
 }
 export const tierFor = (pts) => (pts >= 600 ? 'Gold' : pts >= 300 ? 'Silver' : 'Bronze')
+
+// ---- drinks orders (Ash Lounge) ----
+export const getOrders = () => getMine('pp-orders', [])
+export const addOrder = (o) => setMine('pp-orders', [o, ...getOrders()])
+
+export const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e || '')
+// No mail server yet: returns the snackbar text a real reset flow would show
+export const forgotPassword = (email) => (emailOk(email)
+  ? `We sent a password reset link to ${email}. Check your inbox`
+  : 'Enter your email above, then tap Forgot password? again')
