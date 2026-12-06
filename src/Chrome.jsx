@@ -1,32 +1,20 @@
 import { Link, useLocation } from 'react-router-dom'
 import { asset, fontStyle } from './Frame.jsx'
 import { useAccount } from './account.js'
+import { useCart } from './cart.jsx'
+import { Avatar, CupIcon, GREEN, LIME, LEAF, abs } from './ui.jsx'
 
-const GREEN = '#014d3c'
-const LIME = '#aed138'
-const abs = (x, y, w, h) => ({ position: 'absolute', left: x, top: y, width: w, height: h })
 
 // One navigation for every page. The page you are on is shown in white capitals, like "HOME" in the design.
 const ITEMS = [['Home', '/'], ['Events', '/events'], ['Court Booking', '/court-booking'], ['Community', '/community'], ['Profile', '/profile'], ['Membership', '/membership'], ['Menu', '/products']]
 const ACTIVE = { '/': 'Home', '/menu': 'Menu', '/products': 'Menu', '/events': 'Events', '/court-booking': 'Court Booking', '/community': 'Community', '/profile': 'Profile', '/membership': 'Membership' }
-
-export function Avatar({ size, photo, name, ring = 0, fontSize }) {
-  const initials = (name || '?').trim().split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase()
-  return (
-    <span style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-      background: LIME, boxShadow: ring ? `0 0 0 ${ring}px #ffffff` : 'none' }}>
-      {photo
-        ? <img src={photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        : <span style={{ ...fontStyle('Bebas Neue|Regular', fontSize || size * 0.5), color: GREEN, lineHeight: 1, marginTop: size * 0.04 }}>{initials}</span>}
-    </span>
-  )
-}
 
 // Top navigation pill (Figma "Group 80"), fixed while scrolling
 export function Nav() {
   const { pathname } = useLocation()
   const active = ACTIVE[pathname]
   const { session, profile } = useAccount()
+  const { count, openCheckout } = useCart()
   return (
     <header style={{ ...abs(171, 25, 1098, 83), position: 'fixed', zIndex: 100 }} className="pp-nav">
       <div style={{ ...abs(0, 0, 1098, 83), background: LIME, borderRadius: 50 }} />
@@ -48,15 +36,21 @@ export function Nav() {
       </nav>
       {session ? (
         <Link to="/profile" aria-label="Your profile" className="pp-hit pp-btn pp-signup"
-          style={{ ...abs(915, 18, 134, 45), borderRadius: 50, display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px 0 6px', boxSizing: 'border-box' }}>
+          style={{ ...abs(910, 19, 124, 45), borderRadius: 50, display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px 0 6px', boxSizing: 'border-box' }}>
           <Avatar size={33} photo={profile.photo} name={session.name} />
           <span style={{ ...fontStyle('Poppins|Bold', session.name.split(' ')[0].length > 8 ? 13 : 15), color: LIME, lineHeight: 'normal', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{session.name.split(' ')[0]}</span>
         </Link>
       ) : (
-        <Link to="/signup" className="pp-hit pp-btn pp-signup" style={{ ...abs(915, 18, 134, 45), borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ ...fontStyle('Poppins|Bold', 18), color: LIME, lineHeight: 'normal' }}>Sign Up</span>
+        <Link to="/login" className="pp-hit pp-btn pp-signup" style={{ ...abs(910, 19, 124, 45), borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ ...fontStyle('Poppins|Bold', 18), color: LIME, lineHeight: 'normal' }}>Log In</span>
         </Link>
       )}
+      {/* drinks checkout: the cup opens the order summary */}
+      <button type="button" onClick={openCheckout} aria-label={`Drinks checkout, ${count} item${count === 1 ? '' : 's'}`} title="Drinks checkout" className="pp-hit pp-btn"
+        style={{ ...abs(1043, 20, 43, 43), borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <CupIcon />
+        {count > 0 && <span style={{ position: 'absolute', right: -4, top: -4, minWidth: 20, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 10, background: '#ffffff', boxShadow: `0 0 0 2px ${LIME}`, ...fontStyle('Poppins|Bold', 12), color: GREEN, lineHeight: '20px', textAlign: 'center' }}>{count}</span>}
+      </button>
     </header>
   )
 }
@@ -74,8 +68,8 @@ export function Footer({ top }) {
       <img src={`${import.meta.env.BASE_URL}assets/footer-mark.png`} alt="padel park × ash" style={{ position: 'absolute', left: 0, bottom: 0, width: 930, height: 166, display: 'block' }} />
       {COLS.map((col) => (
         <div key={col.title}>
-          <span style={{ ...abs(col.x, 88.5, 7, 7), borderRadius: '50%', background: '#83be42' }} />
-          <span style={{ position: 'absolute', left: col.x + 15, top: 83, ...fontStyle('Poppins|SemiBold', 12), letterSpacing: '1.92px', color: '#83be42', lineHeight: 'normal' }}>{col.title}</span>
+          <span style={{ ...abs(col.x, 88.5, 7, 7), borderRadius: '50%', background: LEAF }} />
+          <span style={{ position: 'absolute', left: col.x + 15, top: 83, ...fontStyle('Poppins|SemiBold', 12), letterSpacing: '1.92px', color: LEAF, lineHeight: 'normal' }}>{col.title}</span>
           {col.links.map(([label, to], i) => (
             <Link key={label} to={to} className="pp-footlink"
               style={{ position: 'absolute', left: col.x, top: 113 + i * 35, ...fontStyle('Poppins|Medium', 15), color: 'rgba(255,255,255,0.88)', lineHeight: 'normal', whiteSpace: 'pre' }}>{label}</Link>
@@ -83,17 +77,17 @@ export function Footer({ top }) {
         </div>
       ))}
       <a href="https://instagram.com/padelpark_lb" target="_blank" rel="noreferrer" aria-label="Instagram" className="pp-hit" style={abs(1241, 310, 35, 35)}>
-        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: '#83be42' }} />
+        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: LEAF }} />
         <img src={asset('395:803', 'svg')} alt="" style={abs(3.4, 7.1, 29.2, 20.9)} />
         <img src={asset('395:804', 'svg')} alt="" style={abs(7, 6.6, 22, 21.9)} />
       </a>
       <a href="tel:+96181717474" aria-label="Call us" className="pp-hit" style={abs(1291, 310, 35, 35)}>
-        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: '#83be42' }} />
+        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: LEAF }} />
         <img src={asset('395:808', 'svg')} alt="" style={abs(3.4, 7.1, 29.2, 20.9)} />
         <img src={asset('395:811')} alt="" style={abs(11.5, 10.1, 15, 14.9)} />
       </a>
       <a href="mailto:Padelpark.lb@outlook.com" aria-label="Email us" className="pp-hit" style={abs(1341, 310, 35, 35)}>
-        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: '#83be42' }} />
+        <span style={{ ...abs(0, 0, 35, 35), borderRadius: '50%', background: LEAF }} />
         <img src={asset('395:810', 'svg')} alt="" style={abs(3.4, 7.1, 29.2, 20.9)} />
         <img src={asset('395:812')} alt="" style={abs(9, 10.6, 18, 12.9)} />
       </a>
@@ -105,7 +99,3 @@ export function Footer({ top }) {
     </footer>
   )
 }
-
-// kept so older imports keep working
-export const MAIN_NAV = {}
-export const AUTH_NAV = {}

@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { asset, fontStyle } from '../Frame.jsx'
-import { Nav, Footer, AUTH_NAV } from '../Chrome.jsx'
+import { asset } from '../Frame.jsx'
+import { GREEN, LIME, CREAM, abs, txt, TextLink } from '../ui.jsx'
+import { Nav, Footer } from '../Chrome.jsx'
 import { useCart } from '../cart.jsx'
-import { signUp, signIn } from '../account.js'
+import { signUp, signIn, emailOk, forgotPassword } from '../account.js'
 
-const GREEN = '#014d3c'
-const abs = (x, y, w, h) => ({ position: 'absolute', left: x, top: y, width: w, height: h })
-const txt = (f, z, color) => ({ ...fontStyle(f, z), color, lineHeight: 'normal', margin: 0 })
 
 function Field({ box, name, type = 'text', placeholder, value, onChange, autoComplete }) {
   const [x, y, w, h] = box
@@ -34,12 +32,12 @@ function Social({ y, imgId, imgX, textX, label, onClick }) {
 function Shell({ height, footerTop, title, subtitle, subX, subW, children }) {
   return (
     <div className="pp-frame" style={{ width: 1440, height, background: '#ffffff' }}>
-      <div style={{ ...abs(-13, 0, 1452, 2827), background: '#f3efe6' }} />
-      <Footer top={footerTop} underline />
+      <div style={{ ...abs(-13, 0, 1452, 2827), background: CREAM }} />
+      <Footer top={footerTop} />
       <h1 style={{ ...abs(342, 137, 725, 72), textAlign: 'center', ...txt('Poppins|SemiBold', 48, GREEN) }}>{title}</h1>
       <p style={{ ...abs(subX, 193, subW, 36), textAlign: 'center', whiteSpace: 'pre', ...txt('Poppins|Regular', 24, GREEN) }}>{subtitle}</p>
       {children}
-      <Nav {...AUTH_NAV} button="Sign Up" />
+      <Nav />
     </div>
   )
 }
@@ -54,7 +52,6 @@ function Divider({ y }) {
   )
 }
 
-const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 
 export function SignUp() {
   const nav = useNavigate()
@@ -81,7 +78,7 @@ export function SignUp() {
         <Field box={[416, 416, 607, 56]} name="password" type="password" placeholder="Password" value={f.password} onChange={set('password')} autoComplete="new-password" />
         <Field box={[416, 494, 607, 55]} name="confirm" type="password" placeholder="Confirm Password" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" />
         {err && <p role="alert" className="pp-error" style={{ ...abs(416, 556, 607, 24) }}>{err}</p>}
-        <button type="submit" className="pp-hit pp-btn" style={{ ...abs(581, 588, 278.21, 62), background: '#aed138', borderRadius: 156.69, border: 0, padding: 0, cursor: 'pointer' }}>
+        <button type="submit" className="pp-hit pp-btn" style={{ ...abs(581, 588, 278.21, 62), background: LIME, borderRadius: 156.69, border: 0, padding: 0, cursor: 'pointer' }}>
           <span style={{ position: 'absolute', left: 37.6, top: 12, whiteSpace: 'pre', ...txt('Poppins|Bold', 25.07, GREEN) }}>Create Account</span>
         </button>
       </form>
@@ -115,7 +112,8 @@ export function LogIn() {
         <Field box={[416, 290, 607, 57]} name="email" type="email" placeholder="Email" value={f.email} onChange={set('email')} autoComplete="email" />
         <Field box={[416, 369, 607, 56]} name="password" type="password" placeholder="Password" value={f.password} onChange={set('password')} autoComplete="current-password" />
         {err && <p role="alert" className="pp-error" style={{ ...abs(416, 436, 607, 24) }}>{err}</p>}
-        <button type="submit" className="pp-hit pp-btn" style={{ ...abs(647, 475, 145.2, 62), background: '#aed138', borderRadius: 156.69, border: 0, padding: 0, cursor: 'pointer' }}>
+        <TextLink onClick={() => toast(forgotPassword(f.email))} style={{ position: 'absolute', right: 1440 - 1023, top: 432 }}>Forgot password?</TextLink>
+        <button type="submit" className="pp-hit pp-btn" style={{ ...abs(647, 475, 145.2, 62), background: LIME, borderRadius: 156.69, border: 0, padding: 0, cursor: 'pointer' }}>
           <span style={{ position: 'absolute', left: 37.6, top: 12, whiteSpace: 'pre', ...txt('Poppins|Bold', 25.07, GREEN) }}>Login</span>
         </button>
       </form>
