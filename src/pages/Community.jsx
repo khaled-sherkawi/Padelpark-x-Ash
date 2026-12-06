@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import data from '../data/community.json'
-import { Frame, Text, Img, fontStyle } from '../Frame.jsx'
+import { Frame, Node, Text, Img, fontStyle, asset } from '../Frame.jsx'
+import { Button } from '../ui.jsx'
+import SocialCard from '../SocialCard.jsx'
 import { Nav, Footer } from '../Chrome.jsx'
 import Reviews, { COMMUNITY_LAYOUT, ReviewTabs, useReviewList, useCarousel, saveReview, shortName } from '../Reviews.jsx'
 import { useCart } from '../cart.jsx'
@@ -43,10 +45,9 @@ function ReviewForm({ onSubmit }) {
           </button>
         ))}
       </div>
-      <button type="submit" className="pp-hit pp-btn"
-        style={{ position: 'absolute', left: 778, top: 2761, width: 207, height: 36.3, borderRadius: 18.5, border: 0, padding: 0, background: GREEN, cursor: 'pointer' }}>
-        <span style={{ ...fontStyle('Poppins|Bold', 18.9), color: LIME, lineHeight: 'normal' }}>Submit Review</span>
-      </button>
+      <div style={{ position: 'absolute', left: 778, top: 2761 }}>
+        <Button type="submit" variant="green" style={{ width: 207, height: 36.3, fontSize: 18.9 }}>Submit Review</Button>
+      </div>
     </form>
   )
 }
@@ -78,7 +79,30 @@ export default function Community() {
     </button>
   )
 
+  const court = formTab === 'court'
   const custom = {
+    // social cards rebuilt as one component (different photo, tilt and link each)
+    '333:548': () => <SocialCard key="ig" cx={294} cy={1132} img="/assets/social-1.png" label="Instagram" rotate={-3.3} href="https://instagram.com/padelpark_lb" />,
+    '333:558': () => <SocialCard key="fb" cx={724.5} cy={1132.5} img="/assets/social-2.png" label="Facebook" rotate={4} onClick={() => onAction('#social:Facebook')} />,
+    '333:567': () => <SocialCard key="x" cx={1146} cy={1132.5} img="/assets/social-3.png" label="X" rotate={-0.8} onClick={() => onAction('#social:X')} />,
+    // "Review us": background words sit behind the heading and stay inside the section; they follow the form tab
+    '337:731': (n2, ox, oy) => (
+      <div key="reviewbg">
+        <Node n={n2} ox={ox} oy={oy} />
+        <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: 2112, width: 1440, height: 693, overflow: 'hidden', pointerEvents: 'none' }}>
+          {['373:606', '375:541'].map((id) => {
+            const w = data.c.find((c) => c.i === id)
+            return <Text key={id} n={{ ...w, sg: [{ ...w.sg[0], s: court ? 'PADELPARK' : 'ASHLOUNGE' }] }} ox={0} oy={2112} />
+          })}
+        </div>
+      </div>
+    ),
+    '373:606': () => null,
+    '375:541': () => null,
+    '373:605': (n2) => (
+      <img key={court ? 'pic-court' : 'pic-ash'} src={asset(court ? '395:580' : '373:605')} alt="" draggable={false}
+        style={{ position: 'absolute', left: n2.b[0], top: n2.b[1], width: n2.b[2], height: n2.b[3], objectFit: 'contain', objectPosition: 'bottom', animation: 'pp-fade .4s ease' }} />
+    ),
     nav: () => <Nav key="nav" />,
     footer: (n2) => <Footer key="footer" top={n2.b[1]} />,
     reviews: () => (
