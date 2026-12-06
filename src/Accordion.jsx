@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { fontStyle } from './Frame.jsx'
 
-const GREEN = '#014d3c'
 
-export { Chevron } from './ui.jsx'
-import { Chevron } from './ui.jsx'
+import { Chevron, GREEN } from './ui.jsx'
 
 // Figma FAQ / subscription rows: 705 x 55.5, radius 16.5, 0.9px inside stroke.
 // One row opens at a time. The open row grows and pushes the rows under it down;

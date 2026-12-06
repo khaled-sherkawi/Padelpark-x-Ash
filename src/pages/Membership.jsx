@@ -3,14 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import raw from '../data/membership.json'
 import { Frame, asset, fontStyle } from '../Frame.jsx'
 import { Nav, Footer } from '../Chrome.jsx'
+import { GREEN, LIME, abs, scrollToId } from '../ui.jsx'
 import Accordion from '../Accordion.jsx'
 import Modal from '../Modal.jsx'
 import { useCart } from '../cart.jsx'
 import { getSession, joinPlan, TIERS } from '../account.js'
 
-const GREEN = '#014d3c'
-const LIME = '#aed138'
-const abs = (x, y, w, h) => ({ position: 'absolute', left: x, top: y, width: w, height: h })
 
 // The plan cards and benefit photos are drawn by the components below, so drop their static layers
 const inside = (n, [x, y, w, h]) => n.b && n.b[0] >= x && n.b[1] >= y && n.b[0] + n.b[2] <= x + w && n.b[1] + n.b[3] <= y + h
@@ -101,7 +99,7 @@ export default function Membership() {
   const { toast } = useCart()
   const [grow, setGrow] = useState(0)
   const [benefit, setBenefit] = useState(null)
-  const toPlans = () => document.getElementById('plans')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const toPlans = () => scrollToId('plans')
   const join = (tier) => {
     if (!getSession()) { toast('Create an account first to join the club'); return nav('/signup') }
     joinPlan(tier, 'month')

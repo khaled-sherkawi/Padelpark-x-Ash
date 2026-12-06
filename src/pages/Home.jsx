@@ -2,13 +2,12 @@ import { useState } from 'react'
 import data from '../data/home.json'
 import { Frame, Node, Text, Img, asset } from '../Frame.jsx'
 import { Dropdown, LIME, txt } from '../ui.jsx'
-import Modal from '../Modal.jsx'
 import LoyaltyCard from '../LoyaltyCard.jsx'
 import { Nav, Footer } from '../Chrome.jsx'
 import Reviews, { HOME_LAYOUT, ReviewTabs, useReviewList, useCarousel } from '../Reviews.jsx'
 import { useCart } from '../cart.jsx'
 import { HOURS, PLAYERS, playersLabel, upcomingDays } from '../booking.js'
-import PhotoCarousel, { CONNECT_PHOTOS } from '../PhotoCarousel.jsx'
+import PhotoCarousel, { CONNECT_PHOTOS, Lightbox } from '../PhotoCarousel.jsx'
 
 const ANCHORS = { about: 5034, events: 934, menu: 1519, loyalty: 2983, reviews: 5543, gallery: 6060, contact: 6313, connect: 6415 }
 
@@ -34,7 +33,7 @@ function HeroPicker({ x, w, label, value, options, onChange }) {
 }
 
 // "Meet us here" map: hover shows an overlay with a button to open the location in Google Maps
-const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Padel Park x Ash Lounge, Lebanon')
+const MAPS = 'https://maps.app.goo.gl/4gS6V43zwSDdDsBH6'
 function MapCard({ n, ox, oy }) {
   const [x, y, w, h] = n.b
   return (
@@ -133,15 +132,7 @@ export default function Home() {
       <HeroPicker x={456} w={134} label="Date" value={date} options={days.map((d) => [d.iso, d.long])} onChange={setDate} />
       <HeroPicker x={605} w={140} label="Time" value={time} options={HOURS.map((h) => [h, h])} onChange={setTime} />
       <HeroPicker x={760} w={140} label="Players" value={players} options={PLAYERS.map((p) => [p, playersLabel(p)])} onChange={(v) => setPlayers(Number(v))} />
-      <Modal open={!!photo} w={480} h={540} label="Your picture" onClose={() => setPhoto(null)}>
-        {photo && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <img src={asset(photo)} alt="Your picture" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.35))' }} />
-            <button type="button" aria-label="Close" onClick={() => setPhoto(null)} className="pp-hit"
-              style={{ position: 'absolute', right: 0, top: 0, width: 42, height: 42, borderRadius: '50%', border: 0, background: '#ffffff', cursor: 'pointer', ...txt('Poppins|Bold', 20) }}>×</button>
-          </div>
-        )}
-      </Modal>
+      <Lightbox photo={photo && { src: asset(photo), alt: 'Your picture' }} onClose={() => setPhoto(null)} w={480} h={540} fit="contain" />
       {Object.entries(ANCHORS).map(([k, y]) => <span key={k} id={k} style={{ position: 'absolute', top: y, left: 0, width: 1, height: 1 }} />)}
     </Frame>
   )

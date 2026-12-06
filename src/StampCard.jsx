@@ -1,6 +1,6 @@
 import { asset, fontStyle } from './Frame.jsx'
+import { GREEN } from './ui.jsx'
 
-const GREEN = '#014d3c'
 const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][((n % 100) - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th')
 
 // "Sip. Stamp. Repeat" stamp card from the Figma file: grey card rotated 4° (Rectangle 225), lime outline

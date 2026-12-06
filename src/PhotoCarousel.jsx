@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Modal from './Modal.jsx'
 import { asset, fontStyle } from './Frame.jsx'
+import { GREEN } from './ui.jsx'
 
 const base = import.meta.env.BASE_URL
 const EASE = 'cubic-bezier(.65,0,.35,1)'
@@ -51,16 +52,24 @@ export default function PhotoCarousel({ photos, x, y, width, h = 331, visible = 
       </div>
       <SlideArrow x={x - 50.6} y={arrowY} flip label="Previous photos" onClick={() => setOffset((o) => o - 1)} />
       <SlideArrow x={x + width + 29.4} y={arrowY} label="Next photos" onClick={() => setOffset((o) => o + 1)} />
-      <Modal open={!!open} w={560} h={676} label={open?.alt} onClose={() => setOpen(null)}>
-        {open && (
-          <div style={{ position: 'absolute', inset: 0, borderRadius: 53, overflow: 'hidden', background: '#d9d9d9' }}>
-            <img src={open.src} alt={open.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            <button type="button" aria-label="Close" onClick={() => setOpen(null)} className="pp-hit"
-              style={{ position: 'absolute', right: 26, top: 26, width: 42, height: 42, borderRadius: '50%', border: 0, background: '#ffffff', cursor: 'pointer', ...fontStyle('Poppins|Bold', 20), color: '#014d3c' }}>×</button>
-          </div>
-        )}
-      </Modal>
+      <Lightbox photo={open} onClose={() => setOpen(null)} />
     </>
+  )
+}
+
+// Shows one photo large over the page. photo: { src, alt }; fit 'cover' fills a rounded frame, 'contain' shows a cut-out picture
+export function Lightbox({ photo, onClose, w = 560, h = 676, fit = 'cover' }) {
+  const cover = fit === 'cover'
+  return (
+    <Modal open={!!photo} w={w} h={h} label={photo?.alt} onClose={onClose}>
+      {photo && (
+        <div style={{ position: 'absolute', inset: 0, borderRadius: cover ? 53 : 0, overflow: 'hidden', background: cover ? '#d9d9d9' : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <img src={photo.src} alt={photo.alt} style={cover ? { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } : { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.35))' }} />
+          <button type="button" aria-label="Close" onClick={onClose} className="pp-hit"
+            style={{ position: 'absolute', right: cover ? 26 : 0, top: cover ? 26 : 0, width: 42, height: 42, borderRadius: '50%', border: 0, background: '#ffffff', cursor: 'pointer', ...fontStyle('Poppins|Bold', 20), color: GREEN }}>×</button>
+        </div>
+      )}
+    </Modal>
   )
 }
 
