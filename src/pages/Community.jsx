@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import data from '../data/community.json'
 import { Frame, Text, Img, fontStyle } from '../Frame.jsx'
-import { Nav, Footer, MAIN_NAV } from '../Chrome.jsx'
-import Reviews, { REVIEWS, COMMUNITY_LAYOUT, ReviewTabs, useAshReviews, useCarousel, saveAshReview } from '../Reviews.jsx'
+import { Nav, Footer } from '../Chrome.jsx'
+import Reviews, { COMMUNITY_LAYOUT, ReviewTabs, useReviewList, useCarousel, saveReview, shortName } from '../Reviews.jsx'
 import { useCart } from '../cart.jsx'
 
 const GREEN = '#014d3c'
@@ -54,8 +54,8 @@ function ReviewForm({ onSubmit }) {
 export default function Community() {
   const { toast } = useCart()
   const [tab, setTab] = useState('court')
-  const ash = useAshReviews()
-  const list = tab === 'court' ? REVIEWS : ash
+  const [formTab, setFormTab] = useState('ash')
+  const list = useReviewList(tab)
   const n = list.length
   const { active, setActive, step, paused } = useCarousel(n, 1)
   const changeTab = (t) => { setTab(t); setActive(t === 'court' ? 1 : 0) }
@@ -65,9 +65,9 @@ export default function Community() {
   }
   const onReview = (r, err) => {
     if (!r) return toast(err)
-    saveAshReview(r)
-    setTab('ash'); setActive(0)
-    toast('Thank you! Your review is now live under “At Ash Lounge”')
+    saveReview(formTab, { ...r, name: shortName(r.name) })
+    setTab(formTab); setActive(0)
+    toast(`Thank you! Your review is now live under “${formTab === 'ash' ? 'At Ash Lounge' : 'On the court'}”`)
     document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -79,8 +79,8 @@ export default function Community() {
   )
 
   const custom = {
-    nav: () => <Nav key="nav" {...MAIN_NAV} active="HOME" />,
-    footer: (n2) => <Footer key="footer" top={n2.b[1]} mark="community" />,
+    nav: () => <Nav key="nav" />,
+    footer: (n2) => <Footer key="footer" top={n2.b[1]} />,
     reviews: () => (
       <div key="reviews" onMouseEnter={() => { paused.current = true }} onMouseLeave={() => { paused.current = false }}>
         <Reviews list={list} active={active} go={setActive} layout={COMMUNITY_LAYOUT} />
@@ -90,12 +90,15 @@ export default function Community() {
     '337:680': (n2, ox, oy) => <Text key={n2.i} n={{ ...n2, sg: [{ ...n2.sg[0], s: n ? `${active + 1} of ${n}` : '0 of 0' }] }} ox={ox} oy={oy} />,
     '337:676': arrow(-1, 'Previous review'),
     '337:678': arrow(1, 'Next review'),
+    // the form reviews Ash Lounge or the courts; same tabs as the carousel above
     reviewform: () => <ReviewForm key="form" onSubmit={onReview} />,
+    '330:1368': (n2, ox, oy) => <Text key={n2.i} n={{ ...n2, sg: [{ ...n2.sg[0], s: formTab === 'ash' ? 'Been to Ash Lounge? Tell us what you think.' : 'Played on our courts? Tell us how it went.' }] }} ox={ox} oy={oy} />,
   }
   return (
     <Frame data={data} custom={custom} onAction={onAction}>
       <span id="find-us" style={{ position: 'absolute', top: 736, left: 0, width: 1, height: 1 }} />
       <span id="reviews" style={{ position: 'absolute', top: 1440, left: 0, width: 1, height: 1 }} />
+      <ReviewTabs x={728} y={2281} tab={formTab === 'ash' ? 'ash' : 'court'} setTab={setFormTab} />
       <span id="review-us" style={{ position: 'absolute', top: 2160, left: 0, width: 1, height: 1 }} />
     </Frame>
   )
