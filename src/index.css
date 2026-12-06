@@ -31,3 +31,21 @@ a { color: inherit; }
   background: #014d3c; color: #fff; font: 600 15px 'Poppins', sans-serif; padding: 12px 22px; border-radius: 50px;
   box-shadow: 0 6px 24px rgba(0,0,0,.25), inset 0 0 0 1px #aed138; transition: opacity .25s, transform .25s; z-index: 1000; }
 .pp-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Figma hover variants: Component 20 (Sign Up) and Component 1 (Book Now), Dissolve 300ms */
+.pp-signup { background: #014d3c; transition: background-color .3s ease, transform .18s ease; }
+.pp-signup:hover { background: #303031; filter: none; }
+a:hover > [data-node-id="I395:608;11:26"] { background-color: #303031 !important; }
+a:hover > [data-node-id="I395:608;11:27"] span { color: #aed138 !important; }
+[data-node-id="I395:608;11:26"] { transition: background-color .3s ease; }
+[data-node-id="I395:608;11:27"] span { transition: color .3s ease; }
+@keyframes pp-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pp-drop { from { transform: translateY(-110vh); } to { transform: none; } }
+@keyframes pp-dim { from { opacity: 0; } to { opacity: 1; } }
+.pp-select { appearance: none; -webkit-appearance: none; cursor: pointer; }
+.pp-select option { color: #014d3c; background: #ffffff; font-size: 18px; }
+.pp-acc-chev { transition: transform .3s ease; }
+.pp-acc[aria-expanded="true"] .pp-acc-chev { transform: rotate(180deg); }
+.pp-star { transition: transform .15s ease; }
+.pp-star:hover { transform: scale(1.15); }
+.pp-input:focus { outline: 2px solid #aed138; outline-offset: 1px; }

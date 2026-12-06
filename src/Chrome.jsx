@@ -26,7 +26,7 @@ export function Nav({ items, x, active, size = 15, variant = 'main', button = 'S
           </Link>
         ))}
       </nav>
-      <Link to={buttonTo} className="pp-hit pp-btn" style={{ ...abs(915, 18, 134, 45), background: '#014d3c', borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Link to={buttonTo} className="pp-hit pp-btn pp-signup" style={{ ...abs(915, 18, 134, 45), borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <span style={{ ...fontStyle('Poppins|Bold', 18), color: '#aed138', lineHeight: 'normal' }}>{button}</span>
       </Link>
     </header>
@@ -43,11 +43,13 @@ const COLS = [
 ]
 
 // Footer (Figma "Frame 19" / "Frame 35"), 1440 x 428
-export function Footer({ top, underline = false }) {
+export function Footer({ top, underline = false, mark }) {
   const td = underline ? 'underline' : 'none'
   return (
     <footer style={{ ...abs(0, top, 1440, 428), background: '#014d3c', overflow: 'hidden' }}>
-      <img src={asset('395:780')} alt="padel park × ash" style={abs(0, 279.1, 908.3, 137.9)} />
+      {mark
+        ? <img src={`${import.meta.env.BASE_URL}assets/footer-mark-${mark}.png`} alt="padel park × ash" style={{ position: 'absolute', left: 0, top: 262, width: 930, display: 'block' }} />
+        : <img src={asset('395:780')} alt="padel park × ash" style={abs(0, 279.1, 908.3, 137.9)} />}
       {COLS.map((col) => (
         <div key={col.title}>
           <span style={{ ...abs(col.x, 88.5, 7, 7), borderRadius: '50%', background: '#83be42' }} />
