@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import data from '../data/home.json'
 import { Frame, Node, Text, Img, asset } from '../Frame.jsx'
+import { Dropdown, LIME, txt } from '../ui.jsx'
+import Modal from '../Modal.jsx'
+import LoyaltyCard from '../LoyaltyCard.jsx'
 import { Nav, Footer } from '../Chrome.jsx'
 import Reviews, { HOME_LAYOUT, ReviewTabs, useReviewList, useCarousel } from '../Reviews.jsx'
 import { useCart } from '../cart.jsx'
@@ -21,16 +24,27 @@ const SLOTS = [ // right (featured), bottom, top: Figma positions of 395:627 / 6
   { x: 760.6, y: 1559.2, w: 143, h: 192.5 },
 ]
 
-// one of the three hero fields (DATE / TIME / PLAYERS): a real dropdown laid over the design's label, value and chevron
+// one of the three hero fields (DATE / TIME / PLAYERS): the design's label, value and chevron stay visible,
+// the themed dropdown opens underneath
 function HeroPicker({ x, w, label, value, options, onChange }) {
   return (
-    <label className="pp-hit" style={{ position: 'absolute', left: x, top: 699, width: w, height: 65.7, cursor: 'pointer', zIndex: 3 }}>
-      <span className="sr-only">{label}</span>
-      <select className="pp-select" value={value} onChange={(e) => onChange(e.target.value)}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}>
-        {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
-      </select>
-    </label>
+    <Dropdown label={label} value={value} options={options} onChange={onChange} listWidth={230}
+      style={{ left: x, top: 699, width: w, height: 65.7 }} trigger={() => <span className="pp-hero-hit" style={{ position: 'absolute', inset: 0, borderRadius: 12 }} />} />
+  )
+}
+
+// "Meet us here" map: hover shows an overlay with a button to open the location in Google Maps
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Padel Park x Ash Lounge, Lebanon')
+function MapCard({ n, ox, oy }) {
+  const [x, y, w, h] = n.b
+  return (
+    <a href={MAPS} target="_blank" rel="noreferrer" className="pp-map" aria-label="Open our location in Google Maps"
+      style={{ position: 'absolute', left: x - ox, top: y - oy, width: w, height: h, borderRadius: 39.7, overflow: 'hidden', display: 'block' }}>
+      <img src={asset('395:768')} alt="Map to Padel Park x Ash Lounge" draggable={false} style={{ width: '100%', height: '100%', display: 'block' }} />
+      <span className="pp-map-veil" style={{ position: 'absolute', inset: 0, background: 'rgba(1,77,60,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span className="pp-button" style={{ height: 52, padding: '0 26px', borderRadius: 100, background: LIME, display: 'inline-flex', alignItems: 'center', ...txt('Poppins|Bold', 16) }}>Open in Google Maps</span>
+      </span>
+    </a>
   )
 }
 
@@ -49,6 +63,8 @@ export default function Home() {
   const day = days.find((d) => d.iso === date) || days[0]
   const bookUrl = `/court-booking?date=${date}&time=${encodeURIComponent(time)}&players=${players}`
 
+  const [photo, setPhoto] = useState(null) // gallery strip photo shown large
+  const onAction = (lk) => { if (lk.startsWith('#photo:')) setPhoto(lk.slice(7)) }
   const [front, setFront] = useState(0) // which cup sits in the featured (right) slot
   const slotOf = (i) => (i - front + 3) % 3
   const cup = CUPS[front]
@@ -92,6 +108,10 @@ export default function Home() {
     // "Let us Connect" photos: one reusable card size, arrows slide the row
     '395:639': () => <PhotoCarousel key="connect" photos={CONNECT_PHOTOS} x={120} y={2470} width={1200} arrowY={2609.7} />,
     ...Object.fromEntries(['395:641', '395:642', '395:643', '395:644', '395:645', '395:646', '395:647', '395:648', '395:649'].map((id) => [id, () => null])),
+    // loyalty card and map, rebuilt as components
+    '395:894': () => <LoyaltyCard key="loyalty" x={760.3} y={3142.7} />,
+    '395:904': (n2, ox, oy) => <Node key={n2.i} n={{ ...n2, lk: '/profile' }} ox={ox} oy={oy} />,
+    '395:766': (n2, ox, oy) => <MapCard key={n2.i} n={n2} ox={ox} oy={oy} />,
     // reviews
     '395:668': () => (
       <div key="reviews" onMouseEnter={() => { paused.current = true }} onMouseLeave={() => { paused.current = false }}>
@@ -109,10 +129,19 @@ export default function Home() {
     '395:684': arrow(1, 'Next review'),
   }
   return (
-    <Frame data={data} custom={custom}>
+    <Frame data={data} custom={custom} onAction={onAction}>
       <HeroPicker x={456} w={134} label="Date" value={date} options={days.map((d) => [d.iso, d.long])} onChange={setDate} />
       <HeroPicker x={605} w={140} label="Time" value={time} options={HOURS.map((h) => [h, h])} onChange={setTime} />
       <HeroPicker x={760} w={140} label="Players" value={players} options={PLAYERS.map((p) => [p, playersLabel(p)])} onChange={(v) => setPlayers(Number(v))} />
+      <Modal open={!!photo} w={480} h={540} label="Your picture" onClose={() => setPhoto(null)}>
+        {photo && (
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img src={asset(photo)} alt="Your picture" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.35))' }} />
+            <button type="button" aria-label="Close" onClick={() => setPhoto(null)} className="pp-hit"
+              style={{ position: 'absolute', right: 0, top: 0, width: 42, height: 42, borderRadius: '50%', border: 0, background: '#ffffff', cursor: 'pointer', ...txt('Poppins|Bold', 20) }}>×</button>
+          </div>
+        )}
+      </Modal>
       {Object.entries(ANCHORS).map(([k, y]) => <span key={k} id={k} style={{ position: 'absolute', top: y, left: 0, width: 1, height: 1 }} />)}
     </Frame>
   )
