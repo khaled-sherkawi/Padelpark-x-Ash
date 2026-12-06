@@ -1,20 +1,21 @@
 import { useState } from 'react'
 import data from '../data/community.json'
 import { Frame, Node, Text, Img, fontStyle, asset } from '../Frame.jsx'
-import { Button } from '../ui.jsx'
+import { Avatar, Button, GREEN, LIME, txt, scrollToId } from '../ui.jsx'
 import SocialCard from '../SocialCard.jsx'
 import { Nav, Footer } from '../Chrome.jsx'
+import { useAccount, emailOk } from '../account.js'
 import Reviews, { COMMUNITY_LAYOUT, ReviewTabs, useReviewList, useCarousel, saveReview, shortName } from '../Reviews.jsx'
 import { useCart } from '../cart.jsx'
 
-const GREEN = '#014d3c'
-const LIME = '#aed138'
 const STAR = 'M8.55944 0L10.9064 5.79833L17.1189 6.2125L12.2869 10.2161L13.8056 16.2215L8.55944 12.9082L3.31333 16.2215L4.83194 10.2161L0 6.2125L6.2125 5.79833L8.55944 0Z'
-const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 
-// "Review us" form (Figma Frame 30): white fields and five rating stars on the dark green card
+// "Review us" form (Figma Frame 30): white fields and five rating stars on the dark green card.
+// Signed in members see their own name, email and photo filled in and locked.
 function ReviewForm({ onSubmit }) {
-  const [f, setF] = useState({ name: '', email: '', text: '' })
+  const { session, profile } = useAccount()
+  const [typed, setF] = useState({ name: '', email: '', text: '' })
+  const f = session ? { ...typed, name: profile.name || session.name, email: session.email } : typed
   const [stars, setStars] = useState(0)
   const [hover, setHover] = useState(0)
   const field = { position: 'absolute', border: 0, borderRadius: 5, background: '#ffffff', ...fontStyle('Poppins|Regular', 15), color: GREEN, padding: '0 8px', boxSizing: 'border-box' }
@@ -22,17 +23,25 @@ function ReviewForm({ onSubmit }) {
     e.preventDefault()
     const err = !f.name.trim() ? 'Please enter your name' : !emailOk(f.email) ? 'Please enter a valid email' : !stars ? 'Please choose a rating' : f.text.trim().length < 10 ? 'Please write a few more words in your review' : ''
     if (err) return onSubmit(null, err)
-    onSubmit({ id: 'r' + Date.now(), name: f.name.trim(), text: f.text.trim(), stars, mine: true })
+    onSubmit({ id: 'r' + Date.now(), name: f.name.trim(), text: f.text.trim(), stars, mine: true, photo: session ? profile.photo : undefined })
     setF({ name: '', email: '', text: '' }); setStars(0)
+    return undefined
   }
   const shown = hover || stars
+  const locked = { background: 'rgba(255,255,255,0.82)', cursor: 'default' }
   return (
     <form onSubmit={submit} noValidate>
-      <input aria-label="Name" className="pp-input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name"
-        style={{ ...field, left: 225, top: 2416, width: 269, height: 26 }} />
-      <input aria-label="Email" className="pp-input" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email"
-        style={{ ...field, left: 225, top: 2461, width: 269, height: 26 }} />
-      <textarea aria-label="Review" className="pp-input" value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })}
+      {session && (
+        <div style={{ position: 'absolute', left: 520, top: 2453, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <Avatar size={38} photo={profile.photo} name={session.name} />
+          <span style={{ ...txt('Poppins|Medium', 14, '#ffffff'), whiteSpace: 'nowrap' }}>Reviewing as {shortName(f.name)}</span>
+        </div>
+      )}
+      <input aria-label="Name" className="pp-input" value={f.name} onChange={(e) => setF({ ...typed, name: e.target.value })} autoComplete="name" readOnly={!!session}
+        style={{ ...field, ...(session ? locked : null), left: 225, top: 2416, width: 269, height: 26 }} />
+      <input aria-label="Email" className="pp-input" type="email" value={f.email} onChange={(e) => setF({ ...typed, email: e.target.value })} autoComplete="email" readOnly={!!session}
+        style={{ ...field, ...(session ? locked : null), left: 225, top: 2461, width: 269, height: 26 }} />
+      <textarea aria-label="Review" className="pp-input" value={f.text} onChange={(e) => setF({ ...typed, text: e.target.value })}
         style={{ ...field, left: 152, top: 2541, width: 749, height: 167, padding: '8px 10px', resize: 'none', lineHeight: '22px' }} />
       <div role="radiogroup" aria-label="Rating" onMouseLeave={() => setHover(0)}>
         {[1, 2, 3, 4, 5].map((k) => (
@@ -69,7 +78,7 @@ export default function Community() {
     saveReview(formTab, { ...r, name: shortName(r.name) })
     setTab(formTab); setActive(0)
     toast(`Thank you! Your review is now live under “${formTab === 'ash' ? 'At Ash Lounge' : 'On the court'}”`)
-    document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToId('reviews')
   }
 
   const arrow = (dir, label) => (n2, ox, oy) => (
@@ -83,7 +92,7 @@ export default function Community() {
   const custom = {
     // social cards rebuilt as one component (different photo, tilt and link each)
     '333:548': () => <SocialCard key="ig" cx={294} cy={1132} img="/assets/social-1.png" label="Instagram" rotate={-3.3} href="https://instagram.com/padelpark_lb" />,
-    '333:558': () => <SocialCard key="fb" cx={724.5} cy={1132.5} img="/assets/social-2.png" label="Facebook" rotate={4} onClick={() => onAction('#social:Facebook')} />,
+    '333:558': () => <SocialCard key="fb" cx={724.5} cy={1132.5} img="/assets/social-2.png" label="Facebook" rotate={4} href="https://www.facebook.com/p/Padelparklb-61563260992836/" />,
     '333:567': () => <SocialCard key="x" cx={1146} cy={1132.5} img="/assets/social-3.png" label="X" rotate={-0.8} onClick={() => onAction('#social:X')} />,
     // "Review us": background words sit behind the heading and stay inside the section; they follow the form tab
     '337:731': (n2, ox, oy) => (

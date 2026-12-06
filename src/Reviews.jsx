@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { asset, fontStyle } from './Frame.jsx'
+import { Avatar as UserAvatar, GREEN, LIME } from './ui.jsx'
 
 // Review text taken from the Figma design (reviews section on Homepage and Community)
 export const REVIEWS = [
@@ -36,7 +37,6 @@ export function useReviewList(tab) {
   return list
 }
 
-const GREEN = '#014d3c'
 const EASE = 'cubic-bezier(.65,0,.35,1)'
 const T = (props) => props.map((p) => `${p} .7s ${EASE}`).join(', ')
 
@@ -69,14 +69,10 @@ const INNER = {
 function Avatar({ review, s, left, top }) {
   const box = { position: 'absolute', left, top, width: 107.7 * s, height: 107.7 * s, transition: T(['left', 'top']) }
   if (!review.mine) return <img src={asset('395:680')} alt="" style={box} />
-  const parts = review.name.trim().split(/\s+/)
-  const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
-  const d = 80.1 * s
   return (
     <div style={box}>
-      <div style={{ position: 'absolute', left: 13.8 * s, top: 8.3 * s, width: d, height: d, borderRadius: '50%', background: '#aed138', border: `${5 * s}px solid #ffffff`,
-        boxShadow: `0 ${4 * s}px ${10 * s}px rgba(0,0,0,0.25)`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <span style={{ ...fontStyle('Bebas Neue|Regular', 34 * s), color: GREEN, lineHeight: 1 }}>{initials}</span>
+      <div style={{ position: 'absolute', left: 18.8 * s, top: 13.3 * s, borderRadius: '50%', boxShadow: `0 ${4 * s}px ${10 * s}px rgba(0,0,0,0.25)` }}>
+        <UserAvatar size={70.1 * s} ring={5 * s} photo={review.photo} name={review.name} fontSize={34 * s} />
       </div>
     </div>
   )
@@ -119,7 +115,7 @@ function EmptyCard({ layout }) {
     <article style={{ position: 'absolute', left: g.x, top: g.y, width: g.w, height: g.h, zIndex: 3, borderRadius: 20.7 * s, background: '#ffffff',
       boxShadow: `0 ${20.7 * s}px ${41.4 * s}px 0 rgba(0,38,26,0.28)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14 * s, animation: 'pp-fade .5s ease' }}>
       <p style={{ margin: 0, ...fontStyle('Poppins|Bold', 15 * s), color: GREEN, textAlign: 'center', padding: `0 ${30 * s}px` }}>No Ash Lounge reviews yet.<br />Be the first to share yours!</p>
-      <Link to="/community#review-us" className="pp-hit pp-btn" style={{ background: '#aed138', color: GREEN, borderRadius: 100, padding: `${10 * s}px ${22 * s}px`, ...fontStyle('Poppins|Bold', 13 * s), textDecoration: 'none' }}>Write a review</Link>
+      <Link to="/community#review-us" className="pp-hit pp-btn" style={{ background: LIME, color: GREEN, borderRadius: 100, padding: `${10 * s}px ${22 * s}px`, ...fontStyle('Poppins|Bold', 13 * s), textDecoration: 'none' }}>Write a review</Link>
     </article>
   )
 }
@@ -156,7 +152,7 @@ export default function Reviews({ list, active, go, layout = HOME_LAYOUT }) {
         <Card key={r.id || r.name} review={r} slot={slotOf(i)} s={s} slots={slots} onClick={() => { const sl = slotOf(i); if (sl === 'left' || sl === 'right') go(i) }} />
       ))}
       <div style={{ position: 'absolute', left: track.x, top: track.y, width: track.w, height: track.h, borderRadius: track.h / 2, background: 'rgba(255,255,255,0.7)' }} />
-      <div style={{ position: 'absolute', left: track.x + active * seg, top: track.y + track.dy, width: seg, height: track.h, borderRadius: track.h / 2, background: '#aed138', transition: T(['left', 'width']) }} />
+      <div style={{ position: 'absolute', left: track.x + active * seg, top: track.y + track.dy, width: seg, height: track.h, borderRadius: track.h / 2, background: LIME, transition: T(['left', 'width']) }} />
     </>
   )
 }
