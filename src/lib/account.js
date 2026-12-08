@@ -1,8 +1,9 @@
 // Browser-only account state (session, profile, membership, bookings, stamps). Replace with your API later.
 import { useEffect, useState } from 'react'
+import { writeJSON, readJSON, removeKey } from './storage.js'
 
-const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch { return d } }
-const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ } }
+const get = readJSON
+const set = writeJSON
 const notify = () => window.dispatchEvent(new Event('pp-account'))
 
 // ---- session & users ----
@@ -21,7 +22,7 @@ export function signIn(email, password) {
   if (!user || user.password !== password) return null
   set('pp-session', { name: user.name, email: email.toLowerCase() }); notify(); return user
 }
-export function signOut() { try { localStorage.removeItem('pp-session') } catch { /* storage unavailable */ } notify() }
+export function signOut() { removeKey('pp-session'); notify() }
 
 export function getProfile() {
   const s = getSession(); if (!s) return { phone: '', photo: '' }
@@ -109,3 +110,11 @@ export const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e || '')
 export const forgotPassword = (email) => (emailOk(email)
   ? `We sent a password reset link to ${email}. Check your inbox`
   : 'Enter your email above, then tap Forgot password? again')
+
+// Receipt numbers never repeat: date + a running number kept on this device, e.g. PP-261207-0003
+export function nextReceiptNo(prefix) {
+  const n = readJSON('pp-receipt-seq', 0) + 1
+  writeJSON('pp-receipt-seq', n)
+  const d = new Date()
+  return `${prefix}-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(n).padStart(4, '0')}`
+}

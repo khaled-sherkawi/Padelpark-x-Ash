@@ -1,8 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
-import { asset, fontStyle } from './Frame.jsx'
-import { useAccount } from './account.js'
-import { useCart } from './cart.jsx'
-import { Avatar, CupIcon, GREEN, LIME, LEAF, abs } from './ui.jsx'
+import { asset } from '../lib/paths.js'
+import { fontStyle, GREEN, LIME, LEAF, abs, FOOTER_H } from '../lib/theme.js'
+import { useAccount } from '../lib/account.js'
+import { Avatar } from './ui.jsx'
 
 
 // One navigation for every page. The page you are on is shown in white capitals, like "HOME" in the design.
@@ -14,7 +14,6 @@ export function Nav() {
   const { pathname } = useLocation()
   const active = ACTIVE[pathname]
   const { session, profile } = useAccount()
-  const { count, openCheckout } = useCart()
   return (
     <header style={{ ...abs(171, 25, 1098, 83), position: 'fixed', zIndex: 100 }} className="pp-nav">
       <div style={{ ...abs(0, 0, 1098, 83), background: LIME, borderRadius: 50 }} />
@@ -36,21 +35,15 @@ export function Nav() {
       </nav>
       {session ? (
         <Link to="/profile" aria-label="Your profile" className="pp-hit pp-btn pp-signup"
-          style={{ ...abs(910, 19, 124, 45), borderRadius: 50, display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px 0 6px', boxSizing: 'border-box' }}>
+          style={{ ...abs(915, 18, 134, 45), borderRadius: 50, display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px 0 6px', boxSizing: 'border-box' }}>
           <Avatar size={33} photo={profile.photo} name={session.name} />
           <span style={{ ...fontStyle('Poppins|Bold', session.name.split(' ')[0].length > 8 ? 13 : 15), color: LIME, lineHeight: 'normal', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{session.name.split(' ')[0]}</span>
         </Link>
       ) : (
-        <Link to="/login" className="pp-hit pp-btn pp-signup" style={{ ...abs(910, 19, 124, 45), borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Link to="/login" className="pp-hit pp-btn pp-signup" style={{ ...abs(915, 18, 134, 45), borderRadius: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <span style={{ ...fontStyle('Poppins|Bold', 18), color: LIME, lineHeight: 'normal' }}>Log In</span>
         </Link>
       )}
-      {/* drinks checkout: the cup opens the order summary */}
-      <button type="button" onClick={openCheckout} aria-label={`Drinks checkout, ${count} item${count === 1 ? '' : 's'}`} title="Drinks checkout" className="pp-hit pp-btn"
-        style={{ ...abs(1043, 20, 43, 43), borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <CupIcon />
-        {count > 0 && <span style={{ position: 'absolute', right: -4, top: -4, minWidth: 20, height: 20, padding: '0 5px', boxSizing: 'border-box', borderRadius: 10, background: '#ffffff', boxShadow: `0 0 0 2px ${LIME}`, ...fontStyle('Poppins|Bold', 12), color: GREEN, lineHeight: '20px', textAlign: 'center' }}>{count}</span>}
-      </button>
     </header>
   )
 }
@@ -64,7 +57,7 @@ const COLS = [
 // The same footer on every page (Figma "Frame 19"), 1440 x 428; the outlined wordmark sits flush on the bottom edge
 export function Footer({ top }) {
   return (
-    <footer style={{ ...abs(0, top, 1440, 428), background: GREEN, overflow: 'hidden' }}>
+    <footer style={{ ...abs(0, top, 1440, FOOTER_H), background: GREEN, overflow: 'hidden' }}>
       <img src={`${import.meta.env.BASE_URL}assets/footer-mark.png`} alt="padel park × ash" style={{ position: 'absolute', left: 0, bottom: 0, width: 930, height: 166, display: 'block' }} />
       {COLS.map((col) => (
         <div key={col.title}>

@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import Modal from './Modal.jsx'
-import { asset, fontStyle } from './Frame.jsx'
-import { GREEN } from './ui.jsx'
+import { asset } from '../lib/paths.js'
+import { fontStyle, GREEN } from '../lib/theme.js'
 
-const base = import.meta.env.BASE_URL
 const EASE = 'cubic-bezier(.65,0,.35,1)'
 
 // One photo card (Figma "Rectangle 194–197"): radius 53, drop shadow 0 7 4 @43%. Same size everywhere it's used.
@@ -73,9 +72,3 @@ export function Lightbox({ photo, onClose, w = 560, h = 676, fit = 'cover' }) {
   )
 }
 
-export const CONNECT_PHOTOS = [
-  { src: `${base}assets/connect-1.png`, alt: 'Players shaking hands after a match' },
-  { src: `${base}assets/connect-2.png`, alt: 'Kids padel training session' },
-  { src: `${base}assets/connect-3.png`, alt: 'Padel Park x Ash Lounge tournament winners' },
-  { src: `${base}assets/connect-4.png`, alt: 'Evening match outside Ash Lounge' },
-]

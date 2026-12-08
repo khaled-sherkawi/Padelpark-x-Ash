@@ -1,5 +1,5 @@
 // Draws any summary (court booking or drinks order) as a branded PNG receipt and downloads it. No libraries needed.
-import { GREEN, LIME, CREAM } from './ui.jsx'
+import { GREEN, LIME, CREAM } from './theme.js'
 
 export async function downloadReceipt(s) {
   await document.fonts.ready

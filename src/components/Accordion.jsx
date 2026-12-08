@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { fontStyle } from './Frame.jsx'
+import { fontStyle, GREEN } from '../lib/theme.js'
+import { Chevron } from './ui.jsx'
 
 
-import { Chevron, GREEN } from './ui.jsx'
 
 // Figma FAQ / subscription rows: 705 x 55.5, radius 16.5, 0.9px inside stroke.
 // One row opens at a time. The open row grows and pushes the rows under it down;
@@ -22,11 +22,9 @@ export default function Accordion({ x, items, w = 705, h = 55.5, fill = 'transpa
     const top = it.y + (open >= 0 && i > open ? extra : 0)
     return (
       <div key={it.q} className="pp-acc" aria-expanded={on}
-        style={{
-          position: 'absolute', left: x, top, width: w, height: h + (on ? extra : 0), borderRadius: 16.5, overflow: 'hidden',
+        style={{ position: 'absolute', left: x, top, width: w, height: h + (on ? extra : 0), borderRadius: 16.5, overflow: 'hidden',
           background: on ? '#ffffff' : fill, boxShadow: `inset 0 0 0 0.9px ${GREEN}`,
-          transition: 'top .35s ease, height .35s ease, background-color .3s ease'
-        }}>
+          transition: 'top .35s ease, height .35s ease, background-color .3s ease' }}>
         <button type="button" onClick={() => setOpen(on ? -1 : i)} aria-controls={`acc-${it.q}`}
           style={{ position: 'relative', display: 'block', width: '100%', height: h, padding: 0, border: 0, background: 'none', cursor: 'pointer', textAlign: 'left' }}>
           <span style={{ position: 'absolute', left: 29.5, top: 11.3, ...fontStyle('Poppins|Medium', 21.6), color: '#014d2d', lineHeight: 'normal', whiteSpace: 'nowrap' }}>{it.q}</span>

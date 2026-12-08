@@ -1,19 +1,13 @@
 // Drinks checkout: the same summary card as court bookings, with quantity controls for each drink.
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SummaryModal from './Summary.jsx'
-import { useCart, cartTotal, fmtPrice } from './cart.jsx'
-import { addOrder, getSession } from './account.js'
-import { Button, GREEN, LIME, txt } from './ui.jsx'
+import { useCart } from './cart.jsx'
+import { fmtPrice, orderSummary } from '../lib/orders.js'
+import { addOrder, getSession, nextReceiptNo } from '../lib/account.js'
+import { Button } from './ui.jsx'
+import { GREEN, LIME, txt } from '../lib/theme.js'
 
-export const orderSummary = (items, at) => ({
-  title: 'Your drinks',
-  receiptTitle: 'ORDER RECEIPT',
-  no: `ASH-${String(at).slice(-6)}`,
-  at,
-  rows: [['Drinks', String(items.reduce((s, i) => s + i.qty, 0))], ['Pick up', 'Ash Lounge counter'], ['Payment', 'At the counter']],
-  total: cartTotal(items),
-  note: 'Show this receipt at the Ash Lounge counter and pay when you pick up.',
-})
 
 function Stepper({ value, onChange, label }) {
   const btn = { width: 30, height: 30, borderRadius: '50%', border: 0, cursor: 'pointer', background: GREEN, ...txt('Poppins|Bold', 16, LIME), lineHeight: '30px', padding: 0 }
@@ -29,11 +23,14 @@ function Stepper({ value, onChange, label }) {
 export default function DrinksCheckout({ open, onClose }) {
   const { items, setQty, clear, toast } = useCart()
   const navigate = useNavigate()
-  const summary = orderSummary(items, Date.now())
+  const [no, setNo] = useState('')
+  // each time the checkout opens with drinks in it, it gets its own receipt number
+  useEffect(() => { if (open && items.length && !no) setNo(nextReceiptNo('ASH')) }, [open, items.length, no])
+  const summary = orderSummary(items, no, Date.now())
   const empty = !items.length
   const place = () => {
     if (getSession()) addOrder({ ...summary, items })
-    clear(); onClose()
+    clear(); onClose(); setNo('')
     toast(`Order ${summary.no} placed! It will be ready at the Ash Lounge counter in about 10 minutes`)
   }
   return (

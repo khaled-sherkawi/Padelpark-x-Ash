@@ -1,14 +1,8 @@
 // Shared design tokens and UI components, so every page uses the same buttons, dropdowns and cards.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { fontStyle } from './Frame.jsx'
+import { fontStyle, GREEN, abs, txt, LIME } from '../lib/theme.js'
 
-export const GREEN = '#014d3c'
-export const LIME = '#aed138'
-export const LEAF = '#83be42'
-export const CREAM = '#f3efe6'
-export const abs = (x, y, w, h) => ({ position: 'absolute', left: x, top: y, width: w, height: h })
-export const txt = (f, z, color = GREEN) => ({ ...fontStyle(f, z), color, lineHeight: 'normal', margin: 0 })
 
 // Pill button in the designers' two styles:
 //   lime  = lime fill, dark green text ("Explore Membership", "View Menu")
@@ -116,10 +110,6 @@ export function Avatar({ size, photo, name, ring = 0, fontSize }) {
   )
 }
 
-// Smoothly scrolls the window to an element with this id (block: 'start' | 'center'), after an optional delay
-export function scrollToId(id, { block = 'start', delay = 0 } = {}) {
-  setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block }), delay)
-}
 
 // Small underlined text button, e.g. "Forgot password?"
 export function TextLink({ children, onClick, color = GREEN, size = 15, style }) {

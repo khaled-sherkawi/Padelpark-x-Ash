@@ -1,5 +1,5 @@
-import { asset, fontStyle } from './Frame.jsx'
-import { GREEN } from './ui.jsx'
+import { asset } from '../lib/paths.js'
+import { fontStyle, GREEN } from '../lib/theme.js'
 
 const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][((n % 100) - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th')
 

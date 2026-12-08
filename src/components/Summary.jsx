@@ -1,8 +1,9 @@
 // One summary card for every checkout (courts and drinks): title, download-receipt button, rows, total and actions.
 // `summary` comes from bookingSummary() or orderSummary(); `children` adds extra content above the rows.
 import Modal from './Modal.jsx'
-import { downloadReceipt } from './receipt.js'
-import { Button, IconButton, DownloadIcon, GREEN, LIME, txt } from './ui.jsx'
+import { downloadReceipt } from '../lib/receipt.js'
+import { Button, IconButton, DownloadIcon } from './ui.jsx'
+import { GREEN, LIME, txt } from '../lib/theme.js'
 
 export function SummaryRows({ rows }) {
   return rows.map(([k, v]) => (

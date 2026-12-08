@@ -1,5 +1,5 @@
-import { useAccount, getPoints, tierFor } from './account.js'
-import { GREEN, LIME, LEAF, txt } from './ui.jsx'
+import { useAccount, getPoints, tierFor } from '../lib/account.js'
+import { GREEN, LIME, LEAF, txt } from '../lib/theme.js'
 
 // Homepage loyalty card (Figma "card" 395:894), rebuilt in code: 531 x 330 lime card, 3.6px leaf outline,
 // radius 33.6, big soft shadow, tilted 3°. Shows the member's real points and tier progress.

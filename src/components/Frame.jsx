@@ -1,24 +1,11 @@
+import { asset } from '../lib/paths.js'
+import { fontStyle } from '../lib/theme.js'
+import Photo from './Photo.jsx'
+import { useCart } from './cart.jsx'
 import { createContext, useContext } from 'react'
 import { Link } from 'react-router-dom'
-import { useCart } from './cart.jsx'
 
-// Turns a Figma node id into the file name used in /public/assets
-export const assetName = (id) => id.replace(/[:;]/g, '-')
-export const asset = (id, ext = 'png') => `${import.meta.env.BASE_URL}assets/${assetName(id)}.${ext}`
 
-const WEIGHTS = { Thin: 100, ExtraLight: 200, Light: 300, Regular: 400, Medium: 500, SemiBold: 600, 'Semi Bold': 600, Bold: 700, ExtraBold: 800, 'Extra Bold': 800, Black: 900 }
-const FAMILY = {
-  Poppins: "'Poppins', sans-serif",
-  'Bebas Neue': "'Bebas Neue', sans-serif",
-  'Big Shoulders Display': "'Big Shoulders Display', sans-serif",
-  Comfortaa: "'Comfortaa', sans-serif",
-  Inter: "'Inter', sans-serif",
-}
-
-export function fontStyle(f, z) {
-  const [fam, st] = f.split('|')
-  return { fontFamily: FAMILY[fam] || fam, fontWeight: WEIGHTS[st] || 400, fontSize: z }
-}
 
 function gradientCss(p) {
   // Figma gradientTransform maps the gradient to the unit square; derive the CSS angle
@@ -32,7 +19,7 @@ function gradientCss(p) {
   return `linear-gradient(${angle}deg, ${stops})`
 }
 
-export function background(fills) {
+function background(fills) {
   if (!fills || !Array.isArray(fills) || !fills.length) return {}
   const layers = [...fills].reverse().map((p) => (typeof p === 'string' ? `linear-gradient(${p}, ${p})` : p.s ? gradientCss(p) : null)).filter(Boolean)
   if (layers.length === 1 && typeof fills[0] === 'string') return { backgroundColor: fills[0] }
@@ -70,7 +57,7 @@ function stroke(n) {
 
 // Interactive wrapper: router links, external links, cart actions and toggles
 // Pages can handle their own '#action' links (join a plan, redeem a reward...)
-export const ActionCtx = createContext(null)
+const ActionCtx = createContext(null)
 
 function Interactive({ lk, style, className, children, nid }) {
   const onAction = useContext(ActionCtx)
@@ -122,7 +109,18 @@ export function Text({ n, ox, oy }) {
   return <p style={style} data-node-id={n.i}>{content}</p>
 }
 
+
 export function Img({ n, ox, oy, ext }) {
+  if (n.ph) {
+    // clean photo: frame, shadow and tilt are drawn in code (see Photo.jsx)
+    if (!n.lk) return <Photo ph={n.ph} alt={n.tx || ''} ox={ox} oy={oy} className="pp-img" />
+    const { w, h, c } = n.ph; const x = c[0] - w / 2 - ox; const y = c[1] - h / 2 - oy
+    return (
+      <Interactive lk={n.lk} nid={n.i} style={{ position: 'absolute', left: x, top: y, width: w, height: h }}>
+        <Photo ph={n.ph} alt={n.tx || ''} ox={x + ox} oy={y + oy} />
+      </Interactive>
+    )
+  }
   const r = n.rb || n.b
   if (!r) return null
   const [x, y, w, h] = r

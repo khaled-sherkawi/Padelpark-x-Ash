@@ -1,5 +1,5 @@
-import { asset } from './Frame.jsx'
-import { CREAM, GREEN, txt } from './ui.jsx'
+import { asset } from '../lib/paths.js'
+import { CREAM, GREEN, txt } from '../lib/theme.js'
 
 // Polaroid style social card (Figma 333:548 / 333:558 / 333:567): cream card, rounded photo, real label.
 // Each card gets its own photo, tilt and link.

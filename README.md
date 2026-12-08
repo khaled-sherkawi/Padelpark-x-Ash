@@ -1,32 +1,45 @@
 # Padel Park × Ash Lounge website (React)
 
-Built from the Figma file "PadelPark-Website": Homepage, Product (menu) page, Sign Up and Log In.
+Built from the Figma file "PadelPark-Website".
 
 ## Run it
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
+npm run lint       # oxlint (config in .oxlintrc.json)
 ```
 
 ## Pages
-| Route | Figma frame |
+| Route | Page |
 |---|---|
 | `/` | Homepage |
-| `/products` (also `/menu`) | ProductPage |
-| `/signup` | Sign Up |
-| `/login` | Log In |
+| `/products` (also `/menu`) | Menu (drinks, "My order" checkout next to the filters) |
+| `/court-booking` | Court Booking (choose court → details → payment → summary) |
+| `/community` | Community (social links, reviews, "Review us" form) |
+| `/membership` | Membership (benefits, plans, FAQ) |
+| `/profile` | Profile (account, stamps, points, rewards, subscriptions, booking history) |
+| `/login`, `/signup` | Log In, Sign Up |
 
-Events, Court Booking, Community, Profile and Membership are linked from the nav and open a "coming soon" page until they are built.
+Events opens a "coming soon" page.
 
-## How it matches the design
-- Every layer is placed at its exact Figma position, size, colour, radius, shadow and font (layer data lives in `src/data/*.json`, rendered by `src/Frame.jsx`).
-- The page is laid out at the design width of 1440px and scaled to the browser width, so it looks identical on any screen size.
-- Fonts (Poppins, Bebas Neue, Big Shoulders Display, Comfortaa, Inter) are bundled locally through Fontsource.
-- Photos, rotated text and script lettering are exported from Figma into `public/assets/` (named by Figma node id).
+## Folders
+```
+src/
+  main.jsx, App.jsx, index.css   app entry, routes, global styles
+  pages/        one file per page
+  components/   reusable UI: Frame (draws a page's layers), Photo, Chrome (nav + footer),
+                ui (Button, Dropdown, Avatar, IconButton…), Summary, VisaForm, CourtCard,
+                LoyaltyCard, RewardCard, SocialCard, StampCard, PhotoCarousel, Reviews, Modal, cart
+  lib/          logic with no UI: theme (colours, fonts), paths (asset and photo URLs),
+                account, booking, orders, card (Visa checks), receipt, reviews, useCarousel
+  data/         page layouts exported from Figma (positions, sizes, text)
+public/
+  photos/       plain photos; their radius, border, shadow and tilt are drawn in code (components/Photo.jsx)
+  assets/       icons, script lettering and artwork that are images in the design
+```
 
-## What works
-- Navigation, footer links and all buttons route to the right pages.
-- Sign Up and Log In forms validate input and keep accounts in the browser (localStorage). Swap `src/pages/Auth.jsx` submit handlers for your real API.
-- "+ Add" buttons add items to a cart (saved in localStorage) with a confirmation toast; hearts toggle favourites.
-- Menu category chips scroll to their section; review arrows page through "1 of 3".
+## Notes
+- Pages are laid out at the design width (1440px) and scaled to the browser width.
+- Accounts, bookings, reviews and orders are stored in the browser (localStorage) for now; swap the functions in `src/lib/` for a real API.
+- Payments are a demo: the Visa form validates the card but nothing is charged.

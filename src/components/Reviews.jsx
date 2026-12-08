@@ -1,64 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { shortName } from '../lib/reviews.js'
+import { HOME_LAYOUT } from '../lib/reviewLayouts.js'
 import { Link } from 'react-router-dom'
-import { asset, fontStyle } from './Frame.jsx'
-import { Avatar as UserAvatar, GREEN, LIME } from './ui.jsx'
+import { asset, photoUrl } from '../lib/paths.js'
+import { fontStyle, GREEN, LIME } from '../lib/theme.js'
+import { Avatar as UserAvatar } from './ui.jsx'
 
-// Review text taken from the Figma design (reviews section on Homepage and Community)
-export const REVIEWS = [
-  { name: 'Omar S.', text: 'Clean courts, great lighting at night and booking takes less than a minute.', bold: 'The waitlist got us a slot the same evening.', stars: 5 },
-  { name: 'Karim H.', text: 'Booked a court at 9pm and it was ready the second we walked in. Lights, glass and surface are all top level.', bold: 'Best padel night we have had in a long time.', stars: 5 },
-  { name: 'Nour A.', text: 'Joined a match as a total beginner and everyone was patient. The coach’s tips after the game were gold.', bold: 'Already booked my next one.', stars: 5 },
-]
-
-// Reviews visitors write in the "Review us" form (Community page): place is 'court' or 'ash'
-const KEYS = { court: 'pp-court-reviews', ash: 'pp-reviews' }
-const load = (place) => { try { return JSON.parse(localStorage.getItem(KEYS[place]) || '[]') } catch { return [] } }
-// "Yasmine El Hariri" -> "Yasmine E." like the design's "Karim H."
-export const shortName = (full) => {
-  const p = full.trim().split(/\s+/)
-  return p.length > 1 ? `${p[0]} ${p[p.length - 1][0].toUpperCase()}.` : p[0]
-}
-export function saveReview(place, r) {
-  const list = [r, ...load(place)]
-  try { localStorage.setItem(KEYS[place], JSON.stringify(list)) } catch { /* storage unavailable */ }
-  window.dispatchEvent(new Event('pp-reviews'))
-}
-// court tab: visitors' court reviews first, then the three from the design; ash tab: visitors' Ash Lounge reviews
-export function useReviewList(tab) {
-  const read = () => (tab === 'court' ? [...load('court'), ...REVIEWS] : load('ash'))
-  const [list, setList] = useState(read)
-  useEffect(() => {
-    setList(read())
-    const on = () => setList(read())
-    window.addEventListener('pp-reviews', on); window.addEventListener('storage', on)
-    return () => { window.removeEventListener('pp-reviews', on); window.removeEventListener('storage', on) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab])
-  return list
-}
 
 const EASE = 'cubic-bezier(.65,0,.35,1)'
 const T = (props) => props.map((p) => `${p} .7s ${EASE}`).join(', ')
 
-// Homepage geometry (Figma, frame coordinates). Community uses the same card at 1.2037x.
-export const HOME_LAYOUT = {
-  s: 1,
-  slots: {
-    left: { x: 119.7, y: 5755.8, w: 297.5, h: 163.6 },
-    center: { x: 514.9, y: 5735.8, w: 414.2, h: 203.6 },
-    right: { x: 1022.6, y: 5755.8, w: 297.5, h: 163.6 },
-  },
-  track: { x: 528.7, y: 6037.4, w: 386.6, h: 2.8, dy: 0 },
-}
-export const COMMUNITY_LAYOUT = {
-  s: 498.6 / 414.2,
-  slots: {
-    left: { x: -56, y: 1709.1, w: 358.2, h: 197 },
-    center: { x: 469.2, y: 1685, w: 498.6, h: 245.2 },
-    right: { x: 1138.3, y: 1709.1, w: 358.2, h: 197 },
-  },
-  track: { x: 486, y: 2045, w: 465.4, h: 3.3, dy: 0 },
-}
 
 // inner positions measured on the homepage cards (scale 1)
 const INNER = {
@@ -68,11 +18,10 @@ const INNER = {
 
 function Avatar({ review, s, left, top }) {
   const box = { position: 'absolute', left, top, width: 107.7 * s, height: 107.7 * s, transition: T(['left', 'top']) }
-  if (!review.mine) return <img src={asset('395:680')} alt="" style={box} />
   return (
     <div style={box}>
       <div style={{ position: 'absolute', left: 18.8 * s, top: 13.3 * s, borderRadius: '50%', boxShadow: `0 ${4 * s}px ${10 * s}px rgba(0,0,0,0.25)` }}>
-        <UserAvatar size={70.1 * s} ring={5 * s} photo={review.photo} name={review.name} fontSize={34 * s} />
+        <UserAvatar size={70.1 * s} ring={5 * s} photo={review.mine ? review.photo : photoUrl('395-667')} name={review.name} fontSize={34 * s} />
       </div>
     </div>
   )
@@ -120,19 +69,6 @@ function EmptyCard({ layout }) {
   )
 }
 
-// Carousel with autoplay; `list` decides how many cards there are ("x of n")
-export function useCarousel(n, start = 0, ms = 5000) {
-  const [active, setActive] = useState(Math.min(start, Math.max(n - 1, 0)))
-  const paused = useRef(false)
-  useEffect(() => { if (active > n - 1) setActive(0) }, [n, active])
-  useEffect(() => {
-    if (n < 2) return undefined
-    const t = setInterval(() => { if (!paused.current && !document.hidden) setActive((a) => (a + 1) % n) }, ms)
-    return () => clearInterval(t)
-  }, [active, n, ms])
-  const step = (d) => n && setActive((a) => (a + d + n) % n)
-  return { active, setActive, step, paused }
-}
 
 export default function Reviews({ list, active, go, layout = HOME_LAYOUT }) {
   const n = list.length
