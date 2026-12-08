@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import raw from '../data/membership.json'
-import { Frame, asset, fontStyle } from '../Frame.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import { GREEN, LIME, abs, scrollToId } from '../ui.jsx'
-import Accordion from '../Accordion.jsx'
-import Modal from '../Modal.jsx'
-import { useCart } from '../cart.jsx'
-import { getSession, joinPlan, TIERS } from '../account.js'
+import { Frame } from '../components/Frame.jsx'
+import { fontStyle, GREEN, LIME, abs } from '../lib/theme.js'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import { scrollToId } from '../lib/dom.js'
+import { photoUrl } from '../lib/paths.js'
+import Accordion from '../components/Accordion.jsx'
+import Modal from '../components/Modal.jsx'
+import { useCart } from '../components/cart.jsx'
+import { getSession, joinPlan, TIERS } from '../lib/account.js'
 
 
 // The plan cards and benefit photos are drawn by the components below, so drop their static layers
@@ -24,17 +26,17 @@ const FAQ = [
 
 // "Why become a member?" photos (Figma 310:546, 311:547–549): the title shows on hover; click opens details
 const BENEFITS = [
-  { x: 120, img: '310:546', title: 'Priority Booking', text: 'Members book courts before everyone else. Player members get priority court booking and Elite members premium booking privileges, so the best evening slots are yours first.', plan: 'Player Member' },
-  { x: 425, img: '311:547', title: 'Ash Lounge Benefits', text: 'Every plan includes Ash Lounge perks: 10% off for Social members, a free drink every month for Player members, and everything above for Elite members.', plan: 'Social Member' },
-  { x: 730, img: '311:548', title: 'Exclusive Events', text: 'Member-only invitations to socials and tournaments all year. Player members get tournament access and Elite members VIP event invitations.', plan: 'Player Member' },
-  { x: 1035, img: '311:549', title: 'Club Community', text: 'Meet players at your level, find matches and make friends on and off the court. Community access comes with every membership.', plan: 'Social Member' },
+  { x: 120, img: '310-546', title: 'Priority Booking', text: 'Members book courts before everyone else. Player members get priority court booking and Elite members premium booking privileges, so the best evening slots are yours first.', plan: 'Player Member' },
+  { x: 425, img: '311-547', title: 'Ash Lounge Benefits', text: 'Every plan includes Ash Lounge perks: 10% off for Social members, a free drink every month for Player members, and everything above for Elite members.', plan: 'Social Member' },
+  { x: 730, img: '311-548', title: 'Exclusive Events', text: 'Member-only invitations to socials and tournaments all year. Player members get tournament access and Elite members VIP event invitations.', plan: 'Player Member' },
+  { x: 1035, img: '311-549', title: 'Club Community', text: 'Meet players at your level, find matches and make friends on and off the court. Community access comes with every membership.', plan: 'Social Member' },
 ]
 
 function BenefitCard({ b, onOpen }) {
   return (
     <button type="button" onClick={() => onOpen(b)} className="pp-benefit" aria-label={b.title}
-      style={{ ...abs(b.x, 860, 285, 190), padding: 0, border: 0, borderRadius: 18, overflow: 'hidden', cursor: 'pointer', background: 'none' }}>
-      <img src={asset(b.img)} alt="" draggable={false} style={{ width: '100%', height: '100%', display: 'block' }} />
+      style={{ ...abs(b.x, 860, 285, 190), padding: 0, border: 0, borderRadius: 20, overflow: 'hidden', cursor: 'pointer', background: 'none' }}>
+      <img src={photoUrl(b.img)} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       <span className="pp-benefit-veil" style={{ position: 'absolute', inset: 0, background: 'rgba(1,77,60,0.35)' }} />
       <span className="pp-benefit-text" style={{ position: 'absolute', left: 0, right: 0, top: 72, textAlign: 'center' }}>
         <span style={{ display: 'block', ...fontStyle('Bebas Neue|Regular', 38.7), color: '#ffffff', lineHeight: '46px' }}>{b.title}</span>
@@ -123,7 +125,7 @@ export default function Membership() {
       <Modal open={!!benefit} w={560} h={520} label={benefit?.title} onClose={() => setBenefit(null)}>
         {benefit && (
           <div style={{ position: 'absolute', inset: 0, background: '#ffffff', borderRadius: 20, overflow: 'hidden' }}>
-            <img src={asset(benefit.img)} alt="" style={{ width: 560, height: 250, objectFit: 'cover', display: 'block' }} />
+            <img src={photoUrl(benefit.img)} alt="" style={{ width: 560, height: 250, objectFit: 'cover', display: 'block' }} />
             <button type="button" aria-label="Close" onClick={() => setBenefit(null)} className="pp-hit"
               style={{ position: 'absolute', right: 16, top: 16, width: 38, height: 38, borderRadius: '50%', border: 0, background: '#ffffff', cursor: 'pointer', ...fontStyle('Poppins|Bold', 18), color: GREEN }}>×</button>
             <p style={{ ...abs(34, 272, 492, 60), margin: 0, ...fontStyle('Bebas Neue|Regular', 50), color: GREEN, lineHeight: 'normal' }}>{benefit.title}</p>

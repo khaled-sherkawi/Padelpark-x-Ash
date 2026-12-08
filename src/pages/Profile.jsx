@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import data from '../data/profile.json'
-import { Frame, Img, fontStyle, asset } from '../Frame.jsx'
-import { Avatar, Button, IconButton, RewardCard, DownloadIcon, TextLink, GREEN, LIME, LEAF, abs, txt, scrollToId } from '../ui.jsx'
-import { downloadReceipt } from '../receipt.js'
-import { bookingSummary } from '../booking.js'
-import { Nav, Footer } from '../Chrome.jsx'
-import Accordion from '../Accordion.jsx'
-import StampCard from '../StampCard.jsx'
-import { useCart } from '../cart.jsx'
-import { TIERS, getPlan, savePlan, fmtDate, getBookings, getStamps, getPoints, redeem, FREE_DAY_AT, forgotPassword, useAccount, updateProfile, changePassword, signOut } from '../account.js'
+import { Frame, Img } from '../components/Frame.jsx'
+import { fontStyle, GREEN, LIME, LEAF, abs, txt } from '../lib/theme.js'
+import { asset } from '../lib/paths.js'
+import { Avatar, Button, IconButton, RewardCard, DownloadIcon, TextLink } from '../components/ui.jsx'
+import { scrollToId } from '../lib/dom.js'
+import { downloadReceipt } from '../lib/receipt.js'
+import { bookingSummary } from '../lib/booking.js'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import Accordion from '../components/Accordion.jsx'
+import StampCard from '../components/StampCard.jsx'
+import { useCart } from '../components/cart.jsx'
+import { TIERS, getPlan, savePlan, fmtDate, getBookings, getStamps, getPoints, redeem, FREE_DAY_AT, forgotPassword, useAccount, updateProfile, changePassword, signOut } from '../lib/account.js'
+import { writeJSON, readJSON } from '../lib/storage.js'
 
 const PERK_Y = [1184, 1213, 1246, 1276, 1309]
 const HEADER_Y = 140
@@ -125,7 +129,7 @@ function AccountHeader({ toast }) {
                 <Button size="sm" variant="green" onClick={() => setPwOpen(true)}>Update password</Button>
               </div>
             )}
-            <TextLink size={14} onClick={() => toast(forgotPassword(session.email))} style={{ marginTop: 10 }}>Forgot password?</TextLink>
+            {!pwOpen && <TextLink size={14} onClick={() => toast(forgotPassword(session.email))} style={{ marginTop: 10 }}>Forgot password?</TextLink>}
           </form>
         </>
       ) : (
@@ -244,14 +248,14 @@ export default function Profile() {
   const [points, setPoints] = useState(getPoints)
   useEffect(() => { setPlan(getPlan()); setPoints(getPoints()) }, [session?.email])
   const [grow, setGrow] = useState(0)
-  const [pay, setPay] = useState(() => { try { return localStorage.getItem('pp-pay') || 'door' } catch { return 'door' } })
+  const [pay, setPay] = useState(() => readJSON('pp-pay', 'door'))
   const t = plan && TIERS[plan.tier]
   const price = plan && (plan.billing === 'year' ? `$${t.year}/year` : `$${t.month}/month`)
   const bookings = session ? getBookings() : []
   const loginNote = (what) => (
     <div><p style={{ ...small, marginBottom: 10 }}>Log in to see your {what}.</p><Button size="sm" to="/login">Log in</Button></div>
   )
-  const choosePay = (p) => { setPay(p); try { localStorage.setItem('pp-pay', p) } catch { /* storage unavailable */ } toast(`Payment method: ${payLabel(p)}`) }
+  const choosePay = (p) => { setPay(p); writeJSON('pp-pay', p); toast(`Payment method: ${payLabel(p)}`) }
   const pill = (key, text) => (
     <button type="button" onClick={() => choosePay(key)} className="pp-hit"
       style={{ border: 0, borderRadius: 100, padding: '8px 18px', marginRight: 10, cursor: 'pointer', ...fontStyle('Poppins|Bold', 14), background: pay === key ? GREEN : '#f3efe6', color: pay === key ? LIME : GREEN, transition: 'background-color .25s ease, color .25s ease' }}>{text}</button>

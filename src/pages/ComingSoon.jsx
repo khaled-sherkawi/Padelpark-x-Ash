@@ -1,7 +1,7 @@
-import { Button, GREEN } from '../ui.jsx'
+import { Button } from '../components/ui.jsx'
+import { GREEN, fontStyle } from '../lib/theme.js'
+import { Nav, Footer } from '../components/Chrome.jsx'
 import { useLocation } from 'react-router-dom'
-import { fontStyle } from '../Frame.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
 
 const NAMES = { '/events': 'Events', '/court-booking': 'Court Booking', '/community': 'Community', '/profile': 'Profile', '/membership': 'Membership', '/faq': 'FAQ & policies' }
 

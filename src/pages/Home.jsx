@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import data from '../data/home.json'
-import { Frame, Node, Text, Img, asset } from '../Frame.jsx'
-import { Dropdown, LIME, txt } from '../ui.jsx'
-import LoyaltyCard from '../LoyaltyCard.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import Reviews, { HOME_LAYOUT, ReviewTabs, useReviewList, useCarousel } from '../Reviews.jsx'
-import { useCart } from '../cart.jsx'
-import { HOURS, PLAYERS, playersLabel, upcomingDays } from '../booking.js'
-import PhotoCarousel, { CONNECT_PHOTOS, Lightbox } from '../PhotoCarousel.jsx'
+import { Frame, Node, Text, Img } from '../components/Frame.jsx'
+import { asset, findNode, photoUrl } from '../lib/paths.js'
+import { Dropdown } from '../components/ui.jsx'
+import { LIME, txt } from '../lib/theme.js'
+import LoyaltyCard from '../components/LoyaltyCard.jsx'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import Reviews, { ReviewTabs } from '../components/Reviews.jsx'
+import { HOME_LAYOUT } from '../lib/reviewLayouts.js'
+import { useReviewList } from '../lib/reviews.js'
+import { useCarousel } from '../lib/useCarousel.js'
+import { useCart } from '../components/cart.jsx'
+import { HOURS, PLAYERS, playersLabel, upcomingDays } from '../lib/booking.js'
+import PhotoCarousel, { Lightbox } from '../components/PhotoCarousel.jsx'
+import { CONNECT_PHOTOS } from '../lib/photos.js'
 
 const ANCHORS = { about: 5034, events: 934, menu: 1519, loyalty: 2983, reviews: 5543, gallery: 6060, contact: 6313, connect: 6415 }
 
@@ -106,7 +112,7 @@ export default function Home() {
     ),
     // "Let us Connect" photos: one reusable card size, arrows slide the row
     '395:639': () => <PhotoCarousel key="connect" photos={CONNECT_PHOTOS} x={120} y={2470} width={1200} arrowY={2609.7} />,
-    ...Object.fromEntries(['395:641', '395:642', '395:643', '395:644', '395:645', '395:646', '395:647', '395:648', '395:649'].map((id) => [id, () => null])),
+    '395:648': () => null, // the carousel draws its own arrows
     // loyalty card and map, rebuilt as components
     '395:894': () => <LoyaltyCard key="loyalty" x={760.3} y={3142.7} />,
     '395:904': (n2, ox, oy) => <Node key={n2.i} n={{ ...n2, lk: '/profile' }} ox={ox} oy={oy} />,
@@ -132,7 +138,7 @@ export default function Home() {
       <HeroPicker x={456} w={134} label="Date" value={date} options={days.map((d) => [d.iso, d.long])} onChange={setDate} />
       <HeroPicker x={605} w={140} label="Time" value={time} options={HOURS.map((h) => [h, h])} onChange={setTime} />
       <HeroPicker x={760} w={140} label="Players" value={players} options={PLAYERS.map((p) => [p, playersLabel(p)])} onChange={(v) => setPlayers(Number(v))} />
-      <Lightbox photo={photo && { src: asset(photo), alt: 'Your picture' }} onClose={() => setPhoto(null)} w={480} h={540} fit="contain" />
+      <Lightbox photo={photo && { src: photoUrl(findNode(data.c, photo).ph.src), alt: 'Your picture' }} onClose={() => setPhoto(null)} w={480} h={607} />
       {Object.entries(ANCHORS).map(([k, y]) => <span key={k} id={k} style={{ position: 'absolute', top: y, left: 0, width: 1, height: 1 }} />)}
     </Frame>
   )

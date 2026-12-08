@@ -1,25 +1,28 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import data from '../data/courtbooking.json'
-import { Frame } from '../Frame.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import Modal from '../Modal.jsx'
-import { useCart } from '../cart.jsx'
-import { addBooking, getSession } from '../account.js'
-import { COURTS, HOURS, PLAYERS, upcomingDays, bookingSummary } from '../booking.js'
-import { Button, Dropdown, GREEN, LIME, abs, txt, scrollToId } from '../ui.jsx'
-import SummaryModal from '../Summary.jsx'
+import { Frame } from '../components/Frame.jsx'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import Modal from '../components/Modal.jsx'
+import { useCart } from '../components/cart.jsx'
+import { addBooking, getSession, nextReceiptNo } from '../lib/account.js'
+import { COURTS, HOURS, PLAYERS, upcomingDays, bookingSummary, availableTimes, reserveSlot } from '../lib/booking.js'
+import { Button, Dropdown } from '../components/ui.jsx'
+import { GREEN, LIME, abs, txt } from '../lib/theme.js'
+import { scrollToId } from '../lib/dom.js'
+import SummaryModal from '../components/Summary.jsx'
+import VisaForm from '../components/VisaForm.jsx'
+import CourtCard from '../components/CourtCard.jsx'
 
 const COURT_KEY = { 'Outdoors Standard Court': 'outdoor', 'indoors Standard Court': 'indoor' }
 const CARDS = { outdoor: [120, 804, 571.2, 468], indoor: [749, 804, 571.2, 468] }
 const DURATIONS = [['1', '1 hour'], ['1.5', '1.5 hours'], ['2', '2 hours'], ['day', 'Full day']]
 const CHECKOUT = ['321:530', '321:553', '330:1308', '330:1304', '330:1306', '471:567', '471:565'] // "Checkout" section from the design
-const BEANS = '330:1309'
 const PANEL_Y = 1302
 const PANEL_H = 300
 const FOOTER_Y = 1797
 // Steps: 1 choose a court -> 2 booking details (opens under the courts) -> 3 checkout (payment) -> summary -> confirm
-const shiftFor = (step) => (step === 1 ? 1540 - FOOTER_Y : step === 2 ? PANEL_Y + PANEL_H + 58 - FOOTER_Y : PANEL_H + 30)
+const shiftFor = (step) => (step === 1 ? 1330 - FOOTER_Y : step === 2 ? PANEL_Y + PANEL_H + 58 - FOOTER_Y : PANEL_H + 30)
 
 function Labeled({ x, y, w, label, children }) {
   return (
@@ -27,55 +30,6 @@ function Labeled({ x, y, w, label, children }) {
       <span style={{ position: 'absolute', left: x, top: y, ...txt('Poppins|Bold', 20) }}>{label}</span>
       <div style={{ ...abs(x, y + 36, w, 45.1) }}>{children}</div>
     </>
-  )
-}
-
-const luhn = (num) => {
-  const d = num.replace(/\D/g, ''); if (d.length < 13 || d.length > 19) return false
-  let sum = 0; let alt = false
-  for (let i = d.length - 1; i >= 0; i--) { let n = Number(d[i]); if (alt) { n *= 2; if (n > 9) n -= 9 } sum += n; alt = !alt }
-  return sum % 10 === 0
-}
-
-// Demo Visa form: validates like a real card form, but nothing is charged (needs a payment provider later)
-function VisaForm({ total, onCancel, onDone }) {
-  const [c, setC] = useState({ name: '', num: '', exp: '', cvc: '' })
-  const [err, setErr] = useState('')
-  const set = (k) => (e) => {
-    let v = e.target.value
-    if (k === 'num') v = v.replace(/\D/g, '').slice(0, 19).replace(/(.{4})/g, '$1 ').trim()
-    if (k === 'exp') v = v.replace(/\D/g, '').slice(0, 4).replace(/^(\d{2})(\d)/, '$1/$2')
-    if (k === 'cvc') v = v.replace(/\D/g, '').slice(0, 4)
-    setC({ ...c, [k]: v }); setErr('')
-  }
-  const submit = (e) => {
-    e.preventDefault()
-    const [mm, yy] = c.exp.split('/').map(Number)
-    const expEnd = new Date(2000 + (yy || 0), mm || 0, 1)
-    if (!c.name.trim()) return setErr('Please enter the name on the card.')
-    if (!/^4/.test(c.num) || !luhn(c.num)) return setErr('Please enter a valid Visa card number (starts with 4).')
-    if (!(mm >= 1 && mm <= 12) || expEnd <= new Date()) return setErr('Please enter a valid expiry date (MM/YY).')
-    if (c.cvc.length < 3) return setErr('Please enter the 3 digit security code.')
-    return onDone(c.num.slice(-4))
-  }
-  const input = { width: '100%', height: 45, borderRadius: 10, border: 0, background: GREEN, padding: '0 16px', boxSizing: 'border-box', ...txt('Poppins|Regular', 18, '#ffffff'), outline: 'none', marginTop: 6 }
-  const lab = { display: 'block', ...txt('Poppins|Bold', 16) }
-  return (
-    <form onSubmit={submit} noValidate style={{ position: 'absolute', inset: 0, background: '#ffffff', borderRadius: 20, padding: '30px 40px', boxSizing: 'border-box' }}>
-      <p style={{ ...txt('Bebas Neue|Regular', 44), marginBottom: 2 }}>Pay via Visa</p>
-      <p style={{ ...txt('Poppins|Medium', 14, 'rgba(1,77,60,0.7)'), marginBottom: 18 }}>Demo checkout: no real payment is taken yet.</p>
-      <label style={lab}>Name on card<input className="pp-input pp-field2" value={c.name} onChange={set('name')} autoComplete="cc-name" style={input} /></label>
-      <label style={{ ...lab, marginTop: 14 }}>Card number<input className="pp-input pp-field2" inputMode="numeric" placeholder="4242 4242 4242 4242" value={c.num} onChange={set('num')} autoComplete="cc-number" style={input} /></label>
-      <div style={{ display: 'flex', gap: 16, marginTop: 14 }}>
-        <label style={{ ...lab, flex: 1 }}>Expiry<input className="pp-input pp-field2" inputMode="numeric" placeholder="MM/YY" value={c.exp} onChange={set('exp')} autoComplete="cc-exp" style={input} /></label>
-        <label style={{ ...lab, flex: 1 }}>CVC<input className="pp-input pp-field2" inputMode="numeric" placeholder="123" value={c.cvc} onChange={set('cvc')} autoComplete="cc-csc" style={input} /></label>
-      </div>
-      <p role="alert" className="pp-error" style={{ minHeight: 24, marginTop: 10, textAlign: 'left' }}>{err}</p>
-      <div style={{ display: 'flex', gap: 14, justifyContent: 'flex-end', marginTop: 4 }}>
-        <Button variant="green" onClick={onCancel}>Back</Button>
-        <Button type="submit">Continue · ${total}</Button>
-      </div>
-    </form>
   )
 }
 
@@ -99,23 +53,35 @@ export default function CourtBooking() {
   const total = c ? (dur === 'day' ? c.day : c.hour * Number(dur)) : 0
   const day = days.find((d) => d.iso === date)
   const durLabel = DURATIONS.find((d) => d[0] === dur)[1]
-  const draft = () => ({ court: c.name, date, dateLabel: day.long, time, duration: durLabel, players, total, pay: pay?.method || 'door', last4: pay?.last4 || '', at: Date.now() })
+  const [draft, setDraft] = useState(null) // the booking shown in the summary, with its reserved receipt number
+  const times = c ? availableTimes(court, date, dur) : []
+  const startLabel = dur === 'day' ? '8:00 AM' : time
+  // keep the start time valid: booked and past times are not offered
+  useEffect(() => { if (times.length && !times.includes(time)) setTime(times[0]) }, [court, date, dur]) // eslint-disable-line react-hooks/exhaustive-deps
+  const openSummary = (p) => {
+    setPay(p)
+    setDraft({ no: nextReceiptNo('PP'), court: c.name, courtKey: court, date, dateLabel: day.long, time: startLabel, dur, duration: durLabel, players, total, pay: p.method, last4: p.last4 || '', at: Date.now() })
+    setModal('summary')
+  }
 
   const onAction = (lk) => {
     if (!lk.startsWith('#pay:')) return
     if (lk === '#pay:visa') return setModal('visa')
-    setPay({ method: 'door' }); return setModal('summary')
+    return openSummary({ method: 'door' })
   }
   const confirm = () => {
-    const b = draft()
+    const b = draft
+    reserveSlot(b.courtKey, b.date, b.time, b.dur)
     if (getSession()) addBooking(b)
     setModal(null); setCourt(null); setAtCheckout(false)
-    toast(`Booked! ${c.name}, ${day.long} at ${time}. ${pay.method === 'door' ? `Pay $${total} at the door.` : `Visa •••• ${pay.last4}.`}`)
+    toast(`Booked! ${c.name}, ${day.long} at ${b.time}. ${pay.method === 'door' ? `Pay $${total} at the door.` : `Visa •••• ${pay.last4}.`}`)
     if (getSession()) setTimeout(() => navigate('/profile#bookings'), 900)
     else setTimeout(() => toast('Log in next time to collect stamps and keep your booking history'), 2600)
   }
 
   const custom = {
+    '322:715': () => <CourtCard key="outdoor" x={120} y={804} name={COURTS.outdoor.name} photo="322-720" hour={COURTS.outdoor.hour} day={COURTS.outdoor.day} />,
+    '322:721': () => <CourtCard key="indoor" x={749} y={804} name={COURTS.indoor.name} photo="322-726" hour={COURTS.indoor.hour} day={COURTS.indoor.day} />,
     nav: () => <Nav key="nav" />,
     footer: (n) => <Footer key="footer" top={n.b[1]} />,
     // "Select" buttons (Figma 392:563 / 392:571)
@@ -139,7 +105,7 @@ export default function CourtBooking() {
 
   return (
     <Frame data={data} custom={custom} onAction={onAction}
-      shifts={[{ y: 1295, h: shiftFor(step) }]} hidden={step === 3 ? [BEANS] : [...CHECKOUT, BEANS]}>
+      shifts={[{ y: 1295, h: shiftFor(step) }]} hidden={step === 3 ? [] : CHECKOUT}>
       <span id="courts" style={{ position: 'absolute', top: 640, left: 0, width: 1, height: 1 }} />
       <span id="details" style={{ position: 'absolute', top: PANEL_Y - 150, left: 0, width: 1, height: 1 }} />
       <span id="checkout" style={{ position: 'absolute', top: 1300 + PANEL_H + 30, left: 0, width: 1, height: 1 }} />
@@ -150,7 +116,9 @@ export default function CourtBooking() {
           <p style={{ ...abs(31, 20, 800, 60), ...txt('Bebas Neue|Regular', 50) }}>Your booking details</p>
           <p style={{ ...abs(31, 76, 900, 30), ...txt('Poppins|Medium', 18, 'rgba(1,77,60,0.75)') }}>{c.name} · ${c.hour}/hour · ${c.day}/day</p>
           <Labeled x={31} y={120} w={300} label="Date"><Dropdown label="Date" value={date} options={days.map((d) => [d.iso, d.long])} onChange={setDate} style={{ inset: 0 }} fontSize={18} /></Labeled>
-          <Labeled x={351} y={120} w={200} label="Start time"><Dropdown label="Start time" value={time} options={HOURS.map((h) => [h, h])} onChange={setTime} style={{ inset: 0 }} fontSize={18} /></Labeled>
+          <Labeled x={351} y={120} w={200} label="Start time">{times.length
+            ? <Dropdown label="Start time" value={dur === 'day' ? times[0] : time} options={times.map((h) => [h, dur === 'day' ? 'Open to close' : h])} onChange={setTime} style={{ inset: 0 }} fontSize={18} />
+            : <span style={{ display: 'flex', alignItems: 'center', height: '100%', ...txt('Poppins|Medium', 15, '#c0392b') }}>Fully booked</span>}</Labeled>
           <Labeled x={571} y={120} w={200} label="Duration"><Dropdown label="Duration" value={dur} options={DURATIONS} onChange={setDur} style={{ inset: 0 }} fontSize={18} /></Labeled>
           <span style={{ position: 'absolute', left: 791, top: 120, ...txt('Poppins|Bold', 20) }}>Players</span>
           <div role="radiogroup" aria-label="Players" style={{ position: 'absolute', left: 791, top: 156, display: 'flex', gap: 10 }}>
@@ -162,16 +130,16 @@ export default function CourtBooking() {
           <span style={{ ...abs(31, 228, 1138, 1), background: 'rgba(1,77,60,0.25)' }} />
           <p style={{ position: 'absolute', left: 31, top: 244, ...txt('Poppins|Bold', 26.9) }}>Total: ${total}</p>
           <div style={{ position: 'absolute', right: 31, top: 240 }}>
-            <Button onClick={() => { setAtCheckout(true); scrollToId('checkout', { delay: 380 }) }}>{atCheckout ? 'Choose a payment method below' : 'Continue to checkout'}</Button>
+            <Button onClick={() => { if (!times.length) return toast('That day is fully booked for this duration. Pick another date or a shorter time'); setAtCheckout(true); return scrollToId('checkout', { delay: 380 }) }}>{atCheckout ? 'Choose a payment method below' : 'Continue to checkout'}</Button>
           </div>
         </div>
       )}
 
-      <Modal open={modal === 'visa'} w={560} h={560} label="Pay via Visa" onClose={() => setModal(null)}>
-        <VisaForm total={total} onCancel={() => setModal(null)} onDone={(last4) => { setPay({ method: 'visa', last4 }); setModal('summary') }} />
+      <Modal open={modal === 'visa'} w={560} label="Pay via Visa" onClose={() => setModal(null)}>
+        <VisaForm total={total} onCancel={() => setModal(null)} onDone={(last4) => openSummary({ method: 'visa', last4 })} />
       </Modal>
 
-      <SummaryModal open={modal === 'summary'} summary={c && bookingSummary(draft())} intro="Check your booking before confirming." onClose={() => setModal(null)}
+      <SummaryModal open={modal === 'summary'} summary={draft && bookingSummary(draft)} intro="Check your booking before confirming." onClose={() => setModal(null)}
         onBack={() => setModal(pay?.method === 'visa' ? 'visa' : null)} onConfirm={confirm} confirmLabel="Confirm booking" />
     </Frame>
   )

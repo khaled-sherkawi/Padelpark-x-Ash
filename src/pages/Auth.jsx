@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { asset } from '../Frame.jsx'
-import { GREEN, LIME, CREAM, abs, txt, TextLink } from '../ui.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import { useCart } from '../cart.jsx'
-import { signUp, signIn, emailOk, forgotPassword } from '../account.js'
+import { asset } from '../lib/paths.js'
+import { GREEN, LIME, CREAM, abs, txt, FOOTER_H } from '../lib/theme.js'
+import { TextLink } from '../components/ui.jsx'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import { useCart } from '../components/cart.jsx'
+import { signUp, signIn, emailOk, forgotPassword } from '../lib/account.js'
 
 
 function Field({ box, name, type = 'text', placeholder, value, onChange, autoComplete }) {
@@ -29,9 +30,9 @@ function Social({ y, imgId, imgX, textX, label, onClick }) {
   )
 }
 
-function Shell({ height, footerTop, title, subtitle, subX, subW, children }) {
+function Shell({ footerTop, title, subtitle, subX, subW, children }) {
   return (
-    <div className="pp-frame" style={{ width: 1440, height, background: '#ffffff' }}>
+    <div className="pp-frame" style={{ width: 1440, height: footerTop + FOOTER_H, background: '#ffffff' }}>
       <div style={{ ...abs(-13, 0, 1452, 2827), background: CREAM }} />
       <Footer top={footerTop} />
       <h1 style={{ ...abs(342, 137, 725, 72), textAlign: 'center', ...txt('Poppins|SemiBold', 48, GREEN) }}>{title}</h1>
@@ -71,7 +72,7 @@ export function SignUp() {
     nav('/')
   }
   return (
-    <Shell height={1464} footerTop={1039} title="Create Your Account" subtitle="Sign up to get started" subX={576.07} subW={259}>
+    <Shell footerTop={1039} title="Create Your Account" subtitle="Sign up to get started" subX={576.07} subW={259}>
       <form onSubmit={submit} noValidate>
         <Field box={[416, 258, 607, 58]} name="name" placeholder="Full Name" value={f.name} onChange={set('name')} autoComplete="name" />
         <Field box={[416, 337, 607, 57]} name="email" type="email" placeholder="Email" value={f.email} onChange={set('email')} autoComplete="email" />
@@ -107,7 +108,7 @@ export function LogIn() {
     nav('/')
   }
   return (
-    <Shell height={1397} footerTop={969} title="Welcome Back" subtitle="Log in to continue" subX={599.1} subW={212}>
+    <Shell footerTop={969} title="Welcome Back" subtitle="Log in to continue" subX={599.1} subW={212}>
       <form onSubmit={submit} noValidate>
         <Field box={[416, 290, 607, 57]} name="email" type="email" placeholder="Email" value={f.email} onChange={set('email')} autoComplete="email" />
         <Field box={[416, 369, 607, 56]} name="password" type="password" placeholder="Password" value={f.password} onChange={set('password')} autoComplete="current-password" />

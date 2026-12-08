@@ -1,30 +1,40 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import data from '../data/community.json'
-import { Frame, Node, Text, Img, fontStyle, asset } from '../Frame.jsx'
-import { Avatar, Button, GREEN, LIME, txt, scrollToId } from '../ui.jsx'
-import SocialCard from '../SocialCard.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import { useAccount, emailOk } from '../account.js'
-import Reviews, { COMMUNITY_LAYOUT, ReviewTabs, useReviewList, useCarousel, saveReview, shortName } from '../Reviews.jsx'
-import { useCart } from '../cart.jsx'
+import { Frame, Node, Text, Img } from '../components/Frame.jsx'
+import { fontStyle, GREEN, LIME, txt } from '../lib/theme.js'
+import { asset, photoUrl } from '../lib/paths.js'
+import { Avatar, Button } from '../components/ui.jsx'
+import { scrollToId } from '../lib/dom.js'
+import SocialCard from '../components/SocialCard.jsx'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import { useAccount, emailOk } from '../lib/account.js'
+import Reviews, { ReviewTabs } from '../components/Reviews.jsx'
+import { COMMUNITY_LAYOUT } from '../lib/reviewLayouts.js'
+import { useReviewList, saveReview, shortName, findMyReview } from '../lib/reviews.js'
+import { useCarousel } from '../lib/useCarousel.js'
+import { useCart } from '../components/cart.jsx'
 
 const STAR = 'M8.55944 0L10.9064 5.79833L17.1189 6.2125L12.2869 10.2161L13.8056 16.2215L8.55944 12.9082L3.31333 16.2215L4.83194 10.2161L0 6.2125L6.2125 5.79833L8.55944 0Z'
 
 // "Review us" form (Figma Frame 30): white fields and five rating stars on the dark green card.
 // Signed in members see their own name, email and photo filled in and locked.
-function ReviewForm({ onSubmit }) {
+// Members have one review per business: when they already reviewed this one, it loads here to edit and update.
+function ReviewForm({ place, onSubmit }) {
   const { session, profile } = useAccount()
+  const mine = session ? findMyReview(place, session.email) : undefined
   const [typed, setF] = useState({ name: '', email: '', text: '' })
   const f = session ? { ...typed, name: profile.name || session.name, email: session.email } : typed
   const [stars, setStars] = useState(0)
   const [hover, setHover] = useState(0)
+  // load the member's existing review for this business (or clear) when the tab or account changes
+  useEffect(() => { setF((t) => ({ ...t, text: mine?.text || '' })); setStars(mine?.stars || 0) }, [place, session?.email, mine?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const field = { position: 'absolute', border: 0, borderRadius: 5, background: '#ffffff', ...fontStyle('Poppins|Regular', 15), color: GREEN, padding: '0 8px', boxSizing: 'border-box' }
   const submit = (e) => {
     e.preventDefault()
     const err = !f.name.trim() ? 'Please enter your name' : !emailOk(f.email) ? 'Please enter a valid email' : !stars ? 'Please choose a rating' : f.text.trim().length < 10 ? 'Please write a few more words in your review' : ''
     if (err) return onSubmit(null, err)
-    onSubmit({ id: 'r' + Date.now(), name: f.name.trim(), text: f.text.trim(), stars, mine: true, photo: session ? profile.photo : undefined })
-    setF({ name: '', email: '', text: '' }); setStars(0)
+    onSubmit({ id: 'r' + Date.now(), name: f.name.trim(), text: f.text.trim(), stars, mine: true, owner: session?.email, photo: session ? profile.photo : undefined }, '', !!mine)
+    if (!session) { setF({ name: '', email: '', text: '' }); setStars(0) }
     return undefined
   }
   const shown = hover || stars
@@ -34,7 +44,7 @@ function ReviewForm({ onSubmit }) {
       {session && (
         <div style={{ position: 'absolute', left: 520, top: 2453, display: 'flex', alignItems: 'center', gap: 10 }}>
           <Avatar size={38} photo={profile.photo} name={session.name} />
-          <span style={{ ...txt('Poppins|Medium', 14, '#ffffff'), whiteSpace: 'nowrap' }}>Reviewing as {shortName(f.name)}</span>
+          <span style={{ ...txt('Poppins|Medium', 14, '#ffffff'), whiteSpace: 'nowrap' }}>{mine ? 'Editing your review as' : 'Reviewing as'} {shortName(f.name)}</span>
         </div>
       )}
       <input aria-label="Name" className="pp-input" value={f.name} onChange={(e) => setF({ ...typed, name: e.target.value })} autoComplete="name" readOnly={!!session}
@@ -55,7 +65,7 @@ function ReviewForm({ onSubmit }) {
         ))}
       </div>
       <div style={{ position: 'absolute', left: 778, top: 2761 }}>
-        <Button type="submit" variant="green" style={{ width: 207, height: 36.3, fontSize: 18.9 }}>Submit Review</Button>
+        <Button type="submit" variant="green" style={{ width: 207, height: 36.3, fontSize: 18.9 }}>{mine ? 'Update Review' : 'Submit Review'}</Button>
       </div>
     </form>
   )
@@ -73,11 +83,12 @@ export default function Community() {
   const onAction = (lk) => {
     if (lk.startsWith('#social:')) toast(`Our ${lk.slice(8)} page is coming soon. Follow us on Instagram @padelpark_lb`)
   }
-  const onReview = (r, err) => {
+  const onReview = (r, err, updated) => {
     if (!r) return toast(err)
     saveReview(formTab, { ...r, name: shortName(r.name) })
     setTab(formTab); setActive(0)
-    toast(`Thank you! Your review is now live under “${formTab === 'ash' ? 'At Ash Lounge' : 'On the court'}”`)
+    const where = formTab === 'ash' ? 'At Ash Lounge' : 'On the court'
+    toast(updated ? `Your review under “${where}” is updated` : `Thank you! Your review is now live under “${where}”`)
     scrollToId('reviews')
   }
 
@@ -109,7 +120,7 @@ export default function Community() {
     '373:606': () => null,
     '375:541': () => null,
     '373:605': (n2) => (
-      <img key={court ? 'pic-court' : 'pic-ash'} src={asset(court ? '395:580' : '373:605')} alt="" draggable={false}
+      <img key={court ? 'pic-court' : 'pic-ash'} src={court ? photoUrl('395-580') : asset('373:605')} alt="" draggable={false}
         style={{ position: 'absolute', left: n2.b[0], top: n2.b[1], width: n2.b[2], height: n2.b[3], objectFit: 'contain', objectPosition: 'bottom', animation: 'pp-fade .4s ease' }} />
     ),
     nav: () => <Nav key="nav" />,
@@ -124,7 +135,7 @@ export default function Community() {
     '337:676': arrow(-1, 'Previous review'),
     '337:678': arrow(1, 'Next review'),
     // the form reviews Ash Lounge or the courts; same tabs as the carousel above
-    reviewform: () => <ReviewForm key="form" onSubmit={onReview} />,
+    reviewform: () => <ReviewForm key="form" place={formTab} onSubmit={onReview} />,
     '330:1368': (n2, ox, oy) => <Text key={n2.i} n={{ ...n2, sg: [{ ...n2.sg[0], s: formTab === 'ash' ? 'Been to Ash Lounge? Tell us what you think.' : 'Played on our courts? Tell us how it went.' }] }} ox={ox} oy={oy} />,
   }
   return (

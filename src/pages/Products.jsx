@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import data from '../data/products.json'
-import { Frame, asset, fontStyle } from '../Frame.jsx'
-import { Nav, Footer } from '../Chrome.jsx'
-import { useCart } from '../cart.jsx'
-import { GREEN, LIME, scrollToId } from '../ui.jsx'
+import { Frame } from '../components/Frame.jsx'
+import { asset } from '../lib/paths.js'
+import { fontStyle, GREEN, LIME } from '../lib/theme.js'
+import { Nav, Footer } from '../components/Chrome.jsx'
+import { useCart } from '../components/cart.jsx'
+import CartButton from '../components/CartButton.jsx'
+import { scrollToId } from '../lib/dom.js'
 
 const SECTION_Y = { All: 823, Iced: 1640, 'Filtered Coffee': 2290, Hot: 2290, Shakes: 2810, Frappe: 4300, Refreshers: 3434, Shisha: 5104 }
 const HEARTS = ['311:911', '311:914', '311:915', '311:916', '311:917']
@@ -20,7 +23,7 @@ function Chips({ n }) {
     return (
       <button key={label} type="button" onClick={() => go(label)} className="pp-hit pp-chip"
         style={{ position: 'absolute', left: x, top: 860, width: w, height: 39.7, borderRadius: 34, padding: 0, border: 0, cursor: 'pointer',
-          background: on ? LIME : GREEN, boxShadow: on ? 'none' : 'inset 0 0 0 1px #aed138' }}>
+          background: on ? LIME : GREEN, boxShadow: on ? 'none' : `inset 0 0 0 1px ${LIME}` }}>
         <span style={{ position: 'absolute', left: tx, top: 5, ...fontStyle('Poppins|SemiBold', 20), color: on ? '#000000' : '#d9d9d9', lineHeight: 'normal', whiteSpace: 'pre' }}>{label}</span>
       </button>
     )
@@ -53,7 +56,7 @@ export default function Products() {
   const custom = {
     nav: () => <Nav key="nav" />,
     footer: (n) => <Footer key="footer" top={n.b[1]} />,
-    chips: (n) => <Chips key="chips" n={n} />,
+    chips: (n) => [<Chips key="chips" n={n} />, <CartButton key="order" x={1234} y={860} />],
     row: (n) => <ShakeRow key={n.i} n={n} idx={SHAKE_ROWS.indexOf(n.i)} />,
   }
   return (
