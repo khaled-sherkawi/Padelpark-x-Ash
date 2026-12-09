@@ -1,0 +1,17 @@
+.form { padding: 30px 40px; border-radius: 20px; background: var(--white); color: var(--green); }
+.title { margin-bottom: 2px; font-family: var(--font-display); font-size: 44px; font-weight: 400; line-height: 1.2; text-transform: uppercase; }
+.note { color: rgba(1, 77, 60, 0.7); font-size: 14px; font-weight: 500; }
+
+.field { margin-top: 12px; }
+.field input { font-size: 18px; }
+.field > span:last-child { min-height: 20px; margin-top: -2px; }
+
+.pair { display: flex; gap: 16px; }
+.pair > * { flex: 1; }
+.actions { display: flex; justify-content: flex-end; gap: 14px; margin-top: 10px; }
+
+@media (max-width: 699px) {
+  .form { padding: 24px 20px; }
+  .actions { flex-direction: column-reverse; }
+  .actions > * { width: 100%; }
+}

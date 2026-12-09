@@ -1,0 +1,116 @@
+/*
+  Every size is a number of "--u" units: one unit is 1px on the homepage and 1.2px on Community
+  (set by --card-scale on the carousel), so the same card works at both sizes.
+*/
+.card {
+  --u: calc(var(--card-scale, 1) * 1px);
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --move: 0.7s var(--ease);
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  left: calc(50% - 207 * var(--u));
+  width: calc(414.2 * var(--u));
+  height: calc(203.6 * var(--u));
+  border-radius: calc(20.7 * var(--u));
+  background: var(--white);
+  box-shadow: 0 calc(20.7 * var(--u)) calc(41.4 * var(--u)) rgba(0, 38, 26, 0.28);
+  color: var(--green);
+  transition: left var(--move), top var(--move), width var(--move), height var(--move), opacity var(--move),
+    background-color var(--move), transform var(--move);
+}
+
+/* the smaller, faded cards on each side */
+.left, .right {
+  top: calc(20 * var(--u));
+  z-index: 1;
+  width: calc(297.5 * var(--u));
+  height: calc(163.6 * var(--u));
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.left { left: calc(50% - var(--side-gap) - 297.5 * var(--u)); }
+.right { left: calc(50% + var(--side-gap)); }
+.left:hover, .right:hover { opacity: 0.7; }
+
+.hidden { opacity: 0; transform: scale(0.85); pointer-events: none; }
+
+.avatar {
+  position: absolute;
+  left: calc(172 * var(--u));
+  top: calc(-35 * var(--u));
+  width: calc(70 * var(--u)) !important;
+  height: calc(70 * var(--u)) !important;
+  box-shadow: 0 0 0 calc(5 * var(--u)) var(--white), 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.25) !important;
+  transition: left var(--move), top var(--move);
+}
+
+.left .avatar, .right .avatar { left: calc(114 * var(--u)); top: calc(-52 * var(--u)); }
+
+.stars {
+  position: absolute;
+  left: calc(151.9 * var(--u));
+  top: calc(55.2 * var(--u));
+  display: flex;
+  gap: calc(5 * var(--u));
+  transition: opacity var(--move);
+}
+
+.stars svg { display: block; width: calc(17.1 * var(--u)); height: calc(16.2 * var(--u)); }
+.left .stars, .right .stars { opacity: 0; }
+
+.text {
+  position: absolute;
+  left: calc(34.5 * var(--u));
+  top: calc(85.6 * var(--u));
+  width: calc(345.1 * var(--u));
+  font-size: calc(13.1 * var(--u));
+  line-height: 1.5;
+  text-align: center;
+  transition: left var(--move), top var(--move), width var(--move), font-size var(--move);
+}
+
+.left .text, .right .text {
+  left: calc(49 * var(--u));
+  top: calc(22.4 * var(--u));
+  width: calc(199.5 * var(--u));
+  font-size: calc(10.4 * var(--u));
+  text-align: left;
+}
+
+.highlight { width: calc(302 * var(--u)); margin: calc(1.8 * var(--u)) auto 0; font-weight: 700; text-align: center; }
+.left .highlight, .right .highlight { width: calc(134.6 * var(--u)); margin-top: calc(5.6 * var(--u)); }
+
+.name {
+  position: absolute;
+  left: calc(141.5 * var(--u));
+  top: calc(189.1 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(131.2 * var(--u));
+  height: calc(39.3 * var(--u));
+  border-radius: var(--radius-pill);
+  background: #d9d9d9;
+  box-shadow: 0 calc(6.9 * var(--u)) calc(13.8 * var(--u)) rgba(0, 38, 26, 0.2);
+  font-family: 'Comfortaa', var(--font-body);
+  font-size: calc(15.2 * var(--u));
+  font-weight: 700;
+  white-space: nowrap;
+  transition: left var(--move), top var(--move), width var(--move), height var(--move), font-size var(--move);
+}
+
+.left .name, .right .name {
+  left: calc(105.6 * var(--u));
+  top: calc(112.8 * var(--u));
+  width: calc(86.3 * var(--u));
+  height: calc(28.3 * var(--u));
+  font-size: calc(12.4 * var(--u));
+}
+
+/* tablet and phone: only the current review shows (swipe or use the arrows for the others) */
+@media (max-width: 1099px) {
+  .left, .right { opacity: 0; pointer-events: none; }
+}

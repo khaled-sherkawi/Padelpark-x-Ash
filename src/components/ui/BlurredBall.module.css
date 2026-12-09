@@ -1,0 +1,7 @@
+.ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 62%, #eaf785 0%, #c5e05a 45%, #9fc436 100%);
+  filter: blur(9.7px);
+  pointer-events: none;
+}

@@ -1,0 +1,63 @@
+.carousel {
+  --visible: 4;
+  --gap: 21.3px;
+  position: relative;
+}
+
+/* extra room inside the window so the shadow and hover lift are not cut */
+.window { margin: -20px; padding: 20px; overflow: hidden; clip-path: inset(0 20px); }
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  --step: calc((100% + var(--gap)) / var(--visible));
+  transform: translateX(calc(var(--position) * -1 * var(--step)));
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.slide { flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible)); }
+
+.card {
+  display: block;
+  width: 100%;
+  height: 331px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 53px;
+  background: #d9d9d9;
+  box-shadow: var(--shadow-photo);
+  transition: transform 0.3s ease;
+}
+
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.card:hover { transform: translateY(-6px); }
+.card:hover img { transform: scale(1.06); }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  padding: 10px;
+  border: 0;
+  background: none;
+  transform: translateY(-50%);
+  transition: transform 0.18s ease;
+}
+
+.arrow:hover { transform: translateY(-50%) scale(1.12); }
+.previous { left: -60px; }
+.next { right: -61px; }
+
+@media (max-width: 1099px) {
+  .carousel { --visible: 2; }
+  .previous { left: -48px; }
+  .next { right: -48px; }
+}
+
+@media (max-width: 699px) {
+  .carousel { --visible: 1; margin: 0 34px; }
+  .card { height: 320px; border-radius: 40px; }
+  .previous { left: -44px; }
+  .next { right: -44px; }
+}

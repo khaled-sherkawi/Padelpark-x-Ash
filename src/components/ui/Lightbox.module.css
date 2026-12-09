@@ -1,0 +1,8 @@
+.lightbox { position: relative; overflow: hidden; }
+.lightbox img { width: 100%; }
+
+.cover { aspect-ratio: 560 / 676; max-height: calc(100vh - 32px); margin: 0 auto; border-radius: 53px; background: #d9d9d9; }
+.cover img { height: 100%; object-fit: cover; }
+.contain img { max-height: calc(100vh - 32px); object-fit: contain; }
+
+.close { position: absolute; top: 26px; right: 26px; }

@@ -1,0 +1,99 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  height: 428px;
+  background: var(--green);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 474px;
+  grid-template-rows: auto 1fr;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 83px 11px 0 120px;
+}
+
+.content > :first-child { margin-top: 26px; align-self: start; }
+
+.columns { display: flex; gap: 0; }
+.column { width: 158px; }
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--leaf);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.92px;
+}
+
+.columnTitle::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+}
+
+.column li { height: 35px; }
+
+.link {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.link:hover { color: var(--lime); }
+
+.social {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 22px;
+  padding-right: 53px;
+}
+
+.socialButton {
+  position: relative;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--leaf);
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.socialButton:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+.ring { position: absolute; left: 3.4px; top: 7.1px; width: 29.2px; height: 20.9px; }
+.icon { position: absolute; left: 50%; top: 50%; max-width: 22px; transform: translate(-50%, -50%); }
+
+.wordmark {
+  position: absolute;
+  left: max(0px, 50% - 720px);
+  bottom: 0;
+  width: 930px;
+  max-width: 100%;
+}
+
+/* tablet and phone: everything stacks */
+@media (max-width: 1099px) {
+  .footer { height: auto; padding-bottom: clamp(90px, 18vw, 170px); }
+  .content { display: flex; flex-direction: column; gap: 36px; padding: 56px var(--page-gutter) 0; }
+  .content > :first-child { margin-top: 0; }
+  .columns { flex-wrap: wrap; row-gap: 28px; }
+  .social { justify-content: flex-start; margin: 0; padding: 0; }
+  .wordmark { left: 0; max-width: 100%; width: 100%; }
+}
+
+@media (max-width: 699px) {
+  .column { width: 50%; }
+}

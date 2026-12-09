@@ -1,0 +1,25 @@
+.logos { display: inline-flex; align-items: center; flex: none; transition: filter 0.18s ease; }
+.logos:hover { filter: brightness(1.08); }
+
+.times { font-weight: 300; line-height: 1; }
+
+/* navigation size */
+.small { gap: 12px; }
+.small .padel { width: 92px; }
+.small .ash { width: 50px; height: 57px; margin-left: 2px; }
+.small .times { color: var(--green); font-size: 20px; font-weight: 600; }
+
+/* footer size */
+.large { gap: 30px; }
+.large .padel { width: 202px; }
+.large .ash { width: 110px; }
+.large .times { color: var(--mint); font-size: 40px; }
+
+@media (max-width: 699px) {
+  .small .padel { width: 72px; }
+  .small .ash { width: 40px; }
+  .large { gap: 18px; }
+  .large .padel { width: 140px; }
+  .large .ash { width: 76px; }
+  .large .times { font-size: 30px; }
+}
