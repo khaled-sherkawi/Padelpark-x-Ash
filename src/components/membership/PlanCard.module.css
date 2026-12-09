@@ -1,0 +1,52 @@
+.card { --ink: var(--green); position: relative; height: 468px; padding: 20px 21px 0; border-radius: 20px; background: var(--white); color: var(--ink); }
+.featured { --ink: var(--white); background: var(--green); }
+
+.name { font-family: var(--font-display); font-size: 50px; font-weight: 400; line-height: 60px; text-transform: uppercase; white-space: nowrap; }
+
+/* lime sticker stuck across the corner of the name */
+.popular {
+  position: absolute;
+  left: 201px;
+  top: 16.5px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 117.7px;
+  height: 21.8px;
+  border-radius: 16.8px;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(9.5deg);
+}
+
+.tagline { margin-top: -10px; font-size: 14.7px; font-weight: 500; line-height: 22px; }
+
+.perks { display: flex; flex-direction: column; gap: 17px; margin-top: 15px; font-size: 14.7px; font-weight: 500; }
+.perks li { display: flex; align-items: center; gap: 14px; height: 16px; white-space: nowrap; }
+.check { flex-shrink: 0; width: 16px; height: 16px; fill: none; stroke: var(--ink); }
+.check circle { stroke-width: 1; }
+.check path { stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.pricing { position: absolute; left: 21px; right: 20px; top: 280.5px; border-top: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
+.saving { position: absolute; left: 236px; top: 22px; display: flex; align-items: center; justify-content: center; width: 85px; height: 21.9px; border-radius: 16.8px; background: var(--lime); color: var(--green); font-size: 14.5px; font-weight: 700; }
+.prices { position: absolute; left: -21px; right: -20px; top: 49.4px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 41.3px; font-size: 26.9px; font-weight: 500; white-space: nowrap; }
+.prices strong { font-weight: 700; }
+.divider { width: 1px; height: 41.3px; background: var(--ink); opacity: 0.6; }
+
+.join.join { position: absolute; left: 89.5px; top: 398px; width: 207px; height: 36.3px; font-size: 18.9px; }
+
+@media (max-width: 699px) {
+  .card { height: auto; padding-bottom: 28px; }
+  .name { font-size: 42px; line-height: 52px; }
+  .popular { left: auto; right: 14px; }
+  .perks li { height: auto; white-space: normal; }
+  .pricing { position: relative; left: 0; right: 0; top: 0; margin-top: 24px; height: 100px; }
+  .saving { left: auto; right: 8px; }
+  .prices { left: 0; right: 0; font-size: 22px; }
+  .join.join { position: static; display: flex; margin: 0 auto; }
+}

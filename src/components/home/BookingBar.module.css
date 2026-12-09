@@ -1,0 +1,87 @@
+.bookingBar { width: 606px; max-width: 100%; }
+
+.tabs { display: flex; gap: 16px; padding-left: 0; }
+
+.tab {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  width: 138px;
+  height: 76px;
+  margin-bottom: -35px;
+  padding-top: 13px;
+  border-radius: 25.2px;
+  background: var(--green);
+  box-shadow: 3px 0 3px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--lime);
+  color: var(--white);
+  font-size: 13.8px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.tab:hover { transform: translateY(-3px); }
+.currentTab { background: var(--lime); box-shadow: 3px 0 3px rgba(0, 0, 0, 0.25); }
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 156px 157px 155px 1fr;
+  align-items: center;
+  height: 86px;
+  border-radius: 38.2px;
+  background: var(--green);
+  box-shadow: 3px 0 3px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--lime);
+}
+
+.picker { height: 66px; border-right: 0.76px solid var(--lime); }
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 100%;
+  padding: 0 28px 0 16px;
+  border-radius: 12px;
+  color: var(--white);
+  transition: background-color 0.2s ease;
+}
+
+.field:hover { background: rgba(174, 209, 56, 0.14); }
+.picker:first-child .field { padding-left: 22px; }
+
+.fieldIcon { width: 38px; flex: none; }
+.fieldText { display: flex; flex-direction: column; line-height: 1.5; font-size: 13.8px; }
+.fieldLabel { color: #7e7e7e; font-weight: 500; }
+.fieldValue { font-weight: 700; white-space: nowrap; }
+.fieldChevron { position: absolute; right: 18px; top: 50%; margin-top: 3px; color: var(--lime); }
+
+.bookNow {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 102px;
+  height: 34px;
+  border-radius: 38px;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 13.8px;
+  font-weight: 700;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bookNow:hover { background: var(--green-dark); color: var(--lime); }
+
+/* phone: tabs scroll sideways, pickers stack */
+@media (max-width: 699px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .tab { width: auto; height: 38px; margin: 0; padding: 0 10px; border-radius: var(--radius-pill); font-size: 12px; }
+  .tab:hover { transform: none; }
+  .panel { grid-template-columns: 1fr; height: auto; padding: 10px; gap: 4px; border-radius: 28px; }
+  .picker { height: 60px; border-right: 0; border-bottom: 0.76px solid var(--lime); }
+  .bookNow { width: 100%; height: 44px; margin-top: 8px; font-size: 15px; }
+}

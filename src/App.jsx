@@ -1,60 +1,38 @@
-import { useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { CartProvider } from './components/cart.jsx'
-import { scrollToId } from './lib/dom.js'
-import Home from './pages/Home.jsx'
-import Products from './pages/Products.jsx'
-import { SignUp, LogIn } from './pages/Auth.jsx'
-import ComingSoon from './pages/ComingSoon.jsx'
-import Membership from './pages/Membership.jsx'
-import CourtBooking from './pages/CourtBooking.jsx'
-import Community from './pages/Community.jsx'
-import Profile from './pages/Profile.jsx'
-
-const DESIGN_WIDTH = 1440
-
-// The Figma frames are 1440px wide; scale the whole page so it matches the design at any window width
-function useScale() {
-  const [scale, setScale] = useState(() => window.innerWidth / DESIGN_WIDTH)
-  useEffect(() => {
-    const on = () => setScale(document.documentElement.clientWidth / DESIGN_WIDTH)
-    on()
-    window.addEventListener('resize', on)
-    return () => window.removeEventListener('resize', on)
-  }, [])
-  return scale
-}
-
-function ScrollManager() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (hash) {
-      if (document.getElementById(hash.slice(1))) { scrollToId(hash.slice(1), { delay: 50 }); return }
-    }
-    window.scrollTo(0, 0)
-  }, [pathname, hash])
-  return null
-}
+import { Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext.jsx'
+import { CartProvider } from './context/CartContext.jsx'
+import { ToastProvider } from './context/ToastContext.jsx'
+import ScrollToTop from './components/layout/ScrollToTop.jsx'
+import HomePage from './pages/HomePage.jsx'
+import MenuPage from './pages/MenuPage.jsx'
+import CourtBookingPage from './pages/CourtBookingPage.jsx'
+import CommunityPage from './pages/CommunityPage.jsx'
+import MembershipPage from './pages/MembershipPage.jsx'
+import LogInPage from './pages/LogInPage.jsx'
+import SignUpPage from './pages/SignUpPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import ComingSoonPage from './pages/ComingSoonPage.jsx'
 
 export default function App() {
-  const scale = useScale()
   return (
-    <CartProvider>
-      <ScrollManager />
-      <main className="pp-page" style={{ zoom: scale }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/menu" element={<Products />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/login" element={<LogIn />} />
-          <Route path="/membership" element={<Membership />} />
-          <Route path="/court-booking" element={<CourtBooking />} />
-          <Route path="/community" element={<Community />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="*" element={<ComingSoon />} />
-        </Routes>
-      </main>
-    </CartProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <CartProvider>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/products" element={<MenuPage />} />
+            <Route path="/court-booking" element={<CourtBookingPage />} />
+            <Route path="/community" element={<CommunityPage />} />
+            <Route path="/membership" element={<MembershipPage />} />
+            <Route path="/login" element={<LogInPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="*" element={<ComingSoonPage />} />
+          </Routes>
+        </CartProvider>
+      </AuthProvider>
+    </ToastProvider>
   )
 }

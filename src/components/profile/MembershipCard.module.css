@@ -1,0 +1,35 @@
+.card { position: relative; width: 465.1px; height: 468px; padding: 20px 0 0 24px; border-radius: 20px; background: var(--white); color: var(--green); }
+
+.name { font-family: var(--font-display); font-size: 50px; font-weight: 400; line-height: 60px; text-transform: uppercase; }
+.tagline { margin: -10px 0 0 1px; font-size: 14.7px; font-weight: 500; line-height: 22px; }
+
+/* the design's perk lines are not evenly spaced: 1184, 1213, 1246, 1276, 1309 */
+.perks { margin: 18px 0 0 36px; font-size: 14.7px; font-weight: 500; line-height: 22px; white-space: pre; }
+.perks li:nth-child(2) { margin-top: 7px; }
+.perks li:nth-child(3) { margin-top: 11px; }
+.perks li:nth-child(4) { margin-top: 8px; }
+.perks li:nth-child(5) { margin-top: 11px; }
+
+.rule { position: absolute; left: 34px; top: 281px; width: 415px; height: 1px; background: rgba(1, 77, 60, 0.5); }
+.dueLabel, .dueDate { position: absolute; left: 0; right: 0; font-size: 24px; line-height: 36px; text-align: center; }
+.dueLabel { top: 308px; font-weight: 500; }
+.dueDate { top: 348px; font-weight: 700; }
+.cancel.cancel { position: absolute; left: 82px; top: 392px; width: 301.6px; }
+
+.empty { width: 410px; margin: 4px 0 0 1px; color: rgba(1, 77, 60, 0.8); font-size: 17px; font-weight: 500; line-height: 27px; }
+.options.options { position: absolute; left: 50%; top: 324px; transform: translateX(-50%); }
+
+@media (max-width: 1099px) {
+  .card { padding: 20px 24px 28px; }
+  .perks { margin-left: 12px; white-space: normal; }
+  .empty { width: auto; }
+  .rule, .dueLabel, .dueDate, .cancel.cancel, .options.options { position: static; display: block; transform: none; margin: 16px auto 0; }
+  .rule { width: 100%; }
+  .dueDate { margin-top: 0; }
+}
+
+@media (max-width: 699px) {
+  .card { padding: 20px 20px 24px; }
+  .name { font-size: 40px; line-height: 48px; }
+  .cancel.cancel { width: 100%; }
+}

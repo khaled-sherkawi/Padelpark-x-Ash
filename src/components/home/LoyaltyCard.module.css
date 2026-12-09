@@ -1,0 +1,47 @@
+.card {
+  position: relative;
+  width: 531px;
+  max-width: 100%;
+  aspect-ratio: 531 / 330;
+  padding: 40px 30px 0;
+  border-radius: 33.6px;
+  background: var(--lime);
+  box-shadow: inset 0 0 0 3.64px var(--leaf), 0 42px 70px rgba(0, 0, 0, 0.4);
+  transform: rotate(-3deg);
+}
+
+.hint { font-size: 15px; font-weight: 500; }
+
+.brand {
+  position: absolute;
+  top: 40px;
+  right: 39px;
+  font-size: 15.4px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.points {
+  position: absolute;
+  left: 30px;
+  top: 177px;
+  font-family: var(--font-numbers);
+  font-size: 47.5px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.points span { margin-left: 7px; color: var(--white); font-family: var(--font-body); font-size: 18.2px; font-weight: 600; vertical-align: 18px; }
+
+.tiers { position: absolute; left: 30.7px; right: 47px; top: 263px; display: flex; gap: 8.2px; }
+.tier { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+.bar { display: block; height: 7px; overflow: hidden; border-radius: 4.2px; background: var(--white); }
+.bar span { display: block; height: 100%; border-radius: 4.2px; background: var(--green); transition: width 0.6s ease; }
+
+.tierName { color: var(--white); font-size: 14px; font-weight: 500; }
+
+/* phone: the whole card scales down, so its contents keep their places */
+@media (max-width: 699px) {
+  .card { max-width: none; zoom: min(1, calc((var(--viewport, 390) - 56) / 531)); }
+}

@@ -1,0 +1,31 @@
+.filters { position: relative; z-index: 2; height: 39.7px; }
+.chips { position: absolute; inset: 0; }
+.filters > button:last-child { position: absolute; left: 1234px; top: 0; }
+
+.chip {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: var(--width);
+  height: 39.7px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 34px;
+  background: var(--green);
+  box-shadow: inset 0 0 0 1px var(--lime);
+  color: #d9d9d9;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.chip:hover { transform: translateY(-2px); }
+.active { background: var(--lime); box-shadow: none; color: #000; }
+
+@media (max-width: 1099px) {
+  .filters { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; height: auto; padding: 0 var(--page-gutter); }
+  .filters > button:last-child { position: static; }
+  .chips { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: static; width: auto; height: 36px; padding: 0 16px; font-size: 16px; }
+}

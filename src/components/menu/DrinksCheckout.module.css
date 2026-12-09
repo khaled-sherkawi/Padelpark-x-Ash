@@ -1,0 +1,10 @@
+.empty { padding: 6px 0 18px; }
+.item { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(1, 77, 60, 0.15); }
+.name { flex: 1; font-size: 16px; font-weight: 600; }
+.price { width: 120px; font-size: 16px; font-weight: 700; text-align: right; }
+
+@media (max-width: 699px) {
+  .item { flex-wrap: wrap; }
+  .name { flex-basis: 100%; }
+  .price { width: auto; margin-left: auto; }
+}

@@ -1,0 +1,148 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+}
+
+/* the two faint "ASH LOUNGE" rows behind everything */
+.backgroundWords {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  margin-left: -720px;
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 300px;
+  letter-spacing: 39px;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.backgroundWords span { position: absolute; left: -12px; }
+.backgroundWords span:first-child { top: 72px; }
+.backgroundWords span:last-child { top: 345px; }
+
+.stage { position: relative; width: 1440px; height: 647px; margin: 0 auto; }
+
+/* the composition's box on the 1440 design: x 374 to 1298 */
+.art { position: absolute; left: 374px; top: 0; width: 924px; height: 647px; }
+
+.title {
+  position: absolute;
+  left: 122px;
+  top: 39px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 80.6px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.script { position: absolute; left: -4px; top: 59px; width: 302px; max-width: none; }
+
+.ring {
+  position: absolute;
+  left: 92px;
+  top: 85px;
+  width: 517px;
+  height: 516px;
+  border: 35.7px solid #d9d9d9;
+  border-radius: 50%;
+}
+
+.model {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 420px;
+  max-width: none;
+  filter: drop-shadow(0 3px 1.5px rgba(0, 0, 0, 0.25));
+}
+
+/* each cup moves smoothly between the three places on the ring */
+.cup {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1), top 0.7s cubic-bezier(0.65, 0, 0.35, 1), width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cup img { width: 100%; max-width: none; transition: transform 0.3s ease, filter 0.3s ease; }
+.cup:hover img { transform: translateY(-6px) rotate(-3deg); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25)); }
+
+.featured { left: 497px; top: 200px; width: 175px; z-index: 4; cursor: default; }
+.below { left: 387px; top: 444px; width: 143px; }
+.above { left: 387px; top: 20px; width: 143px; }
+
+.racket { position: absolute; left: 571px; top: 68px; width: 353px; max-width: none; }
+
+.card {
+  position: absolute;
+  left: 950px;
+  top: 272px;
+  z-index: 3;
+  width: 255px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 31.9px;
+  background: #d9d9d9;
+}
+
+.cupName { position: absolute; left: 87px; top: 20px; font-size: 17.9px; font-weight: 600; color: var(--black); animation: fade-up 0.5s ease; }
+
+.cardFooter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 37px;
+  padding: 0 41px 0 87px;
+  border-radius: 0 0 32.4px 32.4px;
+  background: var(--lime);
+}
+
+.cupPrice { font-size: 19.4px; font-weight: 600; color: var(--black); animation: fade-up 0.5s ease; }
+
+.addButton {
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d9d9d9;
+  color: var(--black);
+  font-size: 15.5px;
+  line-height: 23px;
+  transition: transform 0.18s ease;
+}
+
+.addButton:hover { transform: scale(1.12); }
+
+.menuButton { position: absolute; left: 1040px; top: 472px; height: 41px; font-size: 12.4px; }
+
+/* tablet and phone: title on top, the composition scaled to the screen, the cup card and button underneath */
+@media (max-width: 1099px) {
+  .stage { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; padding: 50px var(--page-gutter) 56px; }
+  .title { position: relative; left: auto; top: auto; align-self: flex-start; margin-bottom: 70px; }
+  .art { position: relative; left: auto; zoom: min(1, calc((var(--viewport, 768) - 40) / 924)); }
+  .card { position: relative; left: auto; top: auto; margin-top: 10px; }
+  .cupName { left: 0; right: 0; text-align: center; }
+  .cardFooter { justify-content: center; gap: 70px; padding: 0 20px; }
+  .menuButton { position: relative; left: auto; top: auto; margin-top: 22px; }
+  .backgroundWords { font-size: 200px; }
+}
+
+@media (max-width: 699px) {
+  .title { margin-bottom: 50px; font-size: 64px; }
+  .script { top: 46px; width: 240px; }
+  .backgroundWords { font-size: 130px; letter-spacing: 16px; }
+}

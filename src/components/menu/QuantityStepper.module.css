@@ -1,0 +1,18 @@
+.stepper { display: inline-flex; align-items: center; gap: 10px; }
+
+.stepper button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 30px;
+  transition: transform 0.15s ease;
+}
+
+.stepper button:hover { transform: scale(1.1); }
+.value { min-width: 18px; font-size: 16px; font-weight: 700; text-align: center; }

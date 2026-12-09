@@ -1,0 +1,29 @@
+.section { position: relative; background-position: center; background-size: cover; }
+.section::before { content: ''; position: absolute; inset: 0; background: rgba(1, 77, 60, 0.8); }
+
+/* cream curve over the top edge of the photo */
+.wave { position: absolute; left: 0; top: -23px; z-index: 1; width: 100%; height: 65px; pointer-events: none; }
+
+.content { position: relative; width: min(1213px, 100% - 2 * var(--page-gutter)); margin: 0 auto 0 max(var(--page-gutter), 50% - 600px); padding: 107px 0 113px; }
+
+.title { color: var(--lime); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 67px; text-transform: uppercase; }
+.subtitle { color: var(--white); font-size: 22.8px; font-weight: 700; line-height: 34px; }
+
+.layout { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 51px; }
+.rowsSide { display: flex; flex-direction: column; align-items: flex-end; width: 705px; }
+.rows { width: 100%; gap: 24.5px; }
+.options.options { margin-top: 40px; }
+
+@media (max-width: 1099px) {
+  .content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; }
+  .layout { flex-direction: column; align-items: stretch; gap: 30px; }
+  .layout > article { width: 100%; height: auto; padding-bottom: 28px; }
+  .rowsSide { width: 100%; }
+}
+
+@media (max-width: 699px) {
+  .content { padding: 80px 0 70px; }
+  .title { font-size: 56px; line-height: 62px; }
+  .subtitle { font-size: 18px; line-height: 27px; }
+  .options.options { align-self: center; margin-top: 30px; }
+}

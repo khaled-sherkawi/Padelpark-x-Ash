@@ -1,0 +1,22 @@
+.section { overflow-x: clip; background: var(--cream); }
+.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 105px 0 58px; }
+.atCheckout .content { padding-bottom: 113px; }
+
+.header { display: flex; justify-content: space-between; }
+.title { color: var(--lime); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 85px; text-transform: uppercase; }
+.intro { width: 571px; padding-top: 8px; color: var(--green); font-size: 20px; font-weight: 700; line-height: 27.7px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 571.2px); justify-content: space-between; margin-top: 32px; }
+
+@media (max-width: 1099px) {
+  .content { padding-top: 80px; }
+  .header { flex-direction: column; gap: 10px; }
+  .intro { width: auto; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+@media (max-width: 699px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .title { font-size: 52px; line-height: 58px; }
+  .intro { font-size: 17px; line-height: 24px; }
+}

@@ -1,0 +1,30 @@
+.section { overflow-x: clip; background: #024838; }
+
+.cards { display: flex; gap: 19px; width: 1199px; height: 780px; margin: 0 auto; padding-top: 165px; }
+
+.card { position: relative; flex-shrink: 0; width: 387px; height: 447px; border-radius: 50px; background: var(--cream); }
+
+/* the dark picture area inside the card */
+.picture { position: absolute; left: 17px; top: 19px; width: 354px; height: 329px; border-radius: 50px; background: #0a2a22; }
+
+.art, .cup { position: absolute; max-width: none; pointer-events: none; }
+.cup { top: 34px; width: 255px; height: 345px; transition: transform 0.35s ease; }
+.card:hover .cup { transform: translateY(-8px) rotate(-2deg); }
+
+.name { position: absolute; top: 379px; color: var(--green); font-size: 25px; font-weight: 600; line-height: 30px; }
+.price { position: absolute; top: 377px; color: #000; font-size: 25px; font-weight: 600; line-height: 30px; }
+.add { position: absolute; left: 284px; top: 42px; }
+
+/* tablet and phone: the three cards keep their design in a row that scrolls sideways;
+   the padding leaves room for the fruit that bursts out of each card */
+@media (max-width: 1099px) {
+  .cards { width: 100%; height: auto; gap: 19px; padding: 90px calc(var(--page-gutter) + 80px) 70px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: center; }
+  .card:hover .cup { transform: none; }
+}
+
+@media (max-width: 699px) {
+  .cards { zoom: 0.8; padding: 100px 80px 80px; scroll-padding: 0 80px; }
+  .card { scroll-snap-align: start; }
+}

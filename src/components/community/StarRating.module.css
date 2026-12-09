@@ -1,0 +1,5 @@
+.stars { display: flex; gap: 9px; }
+.star { display: grid; place-items: center; width: 31px; height: 31px; padding: 0; border: 0; background: none; color: var(--white); transition: color 0.15s ease, transform 0.15s ease; }
+.star svg { width: 25.3px; height: 24.2px; }
+.star:hover { transform: scale(1.12); }
+.on { color: var(--lime); }

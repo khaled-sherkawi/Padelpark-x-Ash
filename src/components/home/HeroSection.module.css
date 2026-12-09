@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 77, 60, 0.76);
+}
+
+/* desktop: the design's 1440px composition, centred on wider screens */
+.stage {
+  position: relative;
+  width: 1440px;
+  height: 898px;
+  margin: 0 auto;
+}
+
+.lattePhoto {
+  position: absolute;
+  left: -68px;
+  top: 182px;
+  width: 489px;
+  height: 593px;
+  overflow: hidden;
+  border-radius: 132px;
+  box-shadow: 0 3.7px 3.7px 2.8px rgba(0, 0, 0, 0.25);
+}
+
+.lattePhoto img { width: 100%; height: 100%; object-fit: cover; }
+
+.ball {
+  position: absolute;
+  left: 268px;
+  top: 672px;
+  width: 125px;
+  height: 132px;
+  border: 0.9px dashed var(--mint);
+  border-radius: 50%;
+}
+
+.ball img {
+  position: absolute;
+  left: 1px;
+  top: 9px;
+  width: 118px;
+  filter: drop-shadow(0 3.7px 1.9px rgba(0, 0, 0, 0.7));
+}
+
+.playerArt { position: absolute; left: 999px; top: 147px; width: 441px; height: 666px; }
+.playerArt img { max-width: none; }
+.shape { position: absolute; left: 11px; top: 72px; width: 430px; }
+.shapeRing { position: absolute; left: 39px; top: 95px; width: 402px; }
+.player { position: absolute; left: 0; top: 0; width: 460px; filter: drop-shadow(4.6px 1.9px 1.9px rgba(0, 0, 0, 0.29)); }
+
+.title {
+  position: absolute;
+  left: 512px;
+  top: 378px;
+  width: 463px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 128.6px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.titleScript {
+  position: absolute;
+  left: -1px;
+  top: 53px;
+  width: 467px;
+  max-width: none;
+}
+
+.booking { position: absolute; left: 440px; top: 647px; }
+
+/* tablet and phone: title and booking bar in the middle, the photos become a smaller backdrop */
+@media (max-width: 1099px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 150px var(--page-gutter) 60px;
+  }
+
+  .lattePhoto { left: -120px; top: 120px; width: 300px; height: 380px; border-radius: 90px; opacity: 0.55; }
+  .ball { display: none; }
+  .playerArt { left: auto; right: -140px; top: 90px; transform: scale(0.6); transform-origin: top right; opacity: 0.55; }
+
+  .title { position: relative; left: auto; top: auto; width: auto; font-size: clamp(76px, 14vw, 128px); }
+  .titleScript { left: 50%; top: 28%; width: 105%; transform: translateX(-50%); }
+
+  .booking { position: relative; left: auto; top: auto; width: min(606px, 100%); margin-top: 90px; }
+}
+
+@media (max-width: 699px) {
+  .stage { padding-top: 120px; }
+  .lattePhoto, .playerArt { display: none; }
+  .booking { margin-top: 70px; }
+}

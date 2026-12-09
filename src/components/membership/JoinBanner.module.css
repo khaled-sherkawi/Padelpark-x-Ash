@@ -1,0 +1,16 @@
+/* the footer's green shows under the rounded bottom corners */
+.banner { background: var(--green); }
+.content { display: flex; align-items: center; justify-content: space-between; height: 126px; padding: 0 125px 0 120px; border-radius: 0 0 61px 61px; background: var(--lime); }
+
+.title { color: var(--green); font-family: var(--font-display); font-size: 59.2px; font-weight: 400; line-height: 71px; text-transform: uppercase; }
+.button.button { width: 311px; height: 51px; border-radius: 26px; font-size: 26.5px; }
+
+@media (max-width: 1099px) {
+  .content { flex-direction: column; justify-content: center; gap: 14px; height: auto; padding: 30px var(--page-gutter) 36px; border-radius: 0 0 40px 40px; text-align: center; }
+  .title { font-size: 46px; line-height: 52px; }
+}
+
+@media (max-width: 699px) {
+  .title { font-size: 36px; line-height: 42px; }
+  .button.button { width: 100%; max-width: 311px; font-size: 20px; }
+}

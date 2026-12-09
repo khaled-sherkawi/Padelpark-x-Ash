@@ -1,0 +1,28 @@
+.content { display: flex; justify-content: space-between; width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 44px 0 95px; color: var(--green); }
+
+.title { position: relative; height: 157px; font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 84px; text-transform: uppercase; }
+.title img { position: absolute; left: 55px; top: 28px; width: 549px; height: 142px; max-width: none; }
+
+.rewards { position: relative; width: 590px; height: 336px; }
+.note { margin-top: 31px; font-size: 22.8px; font-weight: 700; line-height: 34px; }
+
+.gaugeSide { display: flex; flex-direction: column; align-items: flex-end; }
+.intro { padding-top: 29px; font-size: 22.8px; font-weight: 700; line-height: 34px; }
+.gaugeSide > :last-child { margin: 44px 42px 0 0; }
+
+@media (max-width: 1099px) {
+  .content { flex-direction: column; align-items: center; gap: 30px; }
+  .gaugeSide { align-items: center; }
+  .gaugeSide > :last-child { margin-right: 0; }
+  .rewardsSide { width: 100%; }
+  .rewards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; height: auto; }
+  .note { text-align: center; }
+}
+
+@media (max-width: 699px) {
+  .title { height: 130px; font-size: 56px; }
+  .title img { left: 20px; width: 320px; height: auto; top: 36px; }
+  .rewards { grid-template-columns: 1fr; gap: 20px; }
+  .note, .intro { font-size: 18px; line-height: 27px; text-align: center; }
+  .gaugeSide > :last-child { transform: scale(0.8); margin: 0 0 -80px; }
+}

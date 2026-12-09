@@ -1,0 +1,30 @@
+.orderButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 39.7px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 34px;
+  background: var(--lime);
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.orderButton:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25); }
+
+.count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}

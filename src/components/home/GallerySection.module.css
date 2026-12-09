@@ -1,0 +1,57 @@
+.section { overflow-x: clip; background: linear-gradient(var(--green) 197px, var(--cream) 197px); }
+
+/* the design's 1440px strip, centred on wider screens */
+.strip { position: relative; isolation: isolate; width: 1440px; height: 203px; margin: 0 auto; }
+
+.band { position: absolute; left: 0; right: 0; top: 60px; height: 143px; border-radius: 28.2px; background: var(--lime); }
+.corner { position: absolute; right: 0; top: 45px; width: 195px; height: 158px; border-radius: 28.2px; background: var(--leaf); }
+
+.photo {
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 23.5px;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s ease;
+}
+
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+/* lime frame drawn over the photo */
+.photo::after { content: ''; position: absolute; inset: 0; border: 2.6px solid var(--lime); border-radius: inherit; pointer-events: none; }
+.photo:hover { transform: rotate(var(--tilt)) translateY(-8px); }
+
+/* frosted band over the lower half of the photos */
+.glass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 89px;
+  height: 114px;
+  border-radius: 26.1px;
+  background: rgba(174, 209, 56, 0.2);
+  backdrop-filter: blur(13px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.caption {
+  position: absolute;
+  left: 312px;
+  top: 39px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 36.6px;
+  line-height: 44px;
+  text-transform: uppercase;
+}
+
+/* tablet and phone: the strip keeps its design, scaled to at least about half size; swipe sideways to see more */
+@media (max-width: 1099px) {
+  .section { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(var(--green) 50%, var(--cream) 50%); }
+  .section::-webkit-scrollbar { display: none; }
+  .strip { zoom: 0.75; }
+  .caption { left: 40px; }
+  .ball { display: none; }
+}

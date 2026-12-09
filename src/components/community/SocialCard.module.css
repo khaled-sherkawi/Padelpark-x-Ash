@@ -1,0 +1,18 @@
+.card {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 387px;
+  height: 447px;
+  padding: 0;
+  border: 0;
+  border-radius: 50px;
+  background: var(--cream);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+.card img { position: absolute; left: 16px; top: 20px; width: 354px; height: 329px; border-radius: 50px; object-fit: cover; }
+.label { position: absolute; left: 17px; right: 17px; top: 372px; color: var(--green); font-size: 25px; font-weight: 600; text-align: center; }

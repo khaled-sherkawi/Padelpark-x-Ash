@@ -1,0 +1,33 @@
+.panel { position: relative; display: grid; grid-template-columns: 1fr 540px; min-height: 540px; width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 160px auto 0; padding: 30px 18px 0 30px; border-radius: 20px; background: var(--white); color: var(--green); }
+
+.account { min-width: 0; }
+.identity { display: flex; gap: 25px; }
+.nameBlock { padding-top: 8px; }
+.name { font-family: var(--font-display); font-size: 50px; font-weight: 400; line-height: 60px; text-transform: uppercase; white-space: nowrap; }
+.contact { color: rgba(1, 77, 60, 0.75); font-size: 17px; font-weight: 500; line-height: 26px; }
+.phone::before { content: ' · '; }
+.logOut.logOut { position: absolute; right: 30px; top: 30px; width: 118px; }
+
+.guest { padding-top: 10px; }
+.guestTitle { font-family: var(--font-display); font-size: 50px; font-weight: 400; line-height: 60px; text-transform: uppercase; }
+.guestText { width: 520px; max-width: 100%; margin-top: 4px; color: rgba(1, 77, 60, 0.8); font-size: 18px; font-weight: 500; line-height: 28px; }
+.guestActions { display: flex; gap: 14px; margin-top: 50px; }
+
+.stamps { padding-top: 60px; }
+.stampNote { margin-top: 11px; font-size: 18px; font-weight: 600; line-height: 26px; }
+.stampNote span { color: var(--leaf); }
+
+@media (max-width: 1099px) {
+  .panel { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-bottom: 30px; }
+  .stamps { padding-top: 0; }
+}
+
+@media (max-width: 699px) {
+  .panel { padding: 22px 18px 26px; }
+  .identity { flex-direction: column; gap: 12px; }
+  .name { font-size: 38px; line-height: 44px; white-space: normal; }
+  .phone { display: block; }
+  .phone::before { content: none; }
+  .logOut.logOut { position: static; margin-top: 18px; }
+  .guestActions { flex-wrap: wrap; }
+}

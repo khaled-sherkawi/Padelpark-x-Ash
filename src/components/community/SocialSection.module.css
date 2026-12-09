@@ -1,0 +1,32 @@
+.section { position: relative; z-index: 1; isolation: isolate; height: 692px; background: var(--green); }
+.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding-top: 39px; }
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; }
+.title { color: var(--lime); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 73px; text-transform: uppercase; }
+.intro { padding-top: 23px; color: var(--white); font-size: 22.8px; font-weight: 700; line-height: 34px; }
+
+/* the design spaces the three cards unevenly (centres at 294, 724.5 and 1146) */
+.cards { display: flex; margin: 60px 0 0 -19.5px; }
+.cards > :nth-child(2) { margin-left: 43.5px; }
+.cards > :nth-child(3) { margin-left: 34.5px; }
+
+.wave { position: absolute; left: 0; bottom: -50px; z-index: -1; width: 100%; height: 168px; pointer-events: none; }
+
+/* tablet: the three cards stay side by side, scaled together; phone: they scroll sideways */
+@media (max-width: 1099px) {
+  .section { height: auto; padding-bottom: 90px; }
+  .header { flex-direction: column; }
+  .intro { padding-top: 6px; }
+  .cards { justify-content: center; gap: 40px; margin: 50px 0 0; zoom: calc((var(--viewport, 768) - 110) / 1260); }
+  .cards > :nth-child(n) { margin-left: 0; }
+}
+
+@media (max-width: 699px) {
+  .title { font-size: 56px; line-height: 62px; }
+  .intro { font-size: 18px; line-height: 26px; }
+  .content { width: 100%; }
+  .header { padding: 0 var(--page-gutter); }
+  .cards { justify-content: flex-start; gap: 30px; margin-top: 30px; padding: 30px 40px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 40px; scrollbar-width: none; zoom: 0.76; }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards > * { scroll-snap-align: start; }
+}

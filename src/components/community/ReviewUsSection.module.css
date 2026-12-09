@@ -1,0 +1,29 @@
+.section { position: relative; overflow: hidden; height: 634px; background: var(--cream); }
+
+/* the business name written huge and faded behind the form, the second copy mirrored */
+.words { position: absolute; left: 50%; top: -82px; width: 1440px; height: 716px; transform: translateX(-50%); pointer-events: none; }
+.word { position: absolute; left: 0; top: 0; color: var(--lime); font-family: var(--font-display); font-size: 423px; line-height: 507px; letter-spacing: -4.23px; opacity: 0.2; white-space: nowrap; }
+.mirrored { left: 1445px; top: 335px; -webkit-text-stroke: 6px var(--leaf); paint-order: stroke fill; transform: scaleX(-1); transform-origin: 0 0; }
+
+.photo { position: absolute; right: max(0px, 50% - 720px); top: 0; width: 346px; height: 634px; object-fit: contain; object-position: bottom; animation: fade-up 0.4s ease; }
+
+.content { position: relative; width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding-top: 51px; }
+.title { color: var(--leaf); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 58px; text-transform: uppercase; }
+
+.lineRow { display: flex; align-items: center; gap: 57px; width: 865px; }
+.line { color: var(--green); font-size: 24.9px; font-weight: 700; line-height: 37px; }
+.lineRow > :last-child { flex-shrink: 0; }
+
+.content > form { margin-top: 49px; }
+
+@media (max-width: 1099px) {
+  .section { height: auto; padding-bottom: 60px; }
+  .photo { display: none; }
+  .lineRow { flex-direction: column; align-items: flex-start; gap: 16px; width: auto; }
+  .content > form { margin-top: 30px; }
+}
+
+@media (max-width: 699px) {
+  .title { font-size: 56px; line-height: 62px; }
+  .line { font-size: 19px; line-height: 28px; }
+}

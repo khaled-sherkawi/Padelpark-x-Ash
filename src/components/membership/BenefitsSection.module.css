@@ -1,0 +1,43 @@
+.section { background: #013e31; }
+.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 111px 0 68px; }
+
+.title { color: var(--lime); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 67px; text-transform: uppercase; }
+.intro { color: var(--white); font-size: 22.8px; font-weight: 700; line-height: 34px; }
+
+.benefits { display: grid; grid-template-columns: repeat(4, 285px); justify-content: space-between; margin-top: 32px; }
+
+.benefit { position: relative; height: 190px; padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: none; }
+.benefit img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.veil { position: absolute; inset: 0; background: rgba(1, 77, 60, 0.35); opacity: 0; transition: opacity 0.3s ease; }
+.benefitText { position: absolute; left: 0; right: 0; top: 72px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.benefitTitle { display: block; color: var(--white); font-family: var(--font-display); font-size: 38.7px; line-height: 46px; text-transform: uppercase; }
+.learnMore { display: inline-block; margin-top: 4px; color: var(--lime); font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+
+.benefit:hover img, .benefit:focus-visible img { transform: scale(1.05); }
+.benefit:hover .veil, .benefit:focus-visible .veil { opacity: 1; }
+.benefit:hover .benefitText, .benefit:focus-visible .benefitText { opacity: 1; transform: none; }
+
+/* details window */
+.details { position: relative; overflow: hidden; padding-bottom: 22px; border-radius: 20px; background: var(--white); color: var(--green); }
+.details img { width: 100%; height: 250px; object-fit: cover; }
+.details h3 { margin: 22px 34px 0; font-family: var(--font-display); font-size: 50px; font-weight: 400; line-height: 60px; text-transform: uppercase; }
+.details p { margin: 4px 34px 0; font-size: 16px; line-height: 25px; }
+.close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--white); color: var(--green); font-size: 18px; font-weight: 700; }
+.seePlans.seePlans { width: 217px; height: 52px; margin: 20px 34px 0; font-size: 16px; }
+
+/* touch screens have no hover: the titles stay visible */
+@media (hover: none) {
+  .veil, .benefitText { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1099px) {
+  .content { padding-top: 90px; }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+@media (max-width: 699px) {
+  .title { font-size: 52px; line-height: 56px; }
+  .intro { font-size: 18px; line-height: 27px; }
+  .intro br { display: none; }
+  .benefits { grid-template-columns: 1fr; }
+}

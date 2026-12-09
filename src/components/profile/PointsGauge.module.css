@@ -1,0 +1,13 @@
+/* positions follow the design's gauge box, which starts at (870, 271) */
+.gauge { position: relative; width: 408px; height: 451px; color: var(--green); }
+.gauge svg { position: absolute; inset: 0; width: 408px; height: 420px; overflow: visible; }
+.track, .progress { fill: none; stroke-linecap: round; }
+.track { stroke: var(--white); stroke-width: 91; }
+.progress { stroke: var(--lime); stroke-width: 67; transition: d 0.6s ease; }
+
+.points, .goal { position: absolute; left: 103.65px; width: 200px; color: var(--leaf); font-family: var(--font-display); font-size: 75px; line-height: 69.7px; text-align: center; }
+.points { top: 127.5px; }
+.goal { top: 214.4px; }
+.line { position: absolute; left: 166px; top: 199px; width: 75px; height: 5px; background: var(--leaf); }
+.percent { position: absolute; left: 103.65px; top: 320.9px; width: 200px; font-size: 40px; font-weight: 700; line-height: 57px; text-align: center; }
+.caption { position: absolute; left: 57px; top: 383px; width: 301px; white-space: nowrap; font-size: 22.8px; font-weight: 700; line-height: 34px; text-align: center; }

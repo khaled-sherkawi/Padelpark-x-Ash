@@ -1,0 +1,33 @@
+.section { background: #024838; }
+.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 32px 0 48px 4px; }
+
+.cards { position: relative; height: 298px; margin-top: 23px; }
+
+/* card layout from the design: photo 16px from the top, name 154px down, heart at the right, Add centred */
+.card {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--width);
+  height: 298px;
+  border-radius: 19.1px;
+  background: #d9d9d9;
+  box-shadow: 0 3.8px 3.8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease;
+}
+
+.card:hover { transform: translateY(-6px); }
+.card img { position: absolute; left: var(--photo-x); top: 16px; width: var(--photo-width); height: 127px; border-radius: 20px; object-fit: cover; }
+.text { position: absolute; left: 26px; top: 154px; color: #0a2a22; font-size: 22.9px; font-weight: 600; line-height: 34px; white-space: nowrap; }
+.text span { display: block; color: rgba(10, 42, 34, 0.6); font-weight: 400; }
+.card > button:first-of-type { position: absolute; right: calc(var(--width) - var(--heart-x) - 20px); top: 162px; }
+.card > button:last-child { position: absolute; left: calc(50% - 70.5px); top: 227px; }
+
+@media (max-width: 1099px) {
+  .content { width: 100%; padding: 40px 0 44px; }
+  .content > header { padding: 0 var(--page-gutter); }
+  .cards { display: flex; gap: 16px; height: auto; margin-top: 24px; padding: 0 var(--page-gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--page-gutter); scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { position: relative; left: 0; flex: 0 0 var(--width); scroll-snap-align: start; }
+  .card:hover { transform: none; }
+}

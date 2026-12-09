@@ -1,0 +1,18 @@
+.pill {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 100px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 600;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.pill:hover { transform: translateY(-2px); background: #02604b; }
+
+/* iced rows */
+.regular { width: 117px; height: 44px; font-size: 19px; }
+/* hot drink cards */
+.card { width: 141px; height: 44px; font-family: var(--font-text); font-size: 19px; }
+/* shake rows */
+.small { width: 137px; height: 47.6px; font-size: 14px; }
