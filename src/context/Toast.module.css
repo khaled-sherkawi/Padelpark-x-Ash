@@ -1,0 +1,23 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1000;
+  max-width: calc(100% - 32px);
+  padding: 12px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--green);
+  color: var(--white);
+  font: 600 15px var(--font-body);
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--lime);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

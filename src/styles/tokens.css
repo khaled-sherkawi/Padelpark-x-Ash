@@ -1,0 +1,56 @@
+/*
+  Design tokens: every colour, font, radius and shadow the site uses.
+  Components read these variables instead of repeating values.
+
+  Breakpoints (used in the component stylesheets; CSS variables can't be used inside media queries):
+    phone   up to 699px
+    tablet  700px to 1099px
+    desktop 1100px and up (the design is drawn at 1440px)
+*/
+:root {
+  /* brand colours */
+  --green: #014d3c;
+  --green-dark: #303031;
+  --lime: #aed138;
+  --leaf: #83be42;
+  --cream: #f3efe6;
+  --sand: #f4eedc;
+  --white: #ffffff;
+  --black: #000000;
+  --mint: #a8d5bf;
+  --error: #c0392b;
+  --green-soft: rgba(1, 77, 60, 0.7);
+  --green-faint: rgba(1, 77, 60, 0.15);
+  --lime-faint: rgba(174, 209, 56, 0.3);
+
+  /* fonts */
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Bebas Neue', 'Poppins', sans-serif;
+  --font-numbers: 'Big Shoulders Display', 'Bebas Neue', sans-serif;
+  --font-text: 'Inter', 'Poppins', sans-serif;
+
+  /* page width: the design's content sits between x=120 and x=1320 on a 1440px page */
+  --page-max: 1200px;
+  --page-gutter: clamp(20px, 6vw, 120px);
+
+  /* shapes */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 50px;
+  --radius-pill: 100px;
+  --shadow-card: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --shadow-photo: 0 7px 4px rgba(0, 0, 0, 0.43);
+  --shadow-float: 0 16px 40px rgba(1, 77, 60, 0.25);
+
+  /* navigation height (fixed bar), used to offset anchored sections */
+  --nav-space: 120px;
+}
+
+@media (max-width: 1099px) {
+  :root { --nav-space: 96px; }
+}
+
+/* desktop is the 1440px design scaled as a whole, so the side margin is the design's own */
+@media (min-width: 1100px) {
+  :root { --page-gutter: 120px; }
+}
