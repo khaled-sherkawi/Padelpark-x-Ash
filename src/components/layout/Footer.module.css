@@ -86,12 +86,12 @@
 
 /* tablet and phone: everything stacks */
 @media (max-width: 1099px) {
-  .footer { height: auto; padding-bottom: clamp(90px, 18vw, 170px); }
+  .footer { display: flex; flex-direction: column; height: auto; padding-bottom: 0; }
   .content { display: flex; flex-direction: column; gap: 36px; padding: 56px var(--page-gutter) 0; }
   .content > :first-child { margin-top: 0; }
   .columns { flex-wrap: wrap; row-gap: 28px; }
   .social { justify-content: flex-start; margin: 0; padding: 0; }
-  .wordmark { left: 0; max-width: 100%; width: 100%; }
+  .wordmark { position: static; display: block; width: calc(100% - 2 * var(--page-gutter)); max-width: 930px; margin: 40px auto 0; }
 }
 
 @media (max-width: 699px) {

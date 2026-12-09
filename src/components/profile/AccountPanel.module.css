@@ -24,7 +24,8 @@
 
 @media (max-width: 699px) {
   .panel { padding: 22px 18px 26px; }
-  .identity { flex-direction: column; gap: 12px; }
+  .identity { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .nameBlock { padding-top: 0; }
   .name { font-size: 38px; line-height: 44px; white-space: normal; }
   .phone { display: block; }
   .phone::before { content: none; }

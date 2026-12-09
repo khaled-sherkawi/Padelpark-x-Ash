@@ -58,7 +58,7 @@
   box-shadow: inset 0 0 0 2px var(--green), 0 3.8px 3.8px rgba(0, 0, 0, 0.25);
 }
 
-.row img { width: 93px; height: 116px; object-fit: contain; }
+.row img { width: 93px; height: 116px; object-fit: contain; object-position: bottom; }
 .rowText { flex: 1; margin-left: 42px; color: #0a2a22; font-size: 22.8px; font-weight: 600; line-height: 34px; }
 .rowText span { display: block; color: rgba(10, 42, 34, 0.6); font-weight: 400; }
 .row button:last-child { margin-left: 47px; }

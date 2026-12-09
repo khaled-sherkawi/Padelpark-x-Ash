@@ -8,23 +8,23 @@
 .picture { position: absolute; left: 17px; top: 19px; width: 354px; height: 329px; border-radius: 50px; background: #0a2a22; }
 
 .art, .cup { position: absolute; max-width: none; pointer-events: none; }
-.cup { top: 34px; width: 255px; height: 345px; transition: transform 0.35s ease; }
-.card:hover .cup { transform: translateY(-8px) rotate(-2deg); }
+.cup { top: 34px; width: 255px; height: 345px; }
 
 .name { position: absolute; top: 379px; color: var(--green); font-size: 25px; font-weight: 600; line-height: 30px; }
 .price { position: absolute; top: 377px; color: #000; font-size: 25px; font-weight: 600; line-height: 30px; }
-.add { position: absolute; left: 284px; top: 42px; }
+.add { position: absolute; left: 284px; top: 42px; z-index: 2; }
 
-/* tablet and phone: the three cards keep their design in a row that scrolls sideways;
-   the padding leaves room for the fruit that bursts out of each card */
+.controls { display: none; }
+
+/* tablet and phone: one card at a time, centred, with arrows and "1 / 3" under it */
 @media (max-width: 1099px) {
-  .cards { width: 100%; height: auto; gap: 19px; padding: 90px calc(var(--page-gutter) + 80px) 70px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { scroll-snap-align: center; }
-  .card:hover .cup { transform: none; }
-}
-
-@media (max-width: 699px) {
-  .cards { zoom: 0.8; padding: 100px 80px 80px; scroll-padding: 0 80px; }
-  .card { scroll-snap-align: start; }
+  .section { padding: 90px 0 60px; }
+  .cards { position: relative; width: 387px; height: 447px; padding: 0; zoom: min(1, calc((var(--viewport, 768) - 40) / 470)); }
+  .card { position: absolute; left: 0; top: 0; opacity: 0; transform: translateX(40px) scale(0.96); pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease; }
+  .current { opacity: 1; transform: none; pointer-events: auto; }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 46px; }
+  .arrow { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); transition: background-color 0.2s ease; }
+  .arrow:hover { background: rgba(255, 255, 255, 0.16); }
+  .arrow svg { width: 15px; height: 24px; }
+  .counter { min-width: 48px; color: var(--white); font-size: 16px; font-weight: 600; text-align: center; }
 }
