@@ -1,4 +1,5 @@
 // "Loyalty points / We give back to you": rewards to redeem and the points gauge
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { REWARDS } from '../../data/rewards.js'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -18,6 +19,13 @@ export default function LoyaltySection() {
   const showToast = useToast()
   const navigate = useNavigate()
   const memberPoints = user ? points : 0
+
+  // desktop: which card sits on the left, in the middle (big) and on the right. Clicking a side card swaps it with the middle one.
+  const [places, setPlaces] = useState(() => Object.fromEntries(REWARDS.map((reward) => [reward.id, reward.place])))
+  function bringForward(reward) {
+    const middle = Object.keys(places).find((id) => places[id] === 'middle')
+    setPlaces({ ...places, [middle]: places[reward.id], [reward.id]: 'middle' })
+  }
 
   function redeem(reward) {
     if (!user) { showToast('Log in to collect points and redeem rewards'); navigate('/login'); return }
@@ -40,7 +48,8 @@ export default function LoyaltySection() {
           </h2>
           <div className={styles.rewards}>
             {REWARDS.map((reward) => (
-              <RewardCard key={reward.id} reward={reward} isMember={Boolean(user)} canAfford={points >= reward.points} onRedeem={redeem} />
+              <RewardCard key={reward.id} reward={reward} place={places[reward.id]} isMember={Boolean(user)} canAfford={points >= reward.points}
+                onRedeem={redeem} onBringForward={bringForward} />
             ))}
           </div>
           <p className={styles.note}>Rewards within your current point budget</p>

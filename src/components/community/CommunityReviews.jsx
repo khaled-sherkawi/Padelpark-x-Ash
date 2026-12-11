@@ -9,7 +9,7 @@ import styles from './CommunityReviews.module.css'
 // `resetKey` changes after a review is saved, so the carousel starts again on the newest review
 export default function CommunityReviews({ place, onPlaceChange, resetKey }) {
   const reviews = useReviews(place)
-  const startIndex = resetKey ? 0 : place === 'court' ? 1 : 0
+  const startIndex = 0
   return (
     <section id="reviews" className={styles.section} style={{ backgroundImage: `url(${imageUrl('community/reviews-player.png')})` }}>
       <div className={styles.content}>

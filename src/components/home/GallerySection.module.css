@@ -1,4 +1,6 @@
-.section { overflow-x: clip; background: linear-gradient(var(--green) 197px, var(--cream) 197px); }
+.section { position: relative; z-index: 2; overflow-x: clip; background: linear-gradient(transparent 197px, var(--cream) 197px); }
+/* the photos sit over the grass at the bottom of the reviews, as in the Figma */
+.section { margin-top: -80px; }
 
 /* the design's 1440px strip, centred on wider screens */
 .strip { position: relative; isolation: isolate; width: 1440px; height: 203px; margin: 0 auto; }
@@ -49,7 +51,7 @@
 
 /* tablet and phone: the strip keeps its design, scaled to at least about half size; swipe sideways to see more */
 @media (max-width: 1099px) {
-  .section { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(var(--green) 50%, var(--cream) 50%); }
+  .section { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(transparent 50%, var(--cream) 50%); margin-top: -60px; }
   .section::-webkit-scrollbar { display: none; }
   .strip { zoom: 0.75; }
   .caption { left: 40px; }

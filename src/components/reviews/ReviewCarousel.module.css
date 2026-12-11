@@ -6,9 +6,13 @@
   align-items: center;
 }
 
-/* homepage size */
-/* homepage: the side reviews sit at the screen edges, partly cut, as in the Figma */
-.regular { --card-scale: 1; --side-gap: 448px; }
+/* the smaller cards (homepage on tablet and phone) */
+.regular { --card-scale: 1; --side-gap: 302px; }
+/* homepage: the Figma component's card size, side reviews at the screen edges, partly cut */
+.home { --card-scale: 1.2037; --side-gap: 418px; --controls-gap: 50px; }
+@media (max-width: 1099px) {
+  .home { --card-scale: 1; --side-gap: 302px; --controls-gap: calc(45 * var(--u)); }
+}
 /* Community size: bigger cards spread further apart */
 .large { --card-scale: 1.2037; --side-gap: 418px; --controls-gap: 50px; }
 
@@ -84,10 +88,10 @@
 
 /* tablet and phone: only the current review, as wide as the screen allows */
 @media (max-width: 1099px) {
-  .regular, .large { --card-scale: 1; }
+  .regular, .large, .home { --card-scale: 1; }
   .cards { width: min(414px, 100%); }
 }
 
 @media (max-width: 699px) {
-  .regular, .large { --card-scale: 0.82; }
+  .regular, .large, .home { --card-scale: 0.82; }
 }

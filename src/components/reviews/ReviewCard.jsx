@@ -3,6 +3,7 @@
 import { imageUrl } from '../../utils/images.js'
 import Avatar from '../ui/Avatar.jsx'
 import { StarIcon } from '../ui/Icons.jsx'
+import { shortName } from '../../utils/names.js'
 import styles from './ReviewCard.module.css'
 
 export default function ReviewCard({ review, position, onSelect }) {
@@ -20,7 +21,7 @@ export default function ReviewCard({ review, position, onSelect }) {
         <p>{review.text}</p>
         {review.highlight && <p className={styles.highlight}>{review.highlight}</p>}
       </div>
-      <span className={styles.name}>{review.name}</span>
+      <span className={styles.name}>{shortName(review.name)}</span>
     </article>
   )
 }

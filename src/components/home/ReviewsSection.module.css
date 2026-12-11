@@ -1,6 +1,50 @@
 .section { position: relative; overflow: hidden; background: var(--green); transition: background-color 0.4s ease; }
 
-/* grass edge along the bottom (Figma): darker on the courts tab, green on the lounge tab */
+/* the Figma component's 1440 x 701 composition */
+.stage { position: relative; width: 1440px; height: 701px; margin: 0 auto; }
+
+.title {
+  position: absolute;
+  left: 275px;
+  top: 93px;
+  z-index: 4;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 69px;
+  font-weight: 400;
+  line-height: 83px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.title span { color: var(--lime); }
+
+.tabs { position: absolute; left: 1054px; top: 90px; z-index: 4; }
+
+.bigWord {
+  position: absolute;
+  left: 254px;
+  top: 223px;
+  width: 929px;
+  color: var(--lime);
+  font-family: var(--font-numbers);
+  font-size: 330px;
+  font-weight: 900;
+  line-height: 283px;
+  letter-spacing: -3px;
+  text-align: center;
+  pointer-events: none;
+  transition: color 0.4s ease;
+}
+
+.ball, .bean { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
+.bean { z-index: 3; }
+/* the small bean on the left sits behind the side review, as in the Figma */
+.bean1 { z-index: 1; }
+
+.carousel { position: absolute; left: 0; right: 0; top: 244px; z-index: 2; }
+
+/* grass edge along the bottom: darker on the courts tab, green on the lounge tab */
 .grass {
   position: absolute;
   left: 0;
@@ -13,70 +57,33 @@
   pointer-events: none;
 }
 
-/* "At Ash Lounge" tab: cream background, dark green LOUNGE, coffee beans, warm name pills and stars */
-.lounge { --review-counter: var(--green); --review-track: rgba(1, 77, 60, 0.15); --review-progress: var(--green); --review-pill: #b5957e; --review-pill-text: var(--white); --review-star: #b5957e; background: #e7e7e1; }
+/* "At Ash Lounge": cream background, dark green LOUNGE, coffee beans, warm name pills and stars */
+.lounge {
+  --review-counter: var(--green);
+  --review-track: rgba(1, 77, 60, 0.15);
+  --review-progress: var(--green);
+  --review-pill: #b5957e;
+  --review-pill-text: var(--white);
+  --review-star: #b5957e;
+  background: #e7e7e1;
+}
 .lounge .grass { background: var(--green); }
-.lounge .title { color: var(--green); }
-.lounge .bigWord { color: var(--green); }
-.bean { position: absolute; z-index: 3; max-width: none; pointer-events: none; }
-.beanOne { left: 1150px; top: 120px; width: 135px; }
-.beanTwo { left: 81px; top: 285px; width: 85px; }
-.beanThree { left: 84px; top: 518px; width: 147px; }
-.beanFour { left: 1077px; top: 425px; width: 147px; }
+.lounge .title, .lounge .bigWord { color: var(--green); }
 
-.content {
-  position: relative;
-  width: min(1200px, 100% - 2 * var(--page-gutter));
-  margin: 0 auto;
-  padding: 65px 0 70px;
-}
-
-.header { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding-left: 8px; }
-
-.title {
-  color: var(--white);
-  font-family: var(--font-display);
-  font-size: 57.2px;
-  font-weight: 400;
-  line-height: 69px;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.title span { color: var(--lime); }
-
-.bigWord {
-  position: absolute;
-  left: 216px;
-  top: 175px;
-  color: var(--lime);
-  font-family: var(--font-numbers);
-  font-size: 276px;
-  font-weight: 900;
-  line-height: 235px;
-  letter-spacing: -2.76px;
-  pointer-events: none;
-}
-
-.content > :last-child { margin-top: 56px; }
-
+/* tablet and phone: heading and tabs stacked, the big word and decorations behind, one review at a time */
 @media (max-width: 1099px) {
-  .header { flex-direction: column; align-items: flex-start; gap: 18px; padding-left: 0; }
-  .bigWord { left: 50%; transform: translateX(-50%); top: 190px; font-size: 180px; opacity: 0.6; }
-  /* the blurred balls move closer to the edges so they stay around the cards */
-  .decoration { z-index: 0; }
-  .ballOne { left: auto !important; right: -14px; top: 90px !important; width: 70px !important; height: 70px !important; }
-  .ballTwo { left: -12px !important; top: 330px !important; width: 44px !important; height: 44px !important; }
-  .ballThree { left: auto !important; right: 8%; top: 470px !important; width: 58px !important; height: 58px !important; }
-  .content > :last-child { margin-top: 90px; }
-  .bean { width: 70px; }
-  .beanOne { left: auto; right: -10px; top: 90px; }
-  .beanTwo { left: -14px; top: 330px; width: 52px; }
-  .beanThree { left: 4%; top: auto; bottom: 60px; }
-  .beanFour { left: auto; right: 6%; top: 470px; }
+  .stage { width: min(1200px, 100% - 2 * var(--page-gutter)); height: auto; padding: 60px 0 110px; }
+  .title { position: relative; left: auto; top: auto; font-size: 57px; line-height: 66px; white-space: normal; }
+  .tabs { position: relative; left: auto; top: auto; margin-top: 18px; }
+  .bigWord { left: 50%; top: 210px; width: auto; transform: translateX(-50%); font-size: 180px; line-height: 160px; opacity: 0.6; }
+  .carousel { position: relative; top: auto; margin-top: 90px; }
+  .ball1, .bean2 { left: auto !important; right: -14px; top: 90px !important; width: 70px !important; height: 70px !important; }
+  .ball2, .bean1 { left: -12px !important; top: 330px !important; width: 44px !important; height: 44px !important; }
+  .ball3, .bean3 { left: 4% !important; top: auto !important; bottom: 70px; width: 58px !important; height: 58px !important; }
+  .ball4, .bean4 { left: auto !important; right: 6%; top: 470px !important; width: 58px !important; height: 58px !important; }
 }
 
 @media (max-width: 699px) {
   .title { font-size: 44px; line-height: 50px; }
-  .bigWord { font-size: 110px; top: 190px; }
+  .bigWord { font-size: 110px; line-height: 100px; top: 230px; }
 }

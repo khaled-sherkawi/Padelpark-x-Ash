@@ -87,13 +87,15 @@
 
 .name {
   position: absolute;
-  left: calc(141.5 * var(--u));
+  left: 50%;
   top: calc(189.1 * var(--u));
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(131.2 * var(--u));
+  min-width: calc(131.2 * var(--u));
   height: calc(39.3 * var(--u));
+  padding: 0 calc(18 * var(--u));
   border-radius: var(--radius-pill);
   background: var(--review-pill, #d9d9d9);
   color: var(--review-pill-text, inherit);
@@ -102,13 +104,13 @@
   font-size: calc(15.2 * var(--u));
   font-weight: 700;
   white-space: nowrap;
-  transition: left var(--move), top var(--move), width var(--move), height var(--move), font-size var(--move);
+  transition: top var(--move), min-width var(--move), height var(--move), font-size var(--move);
 }
 
 .left .name, .right .name {
-  left: calc(105.6 * var(--u));
   top: calc(112.8 * var(--u));
-  width: calc(86.3 * var(--u));
+  min-width: calc(86.3 * var(--u));
+  padding: 0 calc(12 * var(--u));
   height: calc(28.3 * var(--u));
   font-size: calc(12.4 * var(--u));
 }
