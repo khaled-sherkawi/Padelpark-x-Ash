@@ -3,19 +3,6 @@ export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '')
 
 const digitsOnly = (value) => value.replace(/\D/g, '')
 
-// Luhn checksum used by every card number
-function passesLuhn(number) {
-  let sum = 0
-  let double = false
-  for (let i = number.length - 1; i >= 0; i--) {
-    let n = Number(number[i])
-    if (double) { n *= 2; if (n > 9) n -= 9 }
-    sum += n
-    double = !double
-  }
-  return sum % 10 === 0
-}
-
 export const cardChecks = {
   name(value) {
     const name = value.trim()
@@ -27,9 +14,7 @@ export const cardChecks = {
   number(value) {
     const number = digitsOnly(value)
     if (!number) return 'Enter your card number'
-    if (number[0] !== '4') return 'Only Visa cards are accepted (they start with 4)'
-    if (number.length !== 16) return `A Visa number has 16 digits (you entered ${number.length})`
-    if (!passesLuhn(number)) return 'This card number is not valid. Check it for typos'
+    if (number.length !== 16) return `A card number has 16 digits (you entered ${number.length})`
     return ''
   },
   expiry(value) {

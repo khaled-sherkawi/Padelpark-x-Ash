@@ -26,7 +26,8 @@
 .door { left: 558px; width: 337px; }
 
 .racket { position: absolute; left: 881px; top: -6px; width: 355px; height: 228px; max-width: none; pointer-events: none; }
-.heart { position: absolute; left: 1204px; top: -2px; width: 215px; height: 218px; max-width: none; pointer-events: none; }
+/* placed so its dotted line carries straight on from the one leaving the iced coffee */
+.heart { position: absolute; left: 1207px; top: -43px; width: 215px; height: 218px; max-width: none; pointer-events: none; }
 
 @media (max-width: 1099px) {
   .stage { left: 0; width: 100%; height: auto; transform: none; }

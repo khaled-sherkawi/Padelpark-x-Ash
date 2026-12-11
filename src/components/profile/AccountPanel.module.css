@@ -22,6 +22,11 @@
   .stamps { padding-top: 0; }
 }
 
+/* tablet: the stamp card and its note sit in the middle of the panel */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .stamps { display: flex; flex-direction: column; align-items: center; text-align: center; }
+}
+
 @media (max-width: 699px) {
   .panel { padding: 22px 18px 26px; }
   .identity { flex-direction: column; align-items: center; gap: 12px; text-align: center; }

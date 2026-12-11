@@ -14,7 +14,10 @@
   .content { flex-direction: column; align-items: center; gap: 30px; }
   .gaugeSide { align-items: center; }
   .gaugeSide > :last-child { margin-right: 0; }
-  .rewardsSide { width: 100%; }
+  /* the note sits under the "Loyalty points / We give back to you" heading, above the cards */
+  .rewardsSide { display: flex; flex-direction: column; width: 100%; }
+  .note { order: 1; margin: 0 0 24px; }
+  .rewards { order: 2; }
   .rewards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; height: auto; }
   .note { text-align: center; }
 }
