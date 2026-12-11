@@ -1,10 +1,34 @@
-.section { overflow: hidden; background: var(--green); }
+.section { position: relative; overflow: hidden; background: var(--green); transition: background-color 0.4s ease; }
+
+/* grass edge along the bottom (Figma): darker on the courts tab, green on the lounge tab */
+.grass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  background: #0a2a22;
+  -webkit-mask: url('/images/reviews/grass.png') bottom center / 100% 100% no-repeat;
+  mask: url('/images/reviews/grass.png') bottom center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* "At Ash Lounge" tab: cream background, dark green LOUNGE, coffee beans, warm name pills and stars */
+.lounge { --review-counter: var(--green); --review-track: rgba(1, 77, 60, 0.15); --review-progress: var(--green); --review-pill: #b5957e; --review-pill-text: var(--white); --review-star: #b5957e; background: #e7e7e1; }
+.lounge .grass { background: var(--green); }
+.lounge .title { color: var(--green); }
+.lounge .bigWord { color: var(--green); }
+.bean { position: absolute; z-index: 3; max-width: none; pointer-events: none; }
+.beanOne { left: 1150px; top: 120px; width: 135px; }
+.beanTwo { left: 81px; top: 285px; width: 85px; }
+.beanThree { left: 84px; top: 518px; width: 147px; }
+.beanFour { left: 1077px; top: 425px; width: 147px; }
 
 .content {
   position: relative;
   width: min(1200px, 100% - 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 65px 0 19px;
+  padding: 65px 0 70px;
 }
 
 .header { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding-left: 8px; }
@@ -45,6 +69,11 @@
   .ballTwo { left: -12px !important; top: 330px !important; width: 44px !important; height: 44px !important; }
   .ballThree { left: auto !important; right: 8%; top: 470px !important; width: 58px !important; height: 58px !important; }
   .content > :last-child { margin-top: 90px; }
+  .bean { width: 70px; }
+  .beanOne { left: auto; right: -10px; top: 90px; }
+  .beanTwo { left: -14px; top: 330px; width: 52px; }
+  .beanThree { left: 4%; top: auto; bottom: 60px; }
+  .beanFour { left: auto; right: 6%; top: 470px; }
 }
 
 @media (max-width: 699px) {

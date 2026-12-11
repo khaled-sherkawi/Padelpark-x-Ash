@@ -1,10 +1,10 @@
 // Reviews shown in the reviews carousel. Court tab: visitors' court reviews, then the club's own reviews.
-// Ash Lounge tab: visitors' Ash Lounge reviews.
+// Ash Lounge tab: visitors' Ash Lounge reviews, then the lounge's own reviews.
 import { useEffect, useState } from 'react'
 import { getReviews, REVIEWS_CHANGED } from '../services/reviewService.js'
-import { CLUB_REVIEWS } from '../data/reviews.js'
+import { CLUB_REVIEWS, LOUNGE_REVIEWS } from '../data/reviews.js'
 
-const read = (place) => (place === 'court' ? [...getReviews('court'), ...CLUB_REVIEWS] : getReviews('ash'))
+const read = (place) => (place === 'court' ? [...getReviews('court'), ...CLUB_REVIEWS] : [...getReviews('ash'), ...LOUNGE_REVIEWS])
 
 export function useReviews(place) {
   const [reviews, setReviews] = useState(() => read(place))

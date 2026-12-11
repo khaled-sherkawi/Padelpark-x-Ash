@@ -5,6 +5,13 @@ export const CLUB_REVIEWS = [
   { id: 'club-nour', name: 'Nour A.', text: 'Joined a match as a total beginner and everyone was patient. The coach’s tips after the game were gold.', highlight: 'Already booked my next one.', stars: 5 },
 ]
 
+// Ash Lounge reviews shown before visitors write theirs (from the Figma design)
+export const LOUNGE_REVIEWS = [
+  { id: 'club-hadi', name: 'Hadi R.', text: 'Strongest iced macchiato around and they remember my order every time.', highlight: 'Perfect after a long rally.', stars: 5 },
+  { id: 'club-lea', name: 'Lea M.', text: 'The Spanish latte is unreal. Smooth, iced, not too sweet, and it was waiting for me the minute my match ended.', highlight: 'Hell yeah', stars: 5 },
+  { id: 'club-rana', name: 'Rana T.', text: 'The strawberry milkshake is my kids’ favourite and the terrace is so calm.', highlight: 'Fast pickup right after our match', stars: 5 },
+]
+
 // the two businesses a review can be about (tabs above the reviews and the "Review us" form)
 export const REVIEW_PLACES = [
   { value: 'court', label: 'On the court' },

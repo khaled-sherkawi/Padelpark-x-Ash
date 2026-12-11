@@ -93,7 +93,8 @@
   width: calc(131.2 * var(--u));
   height: calc(39.3 * var(--u));
   border-radius: var(--radius-pill);
-  background: #d9d9d9;
+  background: var(--review-pill, #d9d9d9);
+  color: var(--review-pill-text, inherit);
   box-shadow: 0 calc(6.9 * var(--u)) calc(13.8 * var(--u)) rgba(0, 38, 26, 0.2);
   font-family: 'Comfortaa', var(--font-body);
   font-size: calc(15.2 * var(--u));

@@ -7,7 +7,8 @@
 }
 
 /* homepage size */
-.regular { --card-scale: 1; --side-gap: 302px; }
+/* homepage: the side reviews sit at the screen edges, partly cut, as in the Figma */
+.regular { --card-scale: 1; --side-gap: 448px; }
 /* Community size: bigger cards spread further apart */
 .large { --card-scale: 1.2037; --side-gap: 418px; --controls-gap: 50px; }
 
@@ -31,7 +32,7 @@
 
 .counter {
   min-width: calc(40 * var(--u));
-  color: var(--white);
+  color: var(--review-counter, var(--white));
   font-family: 'Comfortaa', var(--font-body);
   font-size: calc(15.2 * var(--u));
   font-weight: 700;
@@ -44,7 +45,7 @@
   height: calc(2.8 * var(--u));
   margin-top: calc(19 * var(--u));
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--review-track, rgba(255, 255, 255, 0.7));
 }
 
 .progress span {
@@ -52,7 +53,7 @@
   top: 0;
   height: 100%;
   border-radius: 2px;
-  background: var(--lime);
+  background: var(--review-progress, var(--lime));
   transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1), width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
