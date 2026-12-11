@@ -39,7 +39,11 @@
 @media (max-width: 1099px) {
   .header { flex-direction: column; align-items: flex-start; gap: 18px; padding-left: 0; }
   .bigWord { left: 50%; transform: translateX(-50%); top: 190px; font-size: 180px; opacity: 0.6; }
-  .decoration { display: none; }
+  /* the blurred balls move closer to the edges so they stay around the cards */
+  .decoration { z-index: 0; }
+  .ballOne { left: auto !important; right: -14px; top: 90px !important; width: 70px !important; height: 70px !important; }
+  .ballTwo { left: -12px !important; top: 330px !important; width: 44px !important; height: 44px !important; }
+  .ballThree { left: auto !important; right: 8%; top: 470px !important; width: 58px !important; height: 58px !important; }
   .content > :last-child { margin-top: 90px; }
 }
 

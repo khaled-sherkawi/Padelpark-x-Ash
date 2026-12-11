@@ -35,28 +35,33 @@
   transform-origin: left top;
 }
 
+.band { display: contents; }
+
 .photos { position: absolute; left: 556px; top: 660px; display: flex; gap: 18px; transform: rotate(-3.43deg); transform-origin: 70px 48px; }
 .photos img { width: 140px; height: 96px; border-radius: 20px; object-fit: cover; }
 .arrow { align-self: center; width: 20px; height: 31px; margin-left: 18px; fill: none; stroke: #000; stroke-width: 7; }
 
-/* tablet and phone: the photo keeps its crop; the film strip with its title and photos scales as one piece and
-   scrolls sideways, so the visitor photos stay reachable */
+/* tablet and phone: the photo keeps its crop; the title and visitor photos sit centred on the film strip's lime
+   area and tilt with it */
 @media (max-width: 1099px) {
   .hero { background-position: center 20%; }
   .stage { width: 100%; height: calc(var(--viewport, 768) * 0.86px); min-height: 380px; }
-  .filmStrip { left: -40px; top: auto; bottom: 30px; width: calc(100% + 80px); }
+  .filmStrip, .band { left: -40px; top: auto; bottom: 30px; width: calc(100% + 80px); height: 188px; transform: rotate(-2.82deg); }
   .filmCorner { display: none; }
-  .title { left: var(--page-gutter); top: auto; bottom: 86px; font-size: 56px; line-height: 70px; }
-  .photos { left: auto; right: var(--page-gutter); top: auto; bottom: 74px; gap: 10px; transform: rotate(-2.9deg); transform-origin: right bottom; }
-  .photos img { width: 96px; height: 66px; border-radius: 14px; }
+  .band { position: absolute; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 0 60px; }
+  .title, .photos { position: static; transform: none; }
+  .title { font-size: 50px; line-height: 60px; }
+  .photos { gap: 10px; }
+  .photos img { width: 86px; height: 60px; border-radius: 14px; }
   .photos img:nth-child(n + 4) { display: none; }
   .arrow { display: none; }
 }
 
 @media (max-width: 699px) {
   .stage { height: 460px; min-height: 0; }
-  .filmStrip { bottom: 40px; height: 150px; background-position: 0 6px, 0 125px, 0 0; }
+  .filmStrip, .band { bottom: 40px; height: 150px; }
+  .filmStrip { background-position: 22px 6px, 22px 125px, 0 0; }
   .filmPicture { top: 33px; height: 84px; }
-  .title { left: 0; right: 0; bottom: 92px; font-size: 44px; line-height: 52px; text-align: center; transform: rotate(-2.9deg); transform-origin: center; }
+  .title { font-size: 44px; line-height: 52px; }
   .photos { display: none; }
 }

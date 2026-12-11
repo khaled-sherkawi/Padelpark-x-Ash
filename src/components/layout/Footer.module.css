@@ -84,6 +84,8 @@
   max-width: 100%;
 }
 
+.wordmarkText { display: none; }
+
 /* tablet and phone: everything stacks */
 @media (max-width: 1099px) {
   .footer { display: flex; flex-direction: column; height: auto; padding-bottom: 0; }
@@ -91,7 +93,26 @@
   .content > :first-child { margin-top: 0; }
   .columns { flex-wrap: wrap; row-gap: 28px; }
   .social { justify-content: flex-start; margin: 0; padding: 0; }
-  .wordmark { position: static; display: block; width: calc(100% - 2 * var(--page-gutter)); max-width: 930px; margin: 40px auto 0; }
+  .wordmark { display: none; }
+  .wordmarkText {
+    display: block;
+    margin: 40px 0 24px;
+    color: transparent;
+    -webkit-text-stroke: 1.2px var(--lime);
+    font-family: var(--font-display);
+    font-size: calc((100vw - 2 * var(--page-gutter)) * 0.17);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+/* tablet: logos centred, the three columns spread across (left, middle, right), icons centred */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .content { align-items: center; }
+  .columns { justify-content: space-between; width: 100%; max-width: 620px; }
+  .column { width: auto; }
+  .social { justify-content: center; }
 }
 
 @media (max-width: 699px) {

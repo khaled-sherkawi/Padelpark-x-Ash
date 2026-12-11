@@ -4,6 +4,9 @@
 
 .tab {
   position: relative;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   z-index: 0;
   display: flex;
   justify-content: center;
@@ -61,6 +64,9 @@
 
 .bookNow {
   justify-self: center;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,12 +82,25 @@
 
 .bookNow:hover { background: var(--green-dark); color: var(--lime); }
 
-/* phone: tabs scroll sideways, pickers stack */
+/* the other three tabs' panels (Figma prototype variants) */
+.info { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 66px; color: var(--white); font-size: 13.8px; line-height: 1.5; text-align: center; }
+.info strong { font-weight: 700; }
+.eventPanel .info { grid-column: 2 / 4; border-right: 0.76px solid var(--lime); }
+.communityPanel .info { grid-column: 1 / 4; padding: 0 70px; border-right: 0.76px solid var(--lime); font-size: 14.5px; }
+.plan { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 66px; border-right: 0.76px solid var(--lime); color: var(--white); font-size: 13.8px; line-height: 1.5; }
+.plan span { color: #7e7e7e; font-weight: 500; }
+.plan strong { font-weight: 700; white-space: nowrap; }
+
+/* phone: tabs in two rows, panel content stacks */
 @media (max-width: 699px) {
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .tab { width: auto; height: 38px; margin: 0; padding: 0 10px; border-radius: var(--radius-pill); font-size: 12px; }
+  .tab { align-items: center; width: auto; height: 38px; margin: 0; padding: 0 10px; border-radius: var(--radius-pill); font-size: 12px; }
   .tab:hover { transform: none; }
   .panel { grid-template-columns: 1fr; height: auto; padding: 10px; gap: 4px; border-radius: 28px; }
   .picker { height: 60px; border-right: 0; border-bottom: 0.76px solid var(--lime); }
   .bookNow { width: 100%; height: 44px; margin-top: 8px; font-size: 15px; }
+  .info, .plan, .eventPanel .info, .communityPanel .info { grid-column: auto; height: auto; min-height: 60px; padding: 8px 0; border-right: 0; border-bottom: 0.76px solid var(--lime); }
+  .communityPanel .info { padding: 8px 10px; }
+  /* the open list is as wide as the row lines */
+  .picker [role="listbox"] { left: 0; right: 0; width: auto !important; }
 }

@@ -9,10 +9,13 @@ export default function MenuHero() {
       <div className={styles.stage}>
         <div className={styles.filmStrip} aria-hidden="true"><span className={styles.filmPicture} /></div>
         <span className={styles.filmCorner} aria-hidden="true" />
-        <h1 className={styles.title}>Capture your cup</h1>
-        <div className={styles.photos}>
-          {CAPTURE_PHOTOS.map((photo) => <img key={photo} src={imageUrl(photo)} alt="A visitor's Ash Lounge cup" />)}
-          <svg className={styles.arrow} viewBox="0 0 20 31" aria-hidden="true"><path d="M2.6 2.4l12.5 13.4L3.6 28.4" /></svg>
+        {/* on desktop the band is invisible to layout; on smaller screens it lines the title and photos up on the strip */}
+        <div className={styles.band}>
+          <h1 className={styles.title}>Capture your cup</h1>
+          <div className={styles.photos}>
+            {CAPTURE_PHOTOS.map((photo) => <img key={photo} src={imageUrl(photo)} alt="A visitor's Ash Lounge cup" />)}
+            <svg className={styles.arrow} viewBox="0 0 20 31" aria-hidden="true"><path d="M2.6 2.4l12.5 13.4L3.6 28.4" /></svg>
+          </div>
         </div>
       </div>
     </section>

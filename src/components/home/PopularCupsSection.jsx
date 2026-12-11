@@ -18,19 +18,18 @@ export default function PopularCupsSection() {
 
   return (
     <section id="popular-cups" className={styles.section}>
-      <div className={styles.backgroundWords} aria-hidden="true">
-        <span>ASH LOUNGE</span>
-        <span>ASH LOUNGE</span>
-      </div>
-
       <div className={styles.stage}>
         <h2 className={styles.title}>
           Ash Lounge
           <img className={styles.script} src={imageUrl('home/script-perfect-cup.png')} alt="The Perfect Cup" />
         </h2>
 
-        {/* the model, the ring and the cups: one picture that scales as a whole on smaller screens */}
+        {/* the background words, model, ring, cups and the cup card: one picture that scales as a whole on smaller screens */}
         <div className={styles.art}>
+          <div className={styles.backgroundWords} aria-hidden="true">
+            <span>ASH LOUNGE</span>
+            <span>ASH LOUNGE</span>
+          </div>
           <div className={styles.ring} aria-hidden="true" />
           <img className={styles.model} src={imageUrl('home/cups-model.png')} alt="" />
           {POPULAR_CUPS.map((cup, index) => (
@@ -40,14 +39,13 @@ export default function PopularCupsSection() {
             </button>
           ))}
           <img className={styles.racket} src={imageUrl('home/racket-and-drink.png')} alt="" />
-        </div>
-
-        <div className={styles.card}>
-          <p key={featured.id} className={styles.cupName}>{featured.shortName}</p>
-          <div className={styles.cardFooter}>
-            <span key={featured.id} className={styles.cupPrice}>{featured.price}$</span>
-            <button type="button" className={styles.addButton} aria-label={`Add ${featured.name} to your order`}
-              onClick={() => addItem(featured.name, featured.price)}>+</button>
+          <div className={styles.card}>
+            <p key={featured.id} className={styles.cupName}>{featured.shortName}</p>
+            <div className={styles.cardFooter}>
+              <span key={featured.id} className={styles.cupPrice}>{featured.price}$</span>
+              <button type="button" className={styles.addButton} aria-label={`Add ${featured.name} to your order`}
+                onClick={() => addItem(featured.name, featured.price)}>+</button>
+            </div>
           </div>
         </div>
 

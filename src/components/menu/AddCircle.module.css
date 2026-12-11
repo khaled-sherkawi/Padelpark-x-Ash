@@ -1,4 +1,4 @@
-/* lime with a black plus (best sellers), green with a lime plus (smoothies), plain lime (refreshers), leaf (shisha) */
+/* lime with a black plus (best sellers), green with a lime plus (smoothies), lime with a green plus (refreshers), leaf (shisha) */
 .add { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; transition: transform 0.18s ease; }
 .add:hover { transform: scale(1.1); }
 .add svg { fill: none; stroke-linecap: round; }
@@ -10,7 +10,7 @@
 .green svg { width: 28px; stroke: var(--lime); stroke-width: 3.4; }
 
 .plain { width: 60px; height: 60px; background: var(--lime); }
-.plain svg { display: none; }
+.plain svg { width: 26px; stroke: var(--green); stroke-width: 3.4; }
 
 .leaf { width: 48px; height: 48px; background: var(--leaf); }
 .leaf svg { width: 24px; stroke: var(--green); stroke-width: 2.6; }

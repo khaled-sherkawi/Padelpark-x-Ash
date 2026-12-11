@@ -1,6 +1,8 @@
 .hero {
   position: relative;
-  overflow: hidden;
+  z-index: 5;
+  /* clip sideways only, so an open booking dropdown can hang over the next section */
+  overflow-x: clip;
   background-size: cover;
   background-position: center;
 }
@@ -93,7 +95,7 @@
 
   .lattePhoto { left: -120px; top: 120px; width: 300px; height: 380px; border-radius: 90px; opacity: 0.55; }
   .ball { display: none; }
-  .playerArt { left: auto; right: -140px; top: 90px; transform: scale(0.6); transform-origin: top right; opacity: 0.55; }
+  .playerArt { left: auto; right: 0; top: 90px; transform: scale(0.6); transform-origin: top right; opacity: 0.55; }
 
   .title { position: relative; left: auto; top: auto; width: auto; font-size: clamp(76px, 14vw, 128px); }
   .titleScript { left: 50%; top: 28%; width: 105%; transform: translateX(-50%); }

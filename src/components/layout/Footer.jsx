@@ -39,6 +39,8 @@ export default function Footer() {
         </div>
       </div>
       <img className={styles.wordmark} src={imageUrl('brand/footer-wordmark.png')} alt="" />
+      {/* smaller screens: the same outlined wordmark as live text, so the letters show whole */}
+      <p className={styles.wordmarkText} aria-hidden="true">PADEL PARK × ASH</p>
     </footer>
   )
 }

@@ -1,4 +1,4 @@
-.events { background: var(--cream); }
+.events { overflow-x: clip; background: var(--cream); }
 
 .content {
   display: grid;
@@ -81,31 +81,22 @@
 
 .allEvents { margin-top: 42px; margin-left: 146px; height: 41px; font-size: 12.4px; }
 
-/* tablet and phone: the title on the left, the player jumping on the right, the list underneath */
+/* tablet and phone: the desktop art (player jumping over the title) scaled as one piece, the list centred under it */
 @media (max-width: 1099px) {
-  .content { grid-template-columns: 1fr; justify-items: center; padding: 50px var(--page-gutter) 60px; }
-  .art { width: min(600px, 100%); height: 430px; margin: 0; }
-  .title { left: 0; top: 95px; font-size: 92px; line-height: 112px; }
-  .player { left: auto; right: -10px; top: 26px; width: 330px; }
-  .ball { left: auto; right: 150px; top: 0; }
-  .shadow { left: auto; right: 50px; top: 342px; width: 180px; height: 22px; }
-  .listColumn { width: min(600px, 100%); padding-top: 10px; align-items: center; }
-  .list { width: 100%; }
-  .event { grid-template-columns: 110px 1fr; height: auto; padding: 16px 0 18px; }
+  .content { grid-template-columns: 1fr; justify-items: center; padding: 30px var(--page-gutter) 60px; }
+  .art { width: 524px; margin: 0; zoom: min(1, calc((var(--viewport, 768) - 40) / 524)); }
+  .listColumn { align-items: center; width: 100%; padding-top: 10px; }
+  .list { width: min(460px, 100%); }
+  .event { grid-template-columns: 110px 1fr; height: auto; padding: 16px 0 18px 8px; }
   .event::after { left: 0; right: 0; }
   .allEvents { margin: 36px 0 0; }
 }
 
 @media (max-width: 699px) {
-  .content { padding-top: 30px; }
-  .art { height: 300px; }
-  .title { top: 70px; font-size: 60px; line-height: 70px; }
-  .player { right: -14px; top: 22px; width: 205px; }
-  .ball { right: 96px; }
-  .shadow { right: 30px; top: 226px; width: 120px; height: 16px; }
-  .event { grid-template-columns: 80px 1fr; }
+  .list { width: fit-content; max-width: 100%; }
+  .event { grid-template-columns: 82px auto; padding-left: 0; }
   .day { font-size: 50px; line-height: 46px; }
   .month { font-size: 28px; line-height: 30px; }
-  .eventTitle { margin-top: 2px; font-size: 19px; line-height: 1.3; white-space: normal; }
+  .eventTitle { margin-top: 2px; font-size: 19px; line-height: 1.3; }
   .eventLink { margin-top: 8px; }
 }

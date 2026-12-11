@@ -4,13 +4,12 @@
   background: var(--green);
 }
 
-/* the two faint "ASH LOUNGE" rows behind everything */
+/* the two faint "ASH LOUNGE" rows behind everything (placed from the art box, which starts at x 374) */
 .backgroundWords {
   position: absolute;
-  left: 50%;
+  left: -374px;
   top: 0;
   width: 1440px;
-  margin-left: -720px;
   color: var(--lime);
   font-family: var(--font-display);
   font-size: 300px;
@@ -84,7 +83,7 @@
 
 .card {
   position: absolute;
-  left: 950px;
+  left: 576px;
   top: 272px;
   z-index: 3;
   width: 255px;
@@ -129,20 +128,22 @@
 
 .menuButton { position: absolute; left: 1040px; top: 472px; height: 41px; font-size: 12.4px; }
 
-/* tablet and phone: title on top, the composition scaled to the screen, the cup card and button underneath */
+/* tablet and phone: title on top, then the whole picture (words, model, cups and the card beside them)
+   scaled to the screen, then the button. The card is a little larger so it stays readable. */
 @media (max-width: 1099px) {
-  .stage { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; padding: 50px var(--page-gutter) 56px; }
-  .title { position: relative; left: auto; top: auto; align-self: flex-start; margin-bottom: 70px; }
-  .art { position: relative; left: auto; zoom: min(1, calc((var(--viewport, 768) - 40) / 924)); }
-  .card { position: relative; left: auto; top: auto; margin-top: 10px; }
-  .cupName { left: 0; right: 0; text-align: center; }
-  .cardFooter { justify-content: center; gap: 70px; padding: 0 20px; }
-  .menuButton { position: relative; left: auto; top: auto; margin-top: 22px; }
-  .backgroundWords { font-size: 200px; }
+  .stage { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; padding: 40px var(--page-gutter) 48px; }
+  .title { position: relative; left: auto; top: auto; align-self: flex-start; margin-bottom: 56px; }
+  .art { position: relative; left: auto; flex-shrink: 0; zoom: min(1, calc((var(--viewport, 768) - 24) / 924)); }
+  .card { transform: scale(1.3); transform-origin: left center; }
 }
 
 @media (max-width: 699px) {
-  .title { margin-bottom: 50px; font-size: 64px; }
+  .card { left: 515px; transform: scale(1.45); }
+  .menuButton { position: relative; left: auto; top: auto; margin-top: 10px; }
+}
+
+@media (max-width: 699px) {
+  .title { margin-bottom: 46px; font-size: 64px; }
   .script { top: 46px; width: 240px; }
-  .backgroundWords { font-size: 130px; letter-spacing: 16px; }
+  .menuButton { margin-top: 4px; }
 }

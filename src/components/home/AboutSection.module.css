@@ -47,14 +47,19 @@
   border-radius: 50%;
 }
 
-@media (max-width: 1099px) {
-  .content { flex-direction: column; align-items: center; gap: 40px; padding: 60px var(--page-gutter); }
-  .card, .photo { width: min(496px, 100%); }
-  .stamp { top: auto; bottom: calc(60px + 382px - 75px + 0px); margin-left: -75px; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .content { gap: 28px; padding: 56px var(--page-gutter); align-items: stretch; }
+  .card { flex: none; width: calc(50% - 14px); min-height: 0; padding: 40px 62px 40px 28px; font-size: 14px; line-height: 23px; }
+  .title { font-size: 40px; line-height: 48px; margin-bottom: 22px; }
+  .photo { flex: none; width: calc(50% - 14px); height: auto; min-height: 360px; }
+  .photo img { position: absolute; inset: 0; }
+  .stamp { top: 50%; width: 112px; margin-left: -56px; margin-top: -56px; }
 }
 
 @media (max-width: 699px) {
+  .content { flex-direction: column; align-items: center; gap: 40px; padding: 60px var(--page-gutter); }
+  .card, .photo { width: min(496px, 100%); }
   .card { padding: 36px 24px; }
   .photo { height: 300px; }
-  .stamp { width: 110px; margin-left: -55px; bottom: calc(60px + 300px - 55px); }
+  .stamp { top: auto; width: 110px; margin-left: -55px; bottom: calc(60px + 300px - 55px); }
 }

@@ -107,9 +107,31 @@
 
 /* tablet and phone: text first, then the court picture scaled as one piece (cut at the section's bottom like on desktop) */
 @media (max-width: 1099px) {
-  .content { flex-direction: column; height: auto; padding: 80px var(--page-gutter) 0; }
-  .text { padding-top: 0; }
-  .court { width: 562px; height: 600px; margin: 40px auto 0; overflow: hidden; zoom: min(1, calc((var(--viewport, 768) - 32) / 562)); }
+  .content { height: auto; padding: 70px var(--page-gutter) 0; }
+  .text { flex: 1; min-width: 0; padding: 0 0 70px; }
+  .actions > *, .players p { white-space: nowrap; }
+  .actions { gap: 4px; }
+  .findButton { gap: 10px; height: 48px; padding: 0 22px; font-size: 16px; }
+  .createLink { font-size: 16px; }
+  .faces { flex: none; }
+  .players { gap: 14px; }
+  .players p { font-size: 17px; line-height: 23px; }
+  .title { font-size: 54px; line-height: 60px; letter-spacing: 3px; }
+  .script { top: 20px; width: 345px; }
+  .intro { margin-top: 64px; font-size: 17px; line-height: 27px; }
+  .actions { margin-top: 40px; }
+  /* the court sits beside the text, smaller, cut at the section's bottom like on desktop */
+  .court { align-self: center; width: 562px; height: 700px; margin-bottom: 70px; zoom: calc((var(--viewport, 768) - 48) * 0.45 / 562); }
+  /* drop the empty transparent strip at the top of the court picture so the whole court fits */
+  .courtImage { top: -70px; }
+  .racket { top: 276px; }
+  .openMatch { top: 101px; }
+}
+
+@media (max-width: 699px) {
+  .content { flex-direction: column; }
+  .text { padding-bottom: 0; }
+  .court { margin: 40px 0 50px; zoom: min(1, calc((var(--viewport, 390) - 32) / 562)); }
 }
 
 @media (max-width: 699px) {
@@ -121,5 +143,5 @@
   .createLink { padding-left: 4px; background-position: 8px 100%; }
   .players { gap: 16px; margin-top: 36px; }
   .faces img { width: 46px; height: 46px; }
-  .players p { margin-left: 12px; font-size: 18px; line-height: 24px; }
+  .players p { margin-left: 12px; font-size: 17px; line-height: 23px; white-space: normal; }
 }
