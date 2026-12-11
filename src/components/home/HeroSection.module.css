@@ -4,7 +4,7 @@
   /* clip sideways only, so an open booking dropdown can hang over the next section */
   overflow-x: clip;
   background-size: cover;
-  background-position: center;
+  background-position: center top;
 }
 
 .hero::before {
@@ -18,7 +18,8 @@
 .stage {
   position: relative;
   width: 1440px;
-  height: 898px;
+  /* the design's hero ends at 818px, where the events section starts */
+  height: 818px;
   margin: 0 auto;
 }
 
