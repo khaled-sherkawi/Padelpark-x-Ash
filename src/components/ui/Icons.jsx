@@ -34,10 +34,12 @@ export function MenuIcon({ open, color = 'currentColor', size = 24 }) {
 }
 
 // the design's five-point star (rating stars and review cards); size it with CSS or width/height
+// Five-point star with soft rounded points (like the stars in the Figma review cards)
 export function StarIcon({ color = 'currentColor', className }) {
   return (
-    <svg className={className} viewBox="0 0 17.12 16.22" aria-hidden="true">
-      <path d="M8.56 0l2.35 5.8 6.21.41-4.83 4-1.52 6.01-5.25-3.31-5.24 3.31 1.52-6.01L0 6.21l6.21-.41z" fill={color} />
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.6l2.83 5.95 6.53.8-4.8 4.5 1.24 6.47L12 17.15l-5.8 3.17 1.24-6.47-4.8-4.5 6.53-.8z"
+        fill={color} stroke={color} strokeWidth="1.8" strokeLinejoin="round" />
     </svg>
   )
 }

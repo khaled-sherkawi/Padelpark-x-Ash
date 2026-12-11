@@ -58,7 +58,9 @@
   transition: opacity var(--move);
 }
 
-.stars svg { display: block; width: calc(17.1 * var(--u)); height: calc(16.2 * var(--u)); }
+/* star colour comes from the section: green on the courts, warm brown at Ash Lounge */
+.star { color: var(--review-star, #83be42); }
+.stars svg { display: block; width: calc(17.5 * var(--u)); height: calc(17.5 * var(--u)); }
 .left .stars, .right .stars { opacity: 0; }
 
 .text {

@@ -14,7 +14,7 @@ export default function ReviewCard({ review, position, onSelect }) {
       onClick={isSide ? onSelect : undefined}>
       <Avatar className={styles.avatar} name={review.name} photo={photo} size={70} />
       <div className={styles.stars} aria-label={`${stars} out of 5 stars`}>
-        {[1, 2, 3, 4, 5].map((n) => <span key={n} style={{ opacity: n <= stars ? 1 : 0.25 }}><StarIcon color="var(--review-star, #83be42)" /></span>)}
+        {[1, 2, 3, 4, 5].map((n) => <span key={n} className={styles.star} style={{ opacity: n <= stars ? 1 : 0.25 }}><StarIcon /></span>)}
       </div>
       <div className={styles.text}>
         <p>{review.text}</p>
