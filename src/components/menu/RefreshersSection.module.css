@@ -1,4 +1,5 @@
-.section { overflow-x: clip; background: #024838; }
+.section { position: relative; overflow-x: clip; background: #024838; }
+.orderNow.orderNow { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); }
 
 .cards { display: flex; gap: 19px; width: 1199px; height: 780px; margin: 0 auto; padding-top: 165px; }
 
@@ -8,7 +9,13 @@
 .picture { position: absolute; left: 17px; top: 19px; width: 354px; height: 329px; border-radius: 50px; background: #0a2a22; }
 
 .art, .cup { position: absolute; max-width: none; pointer-events: none; }
-.cup { top: 34px; width: 255px; height: 345px; }
+.cup { top: 34px; width: 255px; height: 345px; transition: transform 0.3s ease; }
+/* hover as in the Figma groups 109 to 111: the card lifts and the cup grows a little */
+.card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+@media (hover: hover) and (min-width: 1100px) {
+  .card:hover { transform: translateY(-8px); box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25); }
+  .card:hover .cup { transform: translateY(-6px) scale(1.04); }
+}
 
 .name { position: absolute; top: 379px; color: var(--green); font-size: 25px; font-weight: 600; line-height: 30px; }
 .price { position: absolute; top: 377px; color: #000; font-size: 25px; font-weight: 600; line-height: 30px; }
@@ -27,4 +34,8 @@
   .arrow:hover { background: rgba(255, 255, 255, 0.16); }
   .arrow svg { width: 15px; height: 24px; }
   .counter { min-width: 48px; color: var(--white); font-size: 16px; font-weight: 600; text-align: center; }
+}
+
+@media (max-width: 1099px) {
+  .orderNow.orderNow { position: relative; left: auto; bottom: auto; display: flex; width: fit-content; margin: 28px auto 0; transform: none; }
 }

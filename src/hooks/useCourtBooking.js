@@ -35,13 +35,19 @@ export function useCourtBooking() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const court = courtId ? COURTS[courtId] : null
+  // fully booked days are not offered for the chosen court and duration
+  const openDays = court ? days.filter((item) => freeStartTimes(courtId, item.iso, duration).length) : days
   const step = !court ? 1 : atCheckout ? 3 : 2
   const freeTimes = court ? freeStartTimes(courtId, date, duration) : []
   const total = court ? (duration === 'day' ? court.pricePerDay : court.pricePerHour * Number(duration)) : 0
   const day = days.find((item) => item.iso === date)
   const startTime = duration === 'day' ? '8:00 AM' : time
 
-  // keep the start time valid: booked and past times are not offered
+  // keep the date and start time valid: booked and past times are not offered
+  useEffect(() => {
+    if (openDays.length && !openDays.some((item) => item.iso === date)) setDate(openDays[0].iso)
+  }, [courtId, duration]) // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (freeTimes.length && !freeTimes.includes(time)) setTime(freeTimes[0])
   }, [courtId, date, duration]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -91,7 +97,7 @@ export function useCourtBooking() {
   }
 
   return {
-    step, court, courtId, days, date, time, duration, players, freeTimes, total,
+    step, court, courtId, days: openDays, date, time, duration, players, freeTimes, total,
     setDate, setTime, setDuration, setPlayers, chooseCourt, goToCheckout,
     dialog, summary: draft && bookingSummary(draft),
     payByVisa: () => setDialog('visa'),

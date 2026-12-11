@@ -1,6 +1,7 @@
 /* lime with a black plus (best sellers), green with a lime plus (smoothies), lime with a green plus (refreshers), leaf (shisha) */
 .add { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; transition: transform 0.18s ease; }
 .add:hover { transform: scale(1.1); }
+.add, .add svg { transition: transform 0.18s ease, background-color 0.18s ease, stroke 0.18s ease; }
 .add svg { fill: none; stroke-linecap: round; }
 
 .lime { width: 38px; height: 38px; background: var(--lime); }
@@ -14,3 +15,11 @@
 
 .leaf { width: 48px; height: 48px; background: var(--leaf); }
 .leaf svg { width: 24px; stroke: var(--green); stroke-width: 2.6; }
+
+/* hover states from the Figma components 24 (best sellers), 25 (smoothies) and 26 (shisha) */
+.lime:hover { background: var(--white); }
+.lime:hover svg { stroke: var(--lime); }
+.green:hover { background: var(--lime); }
+.green:hover svg { stroke: var(--white); }
+.leaf:hover { background: var(--cream); }
+.leaf:hover svg { stroke: var(--lime); }

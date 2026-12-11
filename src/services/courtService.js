@@ -36,3 +36,8 @@ export function freeStartTimes(court, date, duration) {
     return taken.every((slot) => end <= slot.start || start >= slot.start + slot.minutes)
   })
 }
+
+// Start times free on at least one court (the homepage booking bar, where no court is chosen yet)
+export const freeTimesOnAnyCourt = (courts, date, duration = '1') =>
+  [...new Set(courts.flatMap((court) => freeStartTimes(court, date, duration)))]
+    .sort((a, b) => minutesOf(a) - minutesOf(b))

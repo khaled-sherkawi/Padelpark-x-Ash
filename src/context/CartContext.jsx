@@ -28,7 +28,7 @@ export function CartProvider({ children }) {
       setItems((current) => (current.some((item) => item.name === name)
         ? current.map((item) => (item.name === name ? { ...item, qty: item.qty + 1 } : item))
         : [...current, { name, price, qty: 1 }]))
-      showToast(`${name} (${formatPrice(price)}) added. Tap “My order” on the menu to check out`)
+      showToast(`Added successfully: ${name} (${formatPrice(price)}). Tap “My order” on the menu to check out`)
     },
     setQuantity: (name, qty) => setItems((current) => current.map((item) => (item.name === name ? { ...item, qty } : item))),
     clear: () => setItems(() => []),

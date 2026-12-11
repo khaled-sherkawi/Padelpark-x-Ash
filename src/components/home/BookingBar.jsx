@@ -3,7 +3,8 @@
 // Join event: pick an event date, then View More scrolls to the events. Community and Membership link to their pages.
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PLAYER_COUNTS, START_TIMES, playersLabel } from '../../data/courts.js'
+import { COURTS, PLAYER_COUNTS, playersLabel } from '../../data/courts.js'
+import { freeTimesOnAnyCourt } from '../../services/courtService.js'
 import { UPCOMING_EVENTS } from '../../data/events.js'
 import { PLANS } from '../../data/plans.js'
 import { upcomingDays } from '../../utils/dates.js'
@@ -19,7 +20,6 @@ const TABS = [
   { id: 'membership', label: 'MEMBERSHIP' },
 ]
 
-const scrollToEvents = () => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })
 
 function PickerField({ icon, label, value, options, onChange }) {
   return (
@@ -37,11 +37,17 @@ function PickerField({ icon, label, value, options, onChange }) {
   )
 }
 
+const scrollToEvents = () => document.getElementById('events')?.scrollIntoView({ behavior: 'smooth' })
+
 export default function BookingBar() {
-  const days = useMemo(() => upcomingDays(), [])
+  // only days and start times that still have a free court are offered
+  const courtIds = Object.keys(COURTS)
+  const days = useMemo(() => upcomingDays().filter((day) => freeTimesOnAnyCourt(courtIds, day.iso).length), []) // eslint-disable-line react-hooks/exhaustive-deps
   const [activeTab, setActiveTab] = useState('court')
   const [date, setDate] = useState(days[0].iso)
-  const [time, setTime] = useState('6:00 PM')
+  const freeTimes = freeTimesOnAnyCourt(courtIds, date)
+  const [preferredTime, setTime] = useState('6:00 PM')
+  const time = freeTimes.includes(preferredTime) ? preferredTime : freeTimes[0]
   const [players, setPlayers] = useState(4)
   const [eventId, setEventId] = useState(UPCOMING_EVENTS[0].id)
   const bookingLink = `/court-booking?date=${date}&time=${encodeURIComponent(time)}&players=${players}`
@@ -61,7 +67,7 @@ export default function BookingBar() {
           <PickerField icon="icons/calendar.png" label="DATE" value={date} onChange={setDate}
             options={days.map((day) => ({ value: day.iso, label: day.long, short: day.short }))} />
           <PickerField icon="icons/clock.png" label="TIME" value={time} onChange={setTime}
-            options={START_TIMES.map((t) => ({ value: t, label: t }))} />
+            options={freeTimes.map((t) => ({ value: t, label: t }))} />
           <PickerField icon="icons/players.png" label="PLAYERS" value={players} onChange={(v) => setPlayers(Number(v))}
             options={PLAYER_COUNTS.map((count) => ({ value: count, label: playersLabel(count) }))} />
           <Link to={bookingLink} className={styles.bookNow}>Book Now</Link>

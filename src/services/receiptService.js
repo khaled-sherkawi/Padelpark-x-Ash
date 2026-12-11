@@ -1,13 +1,23 @@
 // Receipt numbers and the downloadable receipt image (court bookings and drinks orders)
 import { readJSON, writeJSON } from './storage.js'
 
-// Never repeats: date + a running number kept on this device, e.g. PP-261207-0003
+// Never repeats: date + a running number, e.g. PP-261207-0003. Every number handed out is remembered,
+// so even if the running number is lost a number already used is skipped.
+const ISSUED = 'pp-receipts-issued'
+
 export function nextReceiptNumber(prefix) {
-  const count = readJSON('pp-receipt-seq', 0) + 1
-  writeJSON('pp-receipt-seq', count)
+  const issued = new Set(readJSON(ISSUED, []))
   const d = new Date()
   const date = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
-  return `${prefix}-${date}-${String(count).padStart(4, '0')}`
+  let count = readJSON('pp-receipt-seq', 0)
+  let number
+  do {
+    count += 1
+    number = `${prefix}-${date}-${String(count).padStart(4, '0')}`
+  } while (issued.has(number))
+  writeJSON('pp-receipt-seq', count)
+  writeJSON(ISSUED, [...issued, number])
+  return number
 }
 
 const COLORS = { green: '#014d3c', lime: '#aed138', cream: '#f3efe6', line: 'rgba(1,77,60,0.15)' }

@@ -3,36 +3,38 @@
 .title { color: var(--leaf); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 69px; text-transform: uppercase; }
 .subtitle { color: var(--green); font-size: 24.9px; font-weight: 700; line-height: 37px; }
 
-/* the design's 1440px row, centred on the page; the white band runs past both edges of the screen */
-.stage { position: relative; left: 50%; width: 1440px; height: 189px; margin-top: 44px; transform: translateX(-50%); }
-.band { position: absolute; left: -46px; right: -27px; top: 0; height: 100%; border-radius: 42px; background: var(--white); }
+/* the design's 1440px row, centred on the page; the white band runs past both edges of the screen.
+   Smaller buttons (after review), with the racket, coffee and dotted heart sized to sit inside the band */
+.stage { position: relative; left: 50%; width: 1440px; height: 150px; margin-top: 40px; transform: translateX(-50%); }
+.band { position: absolute; left: -46px; right: -27px; top: 0; height: 100%; border-radius: 36px; background: var(--white); }
 .options { position: absolute; inset: 0; }
 
 .option {
   position: absolute;
-  top: 31px;
-  height: 128px;
+  top: 33px;
+  width: 270px;
+  height: 84px;
   border: 0;
-  border-radius: 40px;
+  border-radius: 28px;
   background: var(--lime);
   color: var(--green);
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 700;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.option:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(1, 77, 60, 0.2); }
-.visa { left: 151px; width: 367px; }
-.door { left: 558px; width: 337px; }
+.option:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(1, 77, 60, 0.18); }
+.visa { left: 151px; }
+.door { left: 449px; }
 
-.racket { position: absolute; left: 881px; top: -6px; width: 355px; height: 228px; max-width: none; pointer-events: none; }
-/* placed so its dotted line carries straight on from the one leaving the iced coffee */
-.heart { position: absolute; left: 1207px; top: -43px; width: 215px; height: 218px; max-width: none; pointer-events: none; }
+/* the heart is placed so its dotted line carries straight on from the one leaving the iced coffee */
+.racket { position: absolute; left: 940px; top: 0; width: 234px; height: 150px; max-width: none; pointer-events: none; }
+.heart { position: absolute; left: 1155px; top: -24px; width: 142px; height: 144px; max-width: none; pointer-events: none; }
 
 @media (max-width: 1099px) {
   .stage { left: 0; width: 100%; height: auto; transform: none; }
-  .band { left: 0; width: 100%; border-radius: 30px; }
-  .options { position: relative; display: flex; flex-wrap: wrap; gap: 18px; padding: 28px; }
-  .option { position: static; flex: 1; min-width: 220px; height: 100px; font-size: 26px; }
+  .band { left: 0; width: 100%; border-radius: 28px; }
+  .options { position: relative; display: flex; flex-wrap: wrap; gap: 14px; padding: 22px; }
+  .option { position: static; flex: 1; min-width: 200px; width: auto; height: 72px; font-size: 21px; border-radius: 24px; }
   .racket, .heart { display: none; }
 }

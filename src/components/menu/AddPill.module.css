@@ -5,10 +5,11 @@
   background: var(--green);
   color: var(--white);
   font-weight: 600;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
-.pill:hover { transform: translateY(-2px); background: #02604b; }
+/* hover as in the Figma "Add Button" component: green turns lime */
+.pill:hover { transform: translateY(-2px); background: var(--lime); color: var(--white); }
 
 /* iced rows */
 .regular { width: 117px; height: 44px; font-size: 19px; }

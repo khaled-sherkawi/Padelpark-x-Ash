@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { REFRESHERS } from '../../data/menu.js'
 import { imageUrl } from '../../utils/images.js'
+import Button from '../ui/Button.jsx'
 import { SlideArrowIcon } from '../ui/Icons.jsx'
 import AddCircle from './AddCircle.jsx'
 import styles from './RefreshersSection.module.css'
@@ -38,6 +39,9 @@ export default function RefreshersSection() {
           <SlideArrowIcon />
         </button>
       </div>
+      {/* as in the Figma prototype: Order Now takes the visitor back up to "Our menu" */}
+      <Button size="small" className={styles.orderNow}
+        onClick={() => document.getElementById('menu-all')?.scrollIntoView({ behavior: 'smooth' })}>Order Now</Button>
     </section>
   )
 }
