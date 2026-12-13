@@ -21,7 +21,7 @@ export default function PlansSection() {
     }
     joinPlan(user.email, plan.name, 'month')
     refresh()
-    showToast(`Welcome to the club! You’re now a ${plan.name} ($${plan.monthly}/month)`)
+    showToast(`Welcome to the club! You’re now ${/^[AEIOU]/i.test(plan.name) ? 'an' : 'a'} ${plan.name} ($${plan.monthly}/month)`)
     navigate('/profile')
   }
 

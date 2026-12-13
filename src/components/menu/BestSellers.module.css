@@ -12,7 +12,9 @@
 
 .subtitle { margin-top: 7px; color: var(--lime); font-size: 40px; font-weight: 500; line-height: 53px; }
 
-.cards { display: grid; grid-template-columns: repeat(4, 285px); justify-content: space-between; margin-top: 113px; }
+.cards { display: grid; grid-template-columns: repeat(4, 285px); justify-content: space-between; margin-top: 113px; animation: cardsIn 0.35s ease; }
+
+@keyframes cardsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .card {
   position: relative;

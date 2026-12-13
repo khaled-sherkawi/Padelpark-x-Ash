@@ -1,16 +1,17 @@
-// "Our menu / Best sellers!": four favourite cups on cream cards
-import { BEST_SELLERS } from '../../data/menu.js'
+// "Our menu / Best sellers!": the favourite cups for the chosen filter chip, on cream cards
+import { BEST_SELLERS_BY_FILTER } from '../../data/menu.js'
 import { imageUrl } from '../../utils/images.js'
 import AddCircle from './AddCircle.jsx'
 import styles from './BestSellers.module.css'
 
-export default function BestSellers() {
+export default function BestSellers({ filter = 'All' }) {
+  const drinks = BEST_SELLERS_BY_FILTER[filter] || BEST_SELLERS_BY_FILTER.All
   return (
     <div className={styles.bestSellers}>
       <h2 className={styles.title}>Our menu</h2>
       <p className={styles.subtitle}>BEST SELLERS!</p>
-      <div className={styles.cards}>
-        {BEST_SELLERS.map((drink) => (
+      <div key={filter} className={styles.cards}>
+        {drinks.map((drink) => (
           <article key={drink.name} className={styles.card}>
             <img className={styles.cup} src={imageUrl(drink.image)} alt={drink.name}
               style={{ left: drink.cup.x, top: drink.cup.y, width: drink.cup.width, height: drink.cup.height }} />

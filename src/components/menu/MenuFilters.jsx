@@ -1,14 +1,15 @@
-// Filter chips that jump to each part of the menu, and the "My order" button
-import { useState } from 'react'
+// Filter chips (each one swaps the best sellers, Shisha jumps to the Shisha lounge) and the "My order" button
 import { MENU_FILTERS } from '../../data/menu.js'
 import OrderButton from './OrderButton.jsx'
 import styles from './MenuFilters.module.css'
 
-export default function MenuFilters() {
-  const [active, setActive] = useState('All')
+export default function MenuFilters({ active, onPick }) {
   function jumpTo(filter) {
-    setActive(filter.label)
-    document.getElementById(filter.target)?.scrollIntoView({ behavior: 'smooth' })
+    if (filter.label === 'Shisha') {
+      document.getElementById(filter.target)?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    onPick(filter.label)
   }
   return (
     <div className={styles.filters}>

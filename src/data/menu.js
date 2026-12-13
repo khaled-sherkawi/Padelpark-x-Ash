@@ -1,6 +1,6 @@
 // Everything on the Ash Lounge menu page. Prices: under 1000 = dollars, 1000 and up = Lebanese pounds.
 
-// filter chips under the hero; each one scrolls to its part of the menu
+// filter chips under the hero; each one swaps the best sellers below (Shisha has no cards, so it scrolls to the Shisha lounge)
 // x and width are each chip's place on the 1440px design
 export const MENU_FILTERS = [
   { label: 'All', target: 'menu-all', x: 224, width: 67.8 },
@@ -22,6 +22,44 @@ export const BEST_SELLERS = [
   { name: 'Hot Spanish Latte', nameX: 32, price: 5, caffeine: '95 mg', image: 'menu/best-hot-spanish-latte.png', cup: { x: 63, y: -84, width: 158, height: 215 } },
   { name: 'Pango Milkshake', nameX: 29, price: 5, caffeine: '95 mg', image: 'menu/best-pango-milkshake.png', cup: { x: 61, y: -93, width: 172, height: 233 } },
 ]
+
+// Best sellers shown for each filter chip (from the Figma prototype: each chip swaps the four cards)
+const card = (name, nameX, price, caffeine, image, x, y, width, height) => ({ name, nameX, price, caffeine, image: `menu/${image}.png`, cup: { x, y, width, height } })
+export const BEST_SELLERS_BY_FILTER = {
+  All: BEST_SELLERS,
+  Iced: [
+    BEST_SELLERS[0],
+    card('Matcha Latte', 54, 7, '95 mg', 'best-matcha-frappe', 45, -93, 172, 233),
+    card('Strawberry Latte', 32, 6, '95 mg', 'best-strawberry-latte', 55, -97, 175, 237),
+  ],
+  'Filtered Coffee': [
+    card('V60', 35, 3, '30 mg', 'best-v60', 57, -56, 172, 179),
+    card('Cold Brew', 54, 5, '90 mg', 'best-cold-brew', 61, -74, 161, 201),
+    card('French Press', 32, 3, '60 mg', 'best-french-press', 68, -47, 150, 180),
+  ],
+  Hot: [
+    card('Double Espresso', 35, 2, '30 mg', 'best-double-espresso', 20, -48, 199, 181),
+    card('Espresso', 54, 2, '30 mg', 'best-espresso', 6, -33, 241, 167),
+    card('Cappuccino', 32, 3, '40 mg', 'best-cappuccino', 26, -32, 208, 166),
+    card('Cafe Latte', 32, 3, '40 mg', 'best-cafe-latte', 32, -32, 183, 183),
+  ],
+  Shakes: [
+    card('Pango Milkshake', 35, 8, '95 mg', 'best-pango-milkshake', 57, -93, 172, 233),
+    card('Chocolate Shake', 32, 6, '95 mg', 'best-chocolate-shake', 52, -105, 182, 247),
+    card('Ash Nut', 32, 7, '95 mg', 'best-ash-nut', 52, -107, 182, 247),
+    card('Strawberry Shake', 32, 7, '95 mg', 'best-strawberry-shake', 52, -105, 182, 247),
+  ],
+  Frappe: [
+    card('Mocha Frappe', 35, 5, '95 mg', 'best-mocha-frappe', 47, -110, 191, 236),
+    card('Caramel Frappe', 32, 6, '95 mg', 'best-caramel-frappe', 48, -110, 190, 236),
+    card('Vanilla Frappe', 40, 5, '95 mg', 'best-vanilla-frappe', 47, -110, 191, 236),
+  ],
+  Refreshers: [
+    card('Berry Refresher', 35, 4, '80 mg', 'best-berry-refresher', 57, -82, 171, 231),
+    card('Lemonade', 32, 3, '80 mg', 'best-lemonade-cup', 57, -82, 171, 231),
+    card('Dragonfruit Blast', 40, 6, '80 mg', 'best-dragonfruit-blast', 57, -82, 171, 231),
+  ],
+}
 
 export const FEATURED_ICED = { name: 'Golden Ash', description: 'Our signature iced latte.', price: 400000, image: 'menu/golden-ash.png' }
 
