@@ -24,6 +24,7 @@
   .perks { margin-left: 12px; white-space: normal; }
   .empty { width: auto; }
   .rule, .dueLabel, .dueDate, .cancel.cancel, .options.options { position: static; display: block; transform: none; margin: 16px auto 0; }
+  .cancel.cancel, .options.options { display: flex; }
   .rule { width: 100%; }
   .dueDate { margin-top: 0; }
 }

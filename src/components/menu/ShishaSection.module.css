@@ -36,7 +36,7 @@
 .add { position: absolute; left: 176px; top: 81px; }
 .option:last-child .add { top: 84px; }
 
-.hookah { position: absolute; left: 1215px; top: -45px; bottom: 0; z-index: 3; width: 267px; overflow: hidden; }
+.hookah { pointer-events: none; position: absolute; left: 1215px; top: -45px; bottom: 0; z-index: 3; width: 267px; overflow: hidden; }
 .hookah img { width: 267px; height: 393px; max-width: none; object-fit: cover; }
 
 @media (max-width: 1099px) {

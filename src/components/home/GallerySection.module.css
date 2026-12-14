@@ -55,5 +55,4 @@
   .section::-webkit-scrollbar { display: none; }
   .strip { zoom: 0.75; }
   .caption { left: 40px; }
-  .ball { display: none; }
 }

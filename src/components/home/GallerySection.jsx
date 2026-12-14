@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { GALLERY_PHOTOS } from '../../data/galleryPhotos.js'
 import { imageUrl } from '../../utils/images.js'
-import BlurredBall from '../ui/BlurredBall.jsx'
 import Lightbox from '../ui/Lightbox.jsx'
 import styles from './GallerySection.module.css'
 
@@ -11,12 +10,11 @@ export default function GallerySection() {
   return (
     <section id="gallery" className={styles.section}>
       <div className={styles.strip}>
-        <BlurredBall size={81} style={{ left: 308, top: -32 }} className={styles.ball} />
         <span className={styles.corner} aria-hidden="true" />
         <span className={styles.band} aria-hidden="true" />
         {GALLERY_PHOTOS.map((photo) => (
           <button key={photo.id} type="button" className={styles.photo} aria-label="Open this picture"
-            onClick={() => setOpenPhoto({ src: imageUrl(photo.image), alt: 'Your picture' })}
+            onClick={() => setOpenPhoto({ src: imageUrl(photo.large), alt: 'Your picture' })}
             style={{
               left: photo.x - (photo.width ?? 117.9) / 2,
               top: 105 - (photo.height ?? 149.1) / 2 + (photo.y ?? 0),
