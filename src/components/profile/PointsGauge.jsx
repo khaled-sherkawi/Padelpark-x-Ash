@@ -19,7 +19,7 @@ export default function PointsGauge({ points }) {
     <div className={styles.gauge} role="img" aria-label={`${points} of ${FREE_DAY_POINTS} points`}>
       <svg viewBox="0 0 408 420" aria-hidden="true">
         <path d={arc(1)} className={styles.track} />
-        <path d={arc(share)} className={styles.progress} />
+        {share > 0 && <path d={arc(share)} className={styles.progress} />}
       </svg>
       <p className={styles.points}>{points}</p>
       <span className={styles.line} />
