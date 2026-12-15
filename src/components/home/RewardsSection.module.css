@@ -1,4 +1,4 @@
-.section { background: var(--cream); }
+.section { overflow-x: clip; background: var(--cream); }
 
 .content {
   display: flex;
@@ -19,11 +19,10 @@
 
 .player {
   position: absolute;
-  left: 88px;
-  top: 43px;
-  width: 444px;
+  left: 106.9px;
+  top: -37px;
+  width: 526.3px;
   max-width: none;
-  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
 }
 
 .text { display: flex; flex-direction: column; align-items: flex-start; margin-left: 39px; padding-top: 62px; }
@@ -72,7 +71,7 @@
 @media (max-width: 699px) {
   .photos { width: 300px; height: 380px; transform: translateX(10px); zoom: min(1, calc((var(--viewport, 390) - 60) / 300)); }
   .lounge { width: 280px; height: 360px; }
-  .player { width: 260px; left: 50px; top: 30px; }
+  .player { width: 317px; left: 48px; top: -22.3px; }
   .title { font-size: min(40px, calc((var(--viewport, 390) - 48) * 0.115px)); white-space: nowrap; }
   .script { width: 230px; top: 22px; }
   .intro { margin-top: 56px; font-size: 17px; }
