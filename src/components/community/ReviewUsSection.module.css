@@ -8,7 +8,7 @@
 .photo { position: absolute; right: max(0px, 50% - 720px); top: 0; width: 346px; height: 634px; object-fit: contain; object-position: bottom; animation: fade-up 0.4s ease; }
 
 .content { position: relative; width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding-top: 51px; }
-.title { color: var(--leaf); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 58px; text-transform: uppercase; }
+.title { position: relative; top: 2px; color: var(--leaf); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 58px; text-transform: uppercase; }
 
 .lineRow { display: flex; align-items: center; gap: 57px; width: 865px; }
 .line { color: var(--green); font-size: 24.9px; font-weight: 700; line-height: 37px; }

@@ -40,6 +40,19 @@
 
 .join.join { position: absolute; left: 89.5px; top: 398px; width: 207px; height: 36.3px; font-size: 18.9px; }
 
+/* desktop: Figma places each card's price line and "save" pill a little differently */
+@media (min-width: 1100px) {
+  .card:nth-child(1) .prices { transform: translate(1px, -8px); }
+  .card:nth-child(2) .prices { transform: translate(-9px, -2px); }
+  .card:nth-child(3) .prices { transform: translate(-14px, -2px); }
+  .card:nth-child(1) .saving { transform: translate(7px, -7px); }
+  .card:nth-child(2) .saving { transform: translate(0, -1px); }
+  .card:nth-child(3) .saving { transform: translate(-5px, -1px); }
+  .card:nth-child(1) .join { transform: translateX(3px); }
+  .card:nth-child(2) .join { transform: translateX(-6px); }
+  .card:nth-child(3) .join { transform: translateX(1px); }
+}
+
 @media (max-width: 699px) {
   .card { height: auto; padding-bottom: 28px; }
   .name { font-size: 42px; line-height: 52px; }

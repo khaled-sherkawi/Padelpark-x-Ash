@@ -1,5 +1,10 @@
 .section { overflow-x: clip; background: var(--white); }
 .content { display: grid; grid-template-columns: 371px 124px 705px; align-items: start; width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 70px 0 32px; }
+/* desktop, as in Figma: questions 16.3px apart and a taller white space under them */
+@media (min-width: 1100px) {
+  .content { padding-bottom: 142px; }
+  .content [class*='_accordion_'] { gap: 16.27px; }
+}
 
 .title { padding-top: 26px; color: var(--green); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 84px; text-transform: uppercase; }
 .rule { width: 2px; height: 209px; margin-top: 21px; background: var(--green); }
