@@ -36,3 +36,6 @@
   .title { font-size: 52px; line-height: 58px; }
   .script { width: 280px; margin-top: -8px; }
 }
+
+/* title and button stay above the wave's shade */
+.content { z-index: 2; }
