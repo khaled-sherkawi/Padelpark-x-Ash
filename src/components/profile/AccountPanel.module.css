@@ -15,6 +15,16 @@
 
 .stamps { padding-top: 60px; }
 .stampNote { margin-top: 11px; font-size: 18px; font-weight: 600; line-height: 26px; }
+
+/* desktop, as in Figma: the stamp card box at x 780, y 220 and the note under it in 17px */
+@media (min-width: 1100px) {
+  .stamps { padding: 30px 0 0 18px; }
+  .guest { padding-top: 16px; }
+  .guestActions { margin-top: 54px; }
+  .stampNote { width: 500px; margin-top: -13px; font-size: 17px; line-height: 25.5px; }
+  .guestTitle { font-size: 60px; line-height: 60px; }
+  .guestText { width: 516px; margin-top: -1px; font-size: 17px; font-weight: 400; line-height: 25.5px; color: #406b5e; width: 520px; }
+}
 .stampNote span { color: var(--leaf); }
 
 @media (max-width: 1099px) {

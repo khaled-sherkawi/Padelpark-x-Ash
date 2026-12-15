@@ -1,32 +1,24 @@
-/* the design's card is 672px wide; --s scales the whole card (0.78 on Profile) */
-.stampCard { --s: 0.78; position: relative; width: calc(690px * var(--s)); height: calc(447px * var(--s)); }
+/* Figma "Stamp card": 520 x 400 box; --s scales the whole card (1 on desktop) */
+.stampCard { --s: 1; position: relative; width: calc(520px * var(--s)); height: calc(400px * var(--s)); }
+.stampCard > * { position: absolute; zoom: var(--s); }
 
-.outline { position: absolute; left: calc(11px * var(--s)); top: calc(25.1px * var(--s)); width: calc(672px * var(--s)); height: calc(370.6px * var(--s)); border-radius: calc(99.7px * var(--s)); box-shadow: inset 0 0 0 calc(5.7px * var(--s)) var(--lime); }
+/* lime card behind, turned 2 degrees clockwise around its top-left corner */
+.shadow { left: 14px; top: 28px; width: 500px; height: 280px; border-radius: 40px; background: var(--lime); transform: rotate(2deg); transform-origin: 0 0; }
 
-.card {
-  position: absolute;
-  left: 0;
-  top: calc(47px * var(--s));
-  width: calc(672px * var(--s));
-  height: calc(370.6px * var(--s));
-  border-radius: calc(99.7px * var(--s));
-  background: #d9d9d9;
-  transform: rotate(-4deg);
-  transform-origin: 0 0;
-}
+/* grey card, turned 3 degrees clockwise, with a thin green line inside */
+.card { left: 4px; top: 16px; width: 500px; height: 280px; border-radius: 40px; background: #d9d9d9; transform: rotate(3deg); transform-origin: 0 0; }
+.card > * { position: absolute; }
 
-.title { position: absolute; left: calc(105.4px * var(--s)); top: calc(14.1px * var(--s)); color: var(--green); font-family: var(--font-display); font-size: calc(62.4px * var(--s)); line-height: 1.2; white-space: nowrap; text-transform: uppercase; }
-.next { position: absolute; left: calc(105.4px * var(--s)); top: calc(86px * var(--s)); color: #000; font-size: calc(27.2px * var(--s)); font-style: italic; white-space: nowrap; }
+.title { left: 40px; top: 26px; color: var(--green); font-family: var(--font-display); font-size: 46px; line-height: 55px; text-transform: uppercase; white-space: nowrap; }
+.next { left: 40px; top: 84px; color: #1a1a1a; font-size: 20px; font-style: italic; line-height: 30px; white-space: nowrap; }
 
-/* 4 x 2 circles at the design's columns 83.9, 226.7, 370.7, 512.3 and rows 142, 261 */
-.circles { position: absolute; left: calc(83.9px * var(--s)); top: calc(142px * var(--s)); display: grid; grid-template-columns: repeat(4, calc(81.6px * var(--s))); column-gap: calc(61.2px * var(--s)); row-gap: calc(37.4px * var(--s)); }
-.circle { position: relative; width: calc(81.6px * var(--s)); height: calc(81.6px * var(--s)); border-radius: 50%; background: var(--green); }
-.circle img { position: absolute; inset: calc(7.4px * var(--s)); width: calc(66.8px * var(--s)); height: calc(66.8px * var(--s)); animation: stamp 0.45s ease both; }
+.sticker { left: 400px; top: 20px; display: grid; place-items: center; width: 64px; height: 64px; padding-top: 2px; border-radius: 50%; background: var(--white); color: var(--green); font-family: var(--font-display); font-size: 28px; line-height: 34px; text-transform: uppercase; }
 
-.sticker { position: absolute; left: calc(492.6px * var(--s)); top: calc(23.7px * var(--s)); width: calc(108px * var(--s)); height: calc(107px * var(--s)); transform: rotate(-2.1deg); }
+.circle { width: 58px; height: 58px; border-radius: 50%; background: var(--green); }
+.circle img { position: absolute; left: 5.3px; top: 5.3px; width: 47.5px; height: 47.5px; animation: stamp 0.45s ease both; }
 
 @keyframes stamp { from { opacity: 0; transform: scale(1.6) rotate(-20deg); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 699px) {
-  .stampCard { --s: calc((var(--viewport, 390) - 90) / 690); }
+  .stampCard { --s: calc((var(--viewport, 390) - 70) / 520); }
 }
