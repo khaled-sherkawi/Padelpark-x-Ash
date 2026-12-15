@@ -9,7 +9,7 @@
   padding-left: 120px;
 }
 
-.text { padding-top: 144px; }
+.text { padding-top: 145px; }
 
 .title {
   position: relative;
@@ -75,7 +75,7 @@
 .players strong { font-weight: 600; opacity: 1; }
 
 .court { position: relative; left: -4px; width: 707px; flex: none; }
-.courtImage { position: absolute; left: 49px; top: -1px; width: 513px; max-width: none; }
+.courtImage { position: absolute; left: 49px; top: 1px; width: 513px; max-width: none; }
 .racket { position: absolute; left: 290px; top: 347px; width: 272px; max-width: none; }
 
 .openMatch {

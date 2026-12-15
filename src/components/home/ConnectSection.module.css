@@ -37,3 +37,9 @@
   .photos { margin-top: 36px; }
   .join { margin-top: 44px; }
 }
+
+/* desktop, as in Figma: the section starts 2px higher (over the cups section's edge) and its arrows sit 6px higher */
+@media (min-width: 1100px) {
+  .section { margin-top: -2px; position: relative; }
+  .photos [class*='_arrow_'] { margin-top: -6px; }
+}
