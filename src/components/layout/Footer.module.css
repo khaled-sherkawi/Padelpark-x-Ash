@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
   color: var(--leaf);
   font-size: 12px;
   font-weight: 600;
@@ -79,7 +79,7 @@
 .wordmark {
   position: absolute;
   left: max(0px, 50% - 720px);
-  bottom: 0;
+  bottom: -1px;
   width: 930px;
   max-width: 100%;
 }
