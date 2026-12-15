@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
+import { FavouritesProvider } from './context/FavouritesContext.jsx'
 import { ToastProvider } from './context/ToastContext.jsx'
 import ScrollToTop from './components/layout/ScrollToTop.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -20,6 +21,7 @@ export default function App() {
     <ToastProvider>
       <AuthProvider>
         <CartProvider>
+        <FavouritesProvider>
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -35,6 +37,7 @@ export default function App() {
             <Route path="/events/:eventId/register" element={<EventRegistrationPage />} />
             <Route path="*" element={<ComingSoonPage />} />
           </Routes>
+        </FavouritesProvider>
         </CartProvider>
       </AuthProvider>
     </ToastProvider>
