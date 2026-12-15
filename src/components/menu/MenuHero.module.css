@@ -37,9 +37,25 @@
 
 .band { display: contents; }
 
-.photos { position: absolute; left: 556px; top: 660px; display: flex; gap: 18px; transform: rotate(-3.43deg); transform-origin: 70px 48px; }
-.photos img { width: 140px; height: 96px; border-radius: 20px; object-fit: cover; }
-.arrow { align-self: center; width: 20px; height: 31px; margin-left: 18px; fill: none; stroke: #000; stroke-width: 7; }
+.photos { position: absolute; left: 556px; top: 660px; display: flex; transform: rotate(-3.43deg); transform-origin: 70px 48px; }
+/* five photos fit (5 x 140 + 4 x 18 = 772px); the rest wait to the right */
+.track {
+  display: flex;
+  gap: 18px;
+  width: 772px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track img { flex: none; width: 140px; height: 96px; border-radius: 20px; object-fit: cover; scroll-snap-align: start; user-select: none; }
+
+.arrow { display: flex; align-self: center; width: 20px; height: 31px; margin-left: 18px; padding: 0; border: 0; background: none; transition: transform 0.18s ease; }
+.arrow svg { width: 20px; height: 31px; overflow: visible; fill: none; stroke: #000; stroke-width: 7; }
+.arrow:hover { transform: translateX(3px); }
+.arrow:active { transform: translateX(3px) scale(0.92); }
 
 /* tablet and phone: the photo keeps its crop; the title and visitor photos sit centred on the film strip's lime
    area and tilt with it */
@@ -51,17 +67,22 @@
   .band { position: absolute; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 0 60px; }
   .title, .photos { position: static; transform: none; }
   .title { font-size: 50px; line-height: 60px; }
-  .photos { gap: 10px; }
-  .photos img { width: 86px; height: 60px; border-radius: 14px; }
-  .photos img:nth-child(n + 4) { display: none; }
+  /* the photo row fills the rest of the strip and is swiped; it fades at the edges so it reads as more to see */
+  .photos { flex: 1; min-width: 0; max-width: 560px; }
+  .track { width: 100%; gap: 10px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .track img { width: 86px; height: 60px; border-radius: 14px; }
   .arrow { display: none; }
 }
 
+/* phone: a taller strip with the title on top and the swipeable photos under it */
 @media (max-width: 699px) {
-  .stage { height: 460px; min-height: 0; }
-  .filmStrip, .band { bottom: 40px; height: 150px; }
-  .filmStrip { background-position: 22px 6px, 22px 125px, 0 0; }
-  .filmPicture { top: 33px; height: 84px; }
-  .title { font-size: 44px; line-height: 52px; }
-  .photos { display: none; }
+  .stage { height: 500px; min-height: 0; }
+  .filmStrip, .band { bottom: 40px; height: 214px; }
+  .filmStrip { background-position: 22px 8px, 22px 183px, 0 0; }
+  .filmPicture { top: 38px; height: 138px; }
+  .band { flex-direction: column; gap: 6px; padding: 0 56px; }
+  .title { font-size: 42px; line-height: 50px; }
+  .photos { flex: none; width: 100%; max-width: none; }
+  .track { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+  .track img { width: 92px; height: 64px; }
 }

@@ -13,7 +13,8 @@ export const MENU_FILTERS = [
   { label: 'Shisha', target: 'shisha', x: 1118.1, width: 100.9 },
 ]
 
-export const CAPTURE_PHOTOS = ['menu/capture-1.png', 'menu/capture-2.png', 'menu/capture-3.png', 'menu/capture-4.png', 'menu/capture-5.png']
+// visitor photos on the menu's film strip: 5 show at a time on desktop, the arrow scrolls to the next ones
+export const CAPTURE_PHOTOS = Array.from({ length: 10 }, (_, index) => `menu/capture-${index + 1}.png`)
 
 // nameX = where the name starts on the card; cup = where the cup photo sits on top of the card (it rises above the card's top edge)
 export const BEST_SELLERS = [
