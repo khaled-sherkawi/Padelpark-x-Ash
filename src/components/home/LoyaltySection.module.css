@@ -36,14 +36,22 @@
 
 .button { margin: 59px 0 0 3px; height: 43px; font-size: 13.1px; }
 
-.card { margin-top: 160px; }
+/* desktop: the card's top-left corner at Figma x 714, 157px into the section (it is tilted around that corner) */
+.content { position: relative; }
+.card { position: absolute; left: 714px; top: 157px; }
+@media (min-width: 1100px) {
+  .title { top: 7px; }
+  .tagline { margin-top: 68px; }
+  .promise { margin-left: 1px; }
+  .button { margin: 60px 0 0 5px; }
+}
 
 @media (max-width: 1099px) {
   .content { flex-direction: column; align-items: center; gap: 60px; padding: 80px var(--page-gutter) 100px; }
   .text { display: flex; flex-direction: column; align-items: center; padding-top: 0; text-align: center; }
   .title { margin-left: 0; }
   .tagline, .button { margin-left: 0; }
-  .card { margin-top: 0; }
+  .card { position: relative; left: auto; top: auto; margin-top: 0; }
 }
 
 @media (max-width: 699px) {

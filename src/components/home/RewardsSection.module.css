@@ -43,7 +43,7 @@
 
 .intro { max-width: 585px; margin-top: 68px; font-family: var(--font-text); font-size: 20px; line-height: 24px; }
 
-.steps { display: flex; margin-top: 54px; }
+.steps { display: flex; margin-top: 72px; }
 
 .step {
   display: flex;

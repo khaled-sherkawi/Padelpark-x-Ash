@@ -5,7 +5,7 @@
 
 .title {
   position: absolute;
-  left: 275px;
+  left: 295px;
   top: 93px;
   z-index: 4;
   color: var(--white);
@@ -19,11 +19,11 @@
 
 .title span { color: var(--lime); }
 
-.tabs { position: absolute; left: 1054px; top: 90px; z-index: 4; }
+.tabs { position: absolute; left: 1072px; top: 90px; z-index: 4; }
 
 .bigWord {
   position: absolute;
-  left: 254px;
+  left: 270px;
   top: 223px;
   width: 929px;
   color: var(--lime);
@@ -42,7 +42,7 @@
 /* the small bean on the left sits behind the side review, as in the Figma */
 .bean1 { z-index: 1; }
 
-.carousel { position: absolute; left: 0; right: 0; top: 244px; z-index: 2; }
+.carousel { position: absolute; left: 19px; right: -19px; top: 244px; z-index: 2; }
 
 /* grass edge along the bottom: darker on the courts tab, green on the lounge tab */
 .grass {
@@ -75,6 +75,7 @@
   .stage { width: min(1200px, 100% - 2 * var(--page-gutter)); height: auto; padding: 60px 0 110px; }
   .title { position: relative; left: auto; top: auto; font-size: 57px; line-height: 66px; white-space: normal; }
   .tabs { position: relative; left: auto; top: auto; margin-top: 18px; }
+  .carousel { left: 0; right: 0; }
   .bigWord { left: 50%; top: 210px; width: auto; transform: translateX(-50%); font-size: 180px; line-height: 160px; opacity: 0.6; }
   .carousel { position: relative; top: auto; margin-top: 90px; }
   .ball1, .bean2 { left: auto !important; right: -14px; top: 90px !important; width: 70px !important; height: 70px !important; }

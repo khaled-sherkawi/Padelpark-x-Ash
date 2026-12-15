@@ -47,6 +47,14 @@
   border-radius: 50%;
 }
 
+/* desktop, as in Figma: the section is 522px tall, the card and photo sit 4px further left, the photo 3px higher
+   and the stamp where Figma has it */
+@media (min-width: 1100px) {
+  .content { left: -4px; padding: 60px 0 78px; }
+  .photo { top: -3px; }
+  .stamp { top: 178px; margin-left: -77px; }
+}
+
 @media (min-width: 700px) and (max-width: 1099px) {
   .content { gap: 28px; padding: 56px var(--page-gutter); align-items: stretch; }
   .card { flex: none; width: calc(50% - 14px); min-height: 0; padding: 40px 62px 40px 28px; font-size: 14px; line-height: 23px; }

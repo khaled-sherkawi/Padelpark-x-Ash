@@ -17,13 +17,14 @@
   font-family: var(--font-display);
   font-size: 71px;
   font-weight: 400;
+  top: 4px;
   line-height: 76px;
-  letter-spacing: 4.4px;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.script { position: absolute; left: -4px; top: 25px; width: 454px; max-width: none; }
+.script { position: absolute; left: -4px; top: 19px; width: 454px; max-width: none; }
 
 .intro { max-width: 392px; margin-top: 81px; color: #d9d9d9; font-size: 19.7px; font-weight: 700; line-height: 31.6px; }
 
@@ -62,7 +63,9 @@
 .createLink { background: linear-gradient(#d9d9d9, #d9d9d9) no-repeat 36px 100% / 150px 1px; padding-bottom: 7px; margin-top: 7px; }
 .createLink:hover { color: var(--white); }
 
-.players { display: flex; align-items: center; gap: 30px; margin-top: 50px; }
+.players { display: flex; align-items: center; gap: 30px; margin: 50px 0 0 2px; }
+.faces { position: relative; top: -1px; }
+.players p { position: relative; top: 1px; }
 
 .faces { display: flex; }
 .faces img { width: 55px; height: 55px; margin-right: -12px; border-radius: 50%; object-fit: cover; }
@@ -71,14 +74,14 @@
 .players p { margin-left: 12px; color: var(--white); font-family: var(--font-text); font-size: 26.3px; font-weight: 600; line-height: 31px; opacity: 0.85; }
 .players strong { font-weight: 600; opacity: 1; }
 
-.court { position: relative; width: 707px; flex: none; }
-.courtImage { position: absolute; left: 49px; top: 1px; width: 513px; max-width: none; }
+.court { position: relative; left: -4px; width: 707px; flex: none; }
+.courtImage { position: absolute; left: 49px; top: -1px; width: 513px; max-width: none; }
 .racket { position: absolute; left: 290px; top: 347px; width: 272px; max-width: none; }
 
 .openMatch {
   position: absolute;
   left: 0;
-  top: 172px;
+  top: 173px;
   display: flex;
   gap: 9px;
   width: 303px;

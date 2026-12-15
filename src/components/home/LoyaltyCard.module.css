@@ -1,47 +1,54 @@
+/* Figma "Loyalty Card": 595 x 370, tilted 3 degrees; every piece placed at its Figma x, y inside the card */
 .card {
   position: relative;
-  width: 531px;
-  max-width: 100%;
-  aspect-ratio: 531 / 330;
-  padding: 40px 30px 0;
+  flex: none;
+  width: 595.2px;
+  height: 369.6px;
   border-radius: 33.6px;
   background: var(--lime);
   box-shadow: inset 0 0 0 3.64px var(--leaf), 0 42px 70px rgba(0, 0, 0, 0.4);
+  color: var(--green);
   transform: rotate(-3deg);
+  transform-origin: 0 0;
 }
 
-.hint { font-size: 15px; font-weight: 500; }
+.card > * { position: absolute; }
 
-.brand {
-  position: absolute;
-  top: 40px;
-  right: 39px;
-  font-size: 15.4px;
-  font-weight: 600;
-  letter-spacing: 3px;
+.brand { left: 34.7px; top: 42.6px; font-family: var(--font-display); font-size: 21.3px; line-height: 26px; text-transform: uppercase; white-space: nowrap; }
+.loyalty { left: 468.3px; top: 44.8px; font-size: 17.2px; font-weight: 600; line-height: 26px; letter-spacing: 0.24em; }
+.name { left: 34.7px; top: 80.6px; color: var(--white); font-size: 15.7px; font-weight: 600; line-height: 24px; white-space: nowrap; }
+.memberId { left: 34.7px; top: 103px; font-size: 12.3px; font-weight: 500; line-height: 18px; white-space: pre; }
+
+.stamps { left: 34.7px; top: 134.4px; display: flex; gap: 8.95px; }
+.stamp { width: 38.1px; height: 38.1px; overflow: visible; }
+.stamp g { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.filled circle { fill: var(--green); stroke: var(--green); stroke-width: 1.68; }
+.filled g { stroke: var(--lime); }
+.empty circle { fill: none; stroke: var(--white); stroke-width: 1.68; stroke-dasharray: 3.36 3.36; }
+.empty g { stroke: var(--white); }
+
+.stampNote { left: 34.7px; top: 179.2px; font-size: 12.3px; font-weight: 600; line-height: 18px; white-space: pre; }
+
+.reward { left: 432.4px; top: 178.4px; width: 109.5px; height: 66.9px; border-radius: 13.4px; background: var(--green); }
+.reward span, .reward strong, .reward small { position: absolute; left: 11.8px; white-space: nowrap; }
+.reward span { top: 8.4px; color: var(--lime); font-size: 8.4px; font-weight: 700; line-height: 13px; text-transform: uppercase; }
+.reward strong { top: 23.1px; color: var(--white); font-size: 11.8px; font-weight: 600; line-height: 18px; }
+.reward small { top: 42.8px; color: #cfe3d8; font-size: 9.2px; font-weight: 500; line-height: 14px; }
+
+.points { left: 34.7px; top: 219.5px; display: flex; align-items: baseline; font-family: var(--font-numbers); font-size: 53.3px; font-weight: 900; line-height: 48px; }
+.points span { margin-left: 9px; color: var(--white); font-family: var(--font-body); font-size: 20.4px; font-weight: 600; }
+
+.tierNote { left: 431.2px; top: 264.3px; color: var(--white); font-size: 13.4px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+
+.tier { top: 294.4px; width: 162.9px; }
+.bar { display: block; height: 7.8px; overflow: hidden; border-radius: 4.7px; background: var(--white); }
+.bar span { display: block; height: 100%; border-radius: 4.7px; background: var(--green); transition: width 0.6s ease; }
+.tierName { display: block; margin-top: 6.3px; color: var(--white); font-size: 15.7px; font-weight: 500; line-height: 23px; }
+
+/* tablet: the card turns around its centre; phone: the whole card scales down so its contents keep their places */
+@media (max-width: 1099px) {
+  .card { transform-origin: 50% 50%; }
 }
-
-.points {
-  position: absolute;
-  left: 30px;
-  top: 177px;
-  font-family: var(--font-numbers);
-  font-size: 47.5px;
-  font-weight: 900;
-  line-height: 1.2;
-}
-
-.points span { margin-left: 7px; color: var(--white); font-family: var(--font-body); font-size: 18.2px; font-weight: 600; vertical-align: 18px; }
-
-.tiers { position: absolute; left: 30.7px; right: 47px; top: 263px; display: flex; gap: 8.2px; }
-.tier { flex: 1; display: flex; flex-direction: column; gap: 5px; }
-
-.bar { display: block; height: 7px; overflow: hidden; border-radius: 4.2px; background: var(--white); }
-.bar span { display: block; height: 100%; border-radius: 4.2px; background: var(--green); transition: width 0.6s ease; }
-
-.tierName { color: var(--white); font-size: 14px; font-weight: 500; }
-
-/* phone: the whole card scales down, so its contents keep their places */
 @media (max-width: 699px) {
-  .card { max-width: none; zoom: min(1, calc((var(--viewport, 390) - 56) / 531)); }
+  .card { zoom: min(1, calc((var(--viewport, 390) - 56) / 600)); }
 }
