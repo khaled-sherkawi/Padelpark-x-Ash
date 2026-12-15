@@ -133,7 +133,17 @@
 @media (max-width: 1099px) {
   .stage { display: flex; flex-direction: column; align-items: center; width: 100%; height: auto; padding: 40px var(--page-gutter) 0; }
   .title { position: relative; left: auto; top: auto; align-self: flex-start; margin-bottom: 56px; }
-  .art { position: relative; left: auto; flex-shrink: 0; zoom: min(1, calc((var(--viewport, 768) - 24) / 924)); }
+  .art { --z: min(1, calc((var(--viewport, 768) - 24) / 924)); position: relative; left: auto; flex-shrink: 0; zoom: var(--z); }
+  /* the words follow the screen, not the 1440 layout: they start at the left edge and keep desktop's size
+     compared to the screen width (k = how much smaller than desktop, in the picture's zoomed units) */
+  .backgroundWords {
+    --k: calc(var(--viewport, 768) / 1440 / var(--z));
+    left: calc((924px - var(--viewport, 768) * 1px / var(--z)) / 2);
+    font-size: calc(300px * var(--k));
+    letter-spacing: calc(39px * var(--k));
+  }
+  .backgroundWords span:first-child { top: calc((647px - 573px * var(--k)) / 2); }
+  .backgroundWords span:last-child { top: calc((647px - 573px * var(--k)) / 2 + 273px * var(--k)); }
   .card { transform: scale(1.3); transform-origin: left center; }
   /* the section ends with the picture; the button sits at the bottom right, over the background words */
   .menuButton { left: auto; right: var(--page-gutter); top: auto; bottom: 36px; z-index: 5; }
