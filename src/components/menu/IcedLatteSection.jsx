@@ -32,7 +32,7 @@ function DrinkRow({ drink }) {
     <article className={styles.row}>
       <img src={imageUrl(drink.image)} alt="" />
       <p className={styles.rowText}>{drink.name}<span>{formatPrice(drink.price)}</span></p>
-      <FavouriteButton name={drink.name} />
+      <FavouriteButton name={drink.name} price={drink.price} image={drink.image} />
       <AddPill name={drink.name} price={drink.price} />
     </article>
   )

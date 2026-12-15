@@ -20,7 +20,7 @@ export default function HotDrinksSection() {
             }}>
               <img src={imageUrl(drink.image)} alt={drink.name} />
               <p className={styles.text}>{drink.name}<span>{formatPrice(drink.price)}</span></p>
-              <FavouriteButton name={drink.name} />
+              <FavouriteButton name={drink.name} price={drink.price} image={drink.image} />
               <AddPill name={drink.name} price={drink.price} size="card" />
             </article>
           ))}

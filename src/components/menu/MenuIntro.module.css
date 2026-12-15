@@ -1,4 +1,4 @@
-.intro { position: relative; z-index: 1; overflow-x: clip; height: 759px; background: var(--green); }
+.intro { position: relative; z-index: 1; overflow-x: clip; height: 693px; background: var(--green); }
 
 
 .content { position: relative; width: 1440px; max-width: 100%; margin: 0 auto; padding-top: 37px; }

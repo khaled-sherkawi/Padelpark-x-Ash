@@ -23,9 +23,30 @@
 .chip:hover { transform: translateY(-2px); }
 .active { background: var(--lime); box-shadow: none; color: #000; }
 
+/* round heart button left of "All": opens "Your Favourites" */
+.favourites {
+  position: absolute;
+  left: 170.3px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 39.7px;
+  height: 39.7px;
+  padding: 1px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: inset 0 0 0 1px var(--lime);
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+.favourites svg { width: 20px; height: 17.3px; overflow: visible; fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; transition: fill 0.2s ease; }
+.favourites:hover { transform: translateY(-2px); }
+.favourites:hover svg { fill: var(--lime); }
+
 @media (max-width: 1099px) {
   .filters { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; height: auto; padding: 0 var(--page-gutter); }
   .filters > button:last-child { position: static; }
   .chips { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
   .chip { position: static; width: auto; height: 36px; padding: 0 16px; font-size: 16px; }
+  .favourites { position: static; width: 36px; height: 36px; }
 }

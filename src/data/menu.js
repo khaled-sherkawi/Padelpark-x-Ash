@@ -18,9 +18,9 @@ export const CAPTURE_PHOTOS = ['menu/capture-1.png', 'menu/capture-2.png', 'menu
 // nameX = where the name starts on the card; cup = where the cup photo sits on top of the card (it rises above the card's top edge)
 export const BEST_SELLERS = [
   { name: 'Iced Spanish Latte', nameX: 35, price: 5, caffeine: '95 mg', image: 'menu/best-iced-spanish-latte.png', cup: { x: 48, y: -93, width: 172, height: 233 } },
-  { name: 'Matcha Frappe', nameX: 54, price: 5, caffeine: '95 mg', image: 'menu/best-matcha-frappe.png', cup: { x: 45, y: -93, width: 172, height: 233 } },
-  { name: 'Hot Spanish Latte', nameX: 32, price: 5, caffeine: '95 mg', image: 'menu/best-hot-spanish-latte.png', cup: { x: 63, y: -84, width: 158, height: 215 } },
-  { name: 'Pango Milkshake', nameX: 29, price: 5, caffeine: '95 mg', image: 'menu/best-pango-milkshake.png', cup: { x: 61, y: -93, width: 172, height: 233 } },
+  { name: 'Matcha Latte', nameX: 54, price: 7, caffeine: '95 mg', image: 'menu/best-matcha-frappe.png', cup: { x: 45, y: -93, width: 172, height: 233 } },
+  { name: 'Hot Spanish Latte', nameX: 32, price: 5, caffeine: '90 mg', image: 'menu/best-hot-spanish-latte.png', cup: { x: 63, y: -84, width: 158, height: 215 } },
+  { name: 'Pango Milkshake', nameX: 29, price: 8, caffeine: '95 mg', image: 'menu/best-pango-milkshake.png', cup: { x: 61, y: -93, width: 172, height: 233 } },
 ]
 
 // Best sellers shown for each filter chip (from the Figma prototype: each chip swaps the four cards)

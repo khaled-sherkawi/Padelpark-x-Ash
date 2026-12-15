@@ -19,7 +19,7 @@ export default function ShakesSection() {
           {SHAKES.map((shake) => (
             <li key={shake.name} className={styles.row}>
               <span className={styles.name}>{shake.name}</span>
-              <FavouriteButton name={shake.name} />
+              <FavouriteButton name={`${shake.name} Shake`} price={shake.price} image="menu/shake-on-stone.png" />
               <span className={styles.price}>{formatPrice(shake.price)}</span>
               <AddPill name={`${shake.name} Shake`} price={shake.price} size="small" />
             </li>

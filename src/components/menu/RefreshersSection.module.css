@@ -1,7 +1,6 @@
 .section { position: relative; overflow-x: clip; background: #024838; }
-.orderNow.orderNow { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); }
 
-.cards { display: flex; gap: 19px; width: 1199px; height: 780px; margin: 0 auto; padding-top: 165px; }
+.cards { display: flex; gap: 19px; width: 1199px; height: 692px; margin: 0 auto; padding-top: 165px; }
 
 .card { position: relative; flex-shrink: 0; width: 387px; height: 447px; border-radius: 50px; background: var(--cream); }
 
@@ -34,8 +33,4 @@
   .arrow:hover { background: rgba(255, 255, 255, 0.16); }
   .arrow svg { width: 15px; height: 24px; }
   .counter { min-width: 48px; color: var(--white); font-size: 16px; font-weight: 600; text-align: center; }
-}
-
-@media (max-width: 1099px) {
-  .orderNow.orderNow { position: relative; left: auto; bottom: auto; display: flex; width: fit-content; margin: 28px auto 0; transform: none; }
 }
