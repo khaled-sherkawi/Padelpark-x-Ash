@@ -1,0 +1,59 @@
+/* desktop: Figma y 2594 to 3238 */
+.section { background: var(--cream); }
+.content { position: relative; width: 1440px; max-width: 100%; height: 644px; margin: 0 auto; }
+
+.title { position: absolute; left: 120px; top: 26px; color: var(--green); font-family: var(--font-display); font-size: 92px; font-weight: 400; line-height: 110px; text-transform: uppercase; white-space: nowrap; }
+.script { position: absolute; left: 120.4px; top: 60.5px; width: 404px; height: 125px; max-width: none; pointer-events: none; }
+.note { position: absolute; right: 130px; top: 136px; color: var(--green); font-size: 17px; font-weight: 600; line-height: 26px; white-space: nowrap; }
+
+.gallery {
+  position: absolute;
+  left: 120px;
+  top: 186px;
+  display: grid;
+  grid-template-columns: 594px 291px 291px;
+  grid-template-rows: 204px 204px;
+  gap: 12px;
+}
+
+.tile { position: relative; display: block; overflow: hidden; padding: 0; border: 0; border-radius: 28px; background: none; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.tile:hover img { transform: scale(1.05); }
+.big { grid-row: span 2; }
+
+.more::after { content: ''; position: absolute; inset: 0; background: rgba(1, 77, 60, 0.7); transition: background-color 0.3s ease; }
+.more:hover::after { background: rgba(1, 77, 60, 0.6); }
+.moreText {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 0.9;
+  text-align: center;
+}
+
+@media (max-width: 1099px) {
+  .content { display: flex; flex-direction: column; height: auto; padding: 40px var(--page-gutter) 110px; }
+  .title, .script, .note, .gallery { position: relative; left: 0; top: 0; }
+  .title { font-size: 72px; line-height: 86px; white-space: normal; }
+  .script { width: 330px; height: auto; margin: -56px 0 0 -2px; }
+  .note { margin-top: 18px; white-space: normal; }
+  .gallery { width: 100%; margin-top: 24px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .big { grid-column: span 2; grid-row: auto; aspect-ratio: 594 / 420; }
+  .tile:not(.big) { aspect-ratio: 291 / 204; }
+}
+
+@media (max-width: 699px) {
+  .script { max-width: calc(100% + 4px); }
+  .title { font-size: 52px; line-height: 62px; }
+  .script { width: 240px; margin-top: -40px; }
+  .note { font-size: 15px; }
+  .gallery { gap: 10px; }
+  .tile { border-radius: 20px; }
+  .moreText { font-size: 34px; }
+}

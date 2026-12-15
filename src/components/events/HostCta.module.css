@@ -1,0 +1,49 @@
+/* desktop: Figma y 3238 to 3438, lime with 60px top corners over the cream */
+.band { background: var(--cream); }
+
+.content {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 1440px;
+  max-width: 100%;
+  height: 200px;
+  margin: 0 auto;
+  padding: 52px 120px 0;
+  border-radius: 60px 60px 0 0;
+  background: var(--lime);
+}
+
+.title { color: var(--green); font-family: var(--font-display); font-size: 64px; font-weight: 400; line-height: 77px; text-transform: uppercase; white-space: nowrap; }
+.copy { margin-top: -7px; color: var(--green); font-size: 17px; font-weight: 600; line-height: 26px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 195px;
+  height: 61px;
+  margin-top: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--green);
+  color: var(--lime);
+  font-size: 19px;
+  font-weight: 700;
+  transition: background-color 0.25s ease, transform 0.18s ease;
+}
+.button:hover { background: var(--green-dark); }
+.button:active { transform: scale(0.97); }
+
+@media (max-width: 1099px) {
+  .content { flex-direction: column; gap: 22px; height: auto; padding: 44px var(--page-gutter) 48px; border-radius: 44px 44px 0 0; }
+  .title { font-size: 52px; line-height: 60px; white-space: normal; }
+  .copy { margin-top: 4px; }
+  .button { margin-top: 0; }
+}
+
+@media (max-width: 699px) {
+  .title { font-size: 42px; line-height: 48px; }
+  .copy { font-size: 15px; }
+}

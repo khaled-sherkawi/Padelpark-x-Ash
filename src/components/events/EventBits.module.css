@@ -1,0 +1,41 @@
+.category {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--green);
+  font-family: var(--font-numbers);
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+.card { width: 52px; height: 63px; padding: 6px 0 8px; border-radius: 14px; }
+.card .day { font-size: 36px; }
+.card .month { font-size: 16px; }
+
+.large { width: 59px; height: 73px; padding: 8px 0 10px; border-radius: 16px; }
+.large .day { font-size: 40px; }
+.large .month { font-size: 18px; }
+
+.day { color: var(--lime); }
+.month { color: var(--white); }
+
+.bar { display: block; overflow: hidden; background: #cfe3d8; }
+.fill { display: block; height: 100%; background: var(--leaf); transition: width 0.6s ease; }
+.bar_card { height: 8px; border-radius: 8px; }
+.bar_card .fill { border-radius: 8px; }
+.bar_large { height: 10px; border-radius: 10px; }
+.bar_large .fill { border-radius: 10px; }

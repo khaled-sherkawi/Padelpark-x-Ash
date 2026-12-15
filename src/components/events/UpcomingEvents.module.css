@@ -1,0 +1,85 @@
+/* desktop: Figma y 860 to 1687 (title at 878, switcher at 918, cards at 1080, button at 1585) */
+.section { position: relative; background: var(--cream); }
+
+.content { position: relative; width: 1440px; max-width: 100%; margin: 0 auto; padding: 220px 120px 50px; }
+
+.header { position: absolute; left: 120px; top: 18px; width: 1200px; height: 190px; animation: fade-up 0.4s ease; pointer-events: none; }
+
+.title { position: absolute; left: 0; top: 0; color: var(--green); font-family: var(--font-display); font-size: 96px; font-weight: 400; line-height: 115px; text-transform: uppercase; white-space: nowrap; }
+
+.script { position: absolute; max-width: none; }
+/* December "Don't miss out!" and January "New year, new games" sit over the title exactly as in Figma */
+.script_2026-12 { left: -4.1px; top: 22.1px; width: 450px; height: 141px; }
+.script_2027-01 { left: -15.3px; top: 24px; width: 605px; height: 154px; }
+
+.subtitle { position: absolute; right: 0; top: 128px; width: 561px; color: var(--green); font-size: 17px; font-weight: 600; line-height: 26px; text-align: right; }
+
+.switcher {
+  position: absolute;
+  right: 120px;
+  top: 58px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+}
+
+.arrow { display: flex; padding: 0; border: 0; border-radius: 50%; background: none; transition: transform 0.18s ease, opacity 0.2s ease; }
+.arrow:hover:not(:disabled) { transform: scale(1.08); }
+.arrow:active:not(:disabled) { transform: scale(0.94); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+
+.month { color: var(--green); font-family: var(--font-display); font-size: 30px; line-height: 36px; text-transform: uppercase; white-space: nowrap; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 384px); gap: 29px 24px; }
+.grid > * { animation: fade-up 0.45s ease both; }
+
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 211px;
+  height: 52px;
+  margin: 36px auto 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lime);
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+  transition: filter 0.2s ease, transform 0.18s ease;
+}
+.loadMore:hover { filter: brightness(1.08); }
+.loadMore:active { transform: scale(0.97); }
+
+/* when every card is shown the section keeps the same space under the cards */
+.grid:last-child { margin-bottom: 88px; }
+
+/* tablet: 2 columns, title, switcher and subtitle in the flow */
+@media (max-width: 1099px) {
+  .content { display: flex; flex-direction: column; padding: 40px var(--page-gutter) 60px; }
+  .header { position: relative; left: 0; top: 0; width: auto; height: auto; min-height: 150px; }
+  .title { position: relative; font-size: 76px; line-height: 92px; white-space: normal; }
+  .script_2026-12 { top: 16px; width: 360px; height: auto; }
+  .script_2027-01 { top: 18px; width: 460px; height: auto; }
+  .subtitle { position: relative; top: 0; right: auto; width: auto; margin-top: 50px; text-align: left; }
+  .withSubtitle { min-height: 0; }
+  .switcher { position: relative; top: 0; right: auto; align-self: flex-start; margin: 28px 0 32px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid:last-child { margin-bottom: 0; }
+}
+
+@media (max-width: 699px) {
+  .script { max-width: calc(100% + 4px); }
+  .title { font-size: 56px; line-height: 66px; }
+  .script_2026-12 { width: 270px; top: 10px; }
+  .script_2027-01 { width: 330px; top: 14px; }
+  .header { min-height: 110px; }
+  .subtitle { margin-top: 36px; font-size: 15px; }
+  .switcher { align-self: stretch; justify-content: space-between; }
+  .grid { grid-template-columns: 1fr; }
+}
