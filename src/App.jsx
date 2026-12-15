@@ -12,6 +12,8 @@ import LogInPage from './pages/LogInPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ComingSoonPage from './pages/ComingSoonPage.jsx'
+import EventsPage from './pages/EventsPage.jsx'
+import EventRegistrationPage from './pages/EventRegistrationPage.jsx'
 
 export default function App() {
   return (
@@ -29,6 +31,8 @@ export default function App() {
             <Route path="/login" element={<LogInPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/events/:eventId/register" element={<EventRegistrationPage />} />
             <Route path="*" element={<ComingSoonPage />} />
           </Routes>
         </CartProvider>

@@ -32,3 +32,12 @@ export function spendPoints(email, points) {
 }
 
 export const tierFor = (points) => (points >= 600 ? 'Gold' : points >= 300 ? 'Silver' : 'Bronze')
+
+// points earned outside court bookings (event registrations)
+export function addPoints(email, points) {
+  if (!email || points <= 0) return
+  write(email, 'pp-points', getPoints(email) + points)
+}
+
+// discount members get on event entries, by loyalty tier
+export const TIER_DISCOUNT = { Bronze: 0.05, Silver: 0.1, Gold: 0.15 }

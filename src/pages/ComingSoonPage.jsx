@@ -1,10 +1,10 @@
-// Placeholder for pages that are designed but not built yet (Events and any unknown address)
+// Placeholder for pages that are designed but not built yet (any address that has no page yet)
 import { useLocation } from 'react-router-dom'
 import PageLayout from '../components/layout/PageLayout.jsx'
 import Button from '../components/ui/Button.jsx'
 import styles from './ComingSoonPage.module.css'
 
-const PAGE_NAMES = { '/events': 'Events', '/faq': 'FAQ & policies' }
+const PAGE_NAMES = { '/faq': 'FAQ & policies' }
 
 export default function ComingSoonPage() {
   const { pathname } = useLocation()
