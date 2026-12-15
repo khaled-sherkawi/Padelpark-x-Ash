@@ -27,7 +27,7 @@
 
 .copy { position: absolute; left: 120px; top: 430px; width: 560px; color: var(--white); font-size: 19px; font-weight: 500; line-height: 1.5; }
 
-.buttons { position: absolute; left: 120px; top: 560px; display: flex; align-items: flex-start; gap: 28px; }
+.buttons { position: absolute; left: 120px; top: 560px; display: flex; align-items: center; gap: 28px; }
 
 .browse,
 .host {
@@ -42,9 +42,9 @@
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.18s ease;
 }
 
-.browse { width: 182px; height: 54px; border: 0; background: var(--lime); color: var(--green); }
+.browse { width: 182px; height: 56px; border: 0; background: var(--lime); color: var(--green); }
 .browse:hover { filter: brightness(1.08); }
-.host { width: 179px; height: 58px; border: 2px solid var(--white); color: var(--white); }
+.host { width: 182px; height: 56px; border: 2px solid var(--white); color: var(--white); }
 .host:hover { background: var(--white); color: var(--green); }
 .browse:active, .host:active { transform: scale(0.97); }
 

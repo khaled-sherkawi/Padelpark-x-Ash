@@ -69,7 +69,9 @@
   .subtitle { position: relative; top: 0; right: auto; width: auto; margin-top: 50px; text-align: left; }
   .withSubtitle { min-height: 0; }
   .switcher { position: relative; top: 0; right: auto; align-self: flex-start; margin: 28px 0 32px; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  /* an odd last card sits in the middle instead of alone on the left */
+  .grid > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
   .grid:last-child { margin-bottom: 0; }
 }
 
@@ -82,4 +84,5 @@
   .subtitle { margin-top: 36px; font-size: 15px; }
   .switcher { align-self: stretch; justify-content: space-between; }
   .grid { grid-template-columns: 1fr; }
+  .grid > :last-child:nth-child(odd) { width: 100%; }
 }

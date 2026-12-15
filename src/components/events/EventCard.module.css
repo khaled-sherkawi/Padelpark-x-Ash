@@ -38,10 +38,11 @@
 .price { color: var(--leaf); font-size: 14px; font-weight: 700; line-height: 21px; }
 .spots { color: #7e7e7e; font-size: 12px; line-height: 18px; }
 
-.actions { display: flex; align-items: flex-start; gap: 10px; padding-top: 6px; }
+.actions { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
 
 .more,
 .register {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -55,19 +56,23 @@
 .more { width: 167px; height: 49px; border: 2px solid var(--green); background: var(--white); color: var(--green); }
 .more:hover { background: var(--green); color: var(--lime); }
 
-.register { width: 163px; height: 45px; border: 0; background: var(--green); color: var(--lime); }
-.register:hover { background: var(--green-dark); }
+.register { width: 167px; height: 49px; border: 2px solid var(--green); background: var(--green); color: var(--lime); }
+.register:hover { border-color: var(--green-dark); background: var(--green-dark); }
 .register:disabled { opacity: 0.5; cursor: not-allowed; }
-.done { background: var(--lime); color: var(--green); }
-.done:hover { background: var(--lime); filter: brightness(1.05); }
+.done { border-color: var(--lime); background: var(--lime); color: var(--green); }
+.done:hover { border-color: var(--lime); background: var(--lime); filter: brightness(1.05); }
 
 .more:active,
 .register:active { transform: scale(0.97); }
 
 /* tablet and phone: the card fills its column */
 @media (max-width: 1099px) {
-  .card { width: 100%; height: auto; }
-  .more, .register { flex: 1; width: auto; }
+  .card { width: 100%; min-width: 0; height: auto; }
+  .body { flex: 1; }
+  .title { white-space: normal; }
+  .meta { white-space: normal; }
+  .actions { margin-top: auto; padding-top: 12px; }
+  .more, .register { flex: 1; width: auto; min-width: 0; }
 }
 
 @media (max-width: 699px) {
