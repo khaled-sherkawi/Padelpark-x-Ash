@@ -12,8 +12,8 @@
 .pill:hover { transform: translateY(-2px); background: var(--lime); color: var(--white); }
 
 /* iced rows */
-.regular { width: 117px; height: 44px; font-size: 19px; }
+.regular { width: 117px; height: 44px; font-family: var(--font-text); font-size: 19.1px; }
 /* hot drink cards */
 .card { width: 141px; height: 44px; font-family: var(--font-text); font-size: 19px; }
 /* shake rows */
-.small { width: 137px; height: 47.6px; font-size: 14px; }
+.small { width: 137px; height: 47.6px; font-family: var(--font-text); font-size: 19.1px; }

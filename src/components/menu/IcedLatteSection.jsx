@@ -14,8 +14,8 @@ function FeaturedDrink({ drink }) {
     <article className={styles.featured}>
       <img src={imageUrl(drink.image)} alt={drink.name} />
       <span className={styles.badge}>Bestseller</span>
-      {/* the name, line and price are part of the design file but hidden on the photo; kept for screen readers */}
-      <div className="visually-hidden">
+      {/* name, line and price on the photo, as in Figma */}
+      <div className={styles.featuredText}>
         <h3>{drink.name}</h3>
         <p>{drink.description}</p>
         <strong>{formatPrice(drink.price)}</strong>

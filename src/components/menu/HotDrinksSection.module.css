@@ -1,7 +1,8 @@
 .section { background: #024838; }
-.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 32px 0 48px 4px; }
+.content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 32px 0 49px 4px; }
 
 .cards { position: relative; height: 298px; margin-top: 23px; }
+.content > header > p { margin-top: -1px; }
 
 /* card layout from the design: photo 16px from the top, name 154px down, heart at the right, Add centred */
 .card {
@@ -19,8 +20,8 @@
 .card:hover { transform: translateY(-6px); }
 .card img { position: absolute; left: var(--photo-x); top: 16px; width: var(--photo-width); height: 127px; border-radius: 20px; object-fit: cover; }
 .text { position: absolute; left: 26px; top: 154px; color: #0a2a22; font-size: 22.9px; font-weight: 600; line-height: 34px; white-space: nowrap; }
-.text span { display: block; color: rgba(10, 42, 34, 0.6); font-weight: 400; }
-.card > button:first-of-type { position: absolute; right: calc(var(--width) - var(--heart-x) - 20px); top: 162px; }
+.text span { display: block; color: rgba(10, 42, 34, 0.6); font-weight: 500; }
+.card > button:first-of-type { position: absolute; right: calc(var(--width) - var(--heart-x) - 21px); top: 161px; }
 .card > button:last-child { position: absolute; left: calc(50% - 70.5px); top: 227px; }
 
 @media (max-width: 1099px) {

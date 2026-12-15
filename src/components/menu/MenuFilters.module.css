@@ -8,10 +8,11 @@
   top: 0;
   width: var(--width);
   height: 39.7px;
-  padding: 0 0 3px;
+  padding: 1px 0 0 var(--text-x, 0);
   border: 0;
   border-radius: 34px;
   background: var(--green);
+  text-align: left;
   box-shadow: inset 0 0 0 1px var(--lime);
   color: #d9d9d9;
   font-size: 20px;
@@ -47,6 +48,6 @@
   .filters { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 15px; height: auto; padding: 0 var(--page-gutter); }
   .filters > button:last-child { position: static; }
   .chips { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { position: static; width: auto; height: 36px; padding: 0 16px; font-size: 16px; }
+  .chip { position: static; width: auto; height: 36px; padding: 0 16px; font-size: 16px; text-align: center; }
   .favourites { position: static; width: 36px; height: 36px; }
 }

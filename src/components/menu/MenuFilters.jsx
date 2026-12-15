@@ -22,7 +22,7 @@ export default function MenuFilters({ active, onPick }) {
         {MENU_FILTERS.map((filter) => (
           <button key={filter.label} type="button" aria-pressed={active === filter.label} onClick={() => jumpTo(filter)}
             className={`${styles.chip} ${active === filter.label ? styles.active : ''}`}
-            style={{ '--x': `${filter.x}px`, '--width': `${filter.width}px` }}>
+            style={{ '--x': `${filter.x}px`, '--width': `${filter.width}px`, '--text-x': `${filter.textX}px` }}>
             {filter.label}
           </button>
         ))}

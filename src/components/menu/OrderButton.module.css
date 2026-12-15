@@ -28,3 +28,11 @@
   line-height: 24px;
   text-align: center;
 }
+
+/* desktop: Figma "My order" 150 x 40, text at x 22 (Poppins SemiBold 15), green 24px count circle at x 108 */
+@media (min-width: 1100px) {
+  .orderButton { position: relative; width: 150px; height: 40px; padding: 0; border-radius: 20px; font-size: 15px; line-height: 23px; }
+  .orderButton svg { display: none; }
+  .orderButton > span:not(.count) { position: absolute; left: 22px; top: 9px; }
+  .count { position: absolute; left: 108px; top: 8px; min-width: 24px; padding: 0; font-size: 12px; }
+}

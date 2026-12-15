@@ -10,9 +10,9 @@
   text-transform: uppercase;
 }
 
-.subtitle { margin-top: 7px; color: var(--lime); font-size: 40px; font-weight: 500; line-height: 53px; }
+.subtitle { margin-top: 2px; color: var(--lime); font-size: 40px; font-weight: 500; line-height: 53px; }
 
-.cards { display: grid; grid-template-columns: repeat(4, 285px); justify-content: space-between; margin-top: 132px; animation: cardsIn 0.35s ease; }
+.cards { display: grid; grid-template-columns: repeat(4, 285px); justify-content: space-between; margin: 126px 0 0 1px; animation: cardsIn 0.35s ease; }
 
 @keyframes cardsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
@@ -27,7 +27,8 @@
 
 .card:hover { transform: translateY(-6px); }
 .cup { position: absolute; max-width: none; pointer-events: none; }
-.add { position: absolute; left: 218px; top: 16px; }
+.add { position: absolute; left: 220px; top: 79px; }
+.card:first-child .add { left: 218px; }
 
 .name { position: absolute; top: 134px; color: #000; font-size: 22.9px; font-weight: 600; line-height: 30px; white-space: nowrap; }
 
@@ -37,7 +38,7 @@
   display: flex;
   justify-content: space-between;
   height: 69px;
-  padding: 15px 37px 0 35px;
+  padding: 11px 36px 0 35px;
   border-radius: 0 0 50px 50px;
   background: var(--lime);
   color: #000;

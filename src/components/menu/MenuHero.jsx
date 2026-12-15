@@ -12,7 +12,8 @@ export default function MenuHero() {
     const row = track.current
     if (!row) return
     const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2
-    row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + row.clientWidth + 18, behavior: 'smooth' })
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0
+    row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + row.clientWidth + gap, behavior: 'smooth' })
   }
 
   return (
@@ -20,6 +21,8 @@ export default function MenuHero() {
       <div className={styles.stage}>
         <div className={styles.filmStrip} aria-hidden="true"><span className={styles.filmPicture} /></div>
         <span className={styles.filmCorner} aria-hidden="true" />
+        {/* desktop: the film strip exactly as drawn in Figma (its three tilted layers, sprocket holes and corner) */}
+        <img className={styles.stripArt} src={imageUrl('menu/film-strip.png')} alt="" aria-hidden="true" />
         {/* on desktop the band is invisible to layout; on smaller screens it lines the title and photos up on the strip */}
         <div className={styles.band}>
           <h1 className={styles.title}>Capture your cup</h1>

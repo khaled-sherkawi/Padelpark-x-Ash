@@ -1,7 +1,7 @@
 .section { background: var(--cream); }
 .content { width: min(1200px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding: 113px 0 31px; }
 
-.title { margin-left: -5px; color: var(--green); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 77px; text-transform: uppercase; }
+.title { position: relative; top: 4px; margin-left: -5px; color: var(--green); font-family: var(--font-display); font-size: 70px; font-weight: 400; line-height: 77px; text-transform: uppercase; }
 
 /* the design places each column's dome, cup and pill text slightly differently: kept per column */
 .grid { display: grid; grid-template-columns: 354px 354px 354px; column-gap: 53px; row-gap: 62px; margin: 61px 0 0 17px; }
@@ -14,6 +14,8 @@
 .cup { position: absolute; left: var(--cup); top: 0; width: 205px; height: 185px; max-width: none; transition: transform 0.35s ease; }
 .smoothie:hover .cup { transform: translateY(-8px); }
 .add { position: absolute; left: 268px; top: -3px; }
+.smoothie:nth-child(3n + 2) .add { left: 260px; }
+.smoothie:nth-child(3n) .add { left: 266px; }
 
 /* cream outline pill with the green name-and-price pill inside */
 .label {
@@ -26,7 +28,7 @@
   background: var(--cream);
 }
 
-.label span, .label strong { position: absolute; top: 30px; color: var(--lime); font-size: 23.5px; line-height: 30px; }
+.label span, .label strong { position: absolute; top: 33px; color: var(--lime); font-size: 23.5px; line-height: 30px; }
 .label span { left: var(--name); font-weight: 600; }
 .label strong { left: var(--price); font-weight: 800; }
 .label::before { content: ''; position: absolute; left: var(--pill); top: 18px; width: 324px; height: 58px; border-radius: 45px; background: var(--green); }

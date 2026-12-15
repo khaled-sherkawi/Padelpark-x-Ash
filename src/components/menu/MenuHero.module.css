@@ -23,7 +23,7 @@
 .title {
   position: absolute;
   left: 134px;
-  top: 691px;
+  top: 688px;
   color: #000;
   font-family: var(--font-display);
   font-size: 70px;
@@ -37,12 +37,12 @@
 
 .band { display: contents; }
 
-.photos { position: absolute; left: 556px; top: 660px; display: flex; transform: rotate(-3.43deg); transform-origin: 70px 48px; }
-/* five photos fit (5 x 140 + 4 x 18 = 772px); the rest wait to the right */
+.photos { position: absolute; left: 556px; top: 668px; display: flex; transform: rotate(-3.43deg); transform-origin: 0 0; }
+/* Figma tiles: 134.7 x 88, one every 158px, so five fit in 766.7px; the rest wait to the right */
 .track {
   display: flex;
-  gap: 18px;
-  width: 772px;
+  gap: 23.27px;
+  width: 766.66px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -50,12 +50,19 @@
   outline: none;
 }
 .track::-webkit-scrollbar { display: none; }
-.track img { flex: none; width: 140px; height: 96px; border-radius: 20px; object-fit: cover; scroll-snap-align: start; user-select: none; }
+.track img { flex: none; width: 134.73px; height: 88px; border-radius: 20px; object-fit: cover; scroll-snap-align: start; user-select: none; }
 
-.arrow { display: flex; align-self: center; width: 20px; height: 31px; margin-left: 18px; padding: 0; border: 0; background: none; transition: transform 0.18s ease; }
+.arrow { display: flex; align-self: center; width: 20px; height: 31px; margin: 2px 0 0 40px; padding: 0; border: 0; background: none; transition: transform 0.18s ease; }
 .arrow svg { width: 20px; height: 31px; overflow: visible; fill: none; stroke: #000; stroke-width: 7; }
 .arrow:hover { transform: translateX(3px); }
 .arrow:active { transform: translateX(3px) scale(0.92); }
+
+/* the Figma strip picture is for desktop only; it may hang a little over the green section below, as in Figma */
+.stripArt { position: absolute; left: 0; top: 573px; width: 1440px; height: 262px; max-width: none; pointer-events: none; }
+@media (min-width: 1100px) {
+  .hero { overflow: visible; z-index: 2; }
+  .filmStrip, .filmCorner { display: none; }
+}
 
 /* tablet and phone: the photo keeps its crop; the title and visitor photos sit centred on the film strip's lime
    area and tilt with it */
@@ -63,7 +70,7 @@
   .hero { background-position: center 20%; }
   .stage { width: 100%; height: calc(var(--viewport, 768) * 0.86px); min-height: 380px; }
   .filmStrip, .band { left: -40px; top: auto; bottom: 30px; width: calc(100% + 80px); height: 188px; transform: rotate(-2.82deg); }
-  .filmCorner { display: none; }
+  .filmCorner, .stripArt { display: none; }
   .band { position: absolute; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 0 60px; }
   .title, .photos { position: static; transform: none; }
   .title { font-size: 50px; line-height: 60px; }

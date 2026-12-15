@@ -9,6 +9,8 @@ export default function MenuIntro() {
   const [filter, setFilter] = useState('All')
   return (
     <section id="menu-all" className={styles.intro}>
+      {/* Figma "Rectangle 500": coffee beans, flipped, blurred and 7% visible over the green */}
+      <img className={styles.beans} src={imageUrl('menu/beans-texture.webp')} alt="" />
       <div className={styles.content}>
         <MenuFilters active={filter} onPick={setFilter} />
         <BestSellers filter={filter} />

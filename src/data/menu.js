@@ -2,15 +2,16 @@
 
 // filter chips under the hero; each one swaps the best sellers below (Shisha has no cards, so it scrolls to the Shisha lounge)
 // x and width are each chip's place on the 1440px design
+// x, width = Figma chip; textX = where Figma starts the label inside the chip (labels are not centred there)
 export const MENU_FILTERS = [
-  { label: 'All', target: 'menu-all', x: 224, width: 67.8 },
-  { label: 'Iced', target: 'menu-iced', x: 307.5, width: 83.5 },
-  { label: 'Filtered Coffee', target: 'menu-hot', x: 406.8, width: 188.6 },
-  { label: 'Hot', target: 'menu-hot', x: 611.1, width: 76.1 },
-  { label: 'Shakes', target: 'menu-shakes', x: 702.9, width: 111.7 },
-  { label: 'Frappe', target: 'menu-smoothies', x: 830.3, width: 111.7 },
-  { label: 'Refreshers', target: 'menu-refreshers', x: 957.6, width: 144.7 },
-  { label: 'Shisha', target: 'shisha', x: 1118.1, width: 100.9 },
+  { label: 'All', target: 'menu-all', x: 224, width: 67.8, textX: 20 },
+  { label: 'Iced', target: 'menu-iced', x: 307.5, width: 83.5, textX: 19.5 },
+  { label: 'Filtered Coffee', target: 'menu-hot', x: 406.8, width: 188.6, textX: 19.2 },
+  { label: 'Hot', target: 'menu-hot', x: 611.1, width: 76.1, textX: 18.9 },
+  { label: 'Shakes', target: 'menu-shakes', x: 702.9, width: 111.7, textX: 19.1 },
+  { label: 'Frappe', target: 'menu-smoothies', x: 830.3, width: 111.7, textX: 18.7 },
+  { label: 'Refreshers', target: 'menu-refreshers', x: 957.6, width: 144.7, textX: 19.4 },
+  { label: 'Shisha', target: 'shisha', x: 1118.1, width: 100.9, textX: 15.6 },
 ]
 
 // visitor photos on the menu's film strip: 5 show at a time on desktop, the arrow scrolls to the next ones
@@ -18,10 +19,10 @@ export const CAPTURE_PHOTOS = Array.from({ length: 10 }, (_, index) => `menu/cap
 
 // nameX = where the name starts on the card; cup = where the cup photo sits on top of the card (it rises above the card's top edge)
 export const BEST_SELLERS = [
-  { name: 'Iced Spanish Latte', nameX: 35, price: 5, caffeine: '95 mg', image: 'menu/best-iced-spanish-latte.png', cup: { x: 48, y: -93, width: 172, height: 233 } },
-  { name: 'Matcha Latte', nameX: 54, price: 7, caffeine: '95 mg', image: 'menu/best-matcha-frappe.png', cup: { x: 45, y: -93, width: 172, height: 233 } },
-  { name: 'Hot Spanish Latte', nameX: 32, price: 5, caffeine: '90 mg', image: 'menu/best-hot-spanish-latte.png', cup: { x: 63, y: -84, width: 158, height: 215 } },
-  { name: 'Pango Milkshake', nameX: 29, price: 8, caffeine: '95 mg', image: 'menu/best-pango-milkshake.png', cup: { x: 61, y: -93, width: 172, height: 233 } },
+  { name: 'Iced Spanish Latte', nameX: 35, price: 5, caffeine: '95 mg', image: 'menu/best-iced-spanish-latte.png', cup: { x: 43, y: -95, width: 172, height: 233 } },
+  { name: 'Matcha Latte', nameX: 54, price: 7, caffeine: '95 mg', image: 'menu/best-matcha-frappe.png', cup: { x: 45, y: -96, width: 172, height: 233 } },
+  { name: 'Hot Spanish Latte', nameX: 32, price: 5, caffeine: '90 mg', image: 'menu/best-hot-spanish-latte.png', cup: { x: 65, y: -87, width: 158, height: 215 } },
+  { name: 'Pango Milkshake', nameX: 30, price: 8, caffeine: '95 mg', image: 'menu/best-pango-milkshake.png', cup: { x: 62, y: -95, width: 172, height: 233 } },
 ]
 
 // Best sellers shown for each filter chip (from the Figma prototype: each chip swaps the four cards)

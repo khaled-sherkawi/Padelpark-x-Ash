@@ -13,7 +13,8 @@ export default function RefreshersSection() {
   const go = (step) => setCurrent((index) => (index + step + count) % count)
 
   return (
-    <section id="menu-refreshers" className={styles.section} aria-label="Refreshers">
+    <section id="menu-refreshers" className={styles.section}>
+      <h2 className={styles.title}>Refreshers</h2>
       <div className={styles.cards} style={{ '--current': current }}>
         {REFRESHERS.map((drink, index) => (
           <article key={drink.name} className={`${styles.card} ${index === current ? styles.current : ''}`}>
