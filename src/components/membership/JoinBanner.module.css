@@ -1,5 +1,4 @@
-/* the footer's green shows under the rounded bottom corners */
-.banner { background: var(--green); }
+.banner { background: var(--white); }
 .content { display: flex; align-items: center; justify-content: space-between; height: 126px; padding: 0 125px 0 120px; border-radius: 61px 61px 0 0; background: var(--lime); }
 
 .title { color: var(--green); font-family: var(--font-display); font-size: 59.2px; font-weight: 400; line-height: 71px; text-transform: uppercase; }
